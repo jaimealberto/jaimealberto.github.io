@@ -3,7 +3,10 @@
     "ignorePaths": [],
     "dictionaryDefinitions": [],
     "dictionaries": [],
-    "words": [],
+    "words": [
+        "Descárgalo",
+        "telemetría"
+    ],
     "ignoreWords": [],
     "import": []
 }
