@@ -6,14 +6,28 @@
     <description>Recent content in Hardware on JaimeAlberto.io</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Mon, 22 Jun 2026 08:00:00 +0200</lastBuildDate>
+    <lastBuildDate>Wed, 11 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/hardware/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Actualizar brickeó el router: rescate de un MikroTik con Netinstall</title>
+      <link>http://localhost:1313/post/106_rescate_mikrotik_netinstall/</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/106_rescate_mikrotik_netinstall/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Hay una regla no escrita del sysadmin: &lt;strong&gt;la actualización que parecía trivial es la que te arruina la tarde&lt;/strong&gt;. Este es el segundo artículo de la serie sobre recuperar hardware de red, y cuenta cómo un update rutinario dejó un router sin arrancar… y cómo lo devolví a la vida.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Tomar el control de un switch gestionado que no está en tu red (y actualizar su firmware)</title>
+      <link>http://localhost:1313/post/105_reset_switch_hp_aislado/</link>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/105_reset_switch_hp_aislado/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Todo el mundo que me conoce sabe de mi siondrome de diogenes de harware, asi tengo la casa, el trastero, etc. Sinceramente me da igual al que no le guste que no venga. Llego a mis manos un switch gestionado por medio de un colega que lo quería tirar a la basura.. Ni sabia la contraseña, ni la IP que tiene configurada, ni qué versión de firmware trae, etc.No queria tocar mi red, me encuentro con el equipo &amp;ldquo;encima de la mesa&amp;rdquo;, mirándome.&lt;/p&gt;&#xA;&lt;p&gt;Este es el primer artículo de una pequeña serie sobre &lt;strong&gt;resetear y tomar el control de hardware de red heredado&lt;/strong&gt;: switches, routers y cacharros que recuperas sin manual y sin credenciales. Hoy toca un switch gestionado por web con firmware viejo.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Compaq: de un boceto en un mantel a vender más PCs que IBM</title>
       <link>http://localhost:1313/post/66_compaq/</link>
       <pubDate>Mon, 22 Jun 2026 08:00:00 +0200</pubDate>
       <guid>http://localhost:1313/post/66_compaq/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/compaq.jpg&#34; alt=&#34;Compaq: de un boceto en un mantel a vender más PCs que IBM&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;IBM construyó el mercado del PC. Publicó las especificaciones técnicas. Vendió los manuales a cualquiera que los quisiera. Abrió la puerta. Y tres ingenieros de Houston con 3.000 dólares entre todos cruzaron esa puerta antes que nadie.&lt;/p&gt;&#xA;&lt;p&gt;En enero de 1982, Rod Canion, Jim Harris y Bill Murto se sentaron a cenar en el &lt;strong&gt;House of Pies&lt;/strong&gt;, un restaurante de Houston conocido por sus tartas. Llevaban semanas dándole vueltas a montar un negocio juntos. Barajaron muchas ideas, entre ellas abrir un restaurante de comida mexicana. Al final de la noche, uno de ellos cogió el mantel de papel y dibujó un ordenador.&lt;/p&gt;&#xA;&lt;p&gt;Eso fue Compaq. Veinte años después era la mayor empresa de PCs del mundo. Otros veinte años después había desaparecido.&lt;/p&gt;</description>
+      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/compaq.jpg&#34; alt=&#34;Compaq: de un boceto en un mantel a vender más PCs que IBM&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;IBM construyó el mercado del PC tal y como lo conocemos a dia de hoy. Publicó las especificaciones técnicas. Vendió los manuales a cualquiera que los quisiera. Abrió la puerta. Y tres ingenieros de Houston con 3.000 dólares entre todos cruzaron esa puerta antes que nadie.&lt;/p&gt;&#xA;&lt;p&gt;En enero de 1982, Rod Canion, Jim Harris y Bill Murto se sentaron a cenar en el &lt;strong&gt;House of Pies&lt;/strong&gt;, un restaurante de Houston conocido por sus tartas. Llevaban semanas dándole vueltas a montar un negocio juntos. Barajaron muchas ideas, entre ellas abrir un restaurante de comida mexicana. Al final de la noche, uno de ellos cogió el mantel de papel y dibujó un ordenador. Como muchas historias de triunfos empresariales comienzan en un bar, continúan en un garaje y terminan en una gran corporación.&lt;/p&gt;&#xA;&lt;p&gt;Eso fue Compaq. Veinte años después era la mayor empresa de PCs del mundo. Otros veinte años después había desaparecido. Todo empieza, dura lo que se adapte al mercado y so no se adapta muere.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

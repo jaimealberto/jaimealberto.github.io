@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rdp on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/rdp/</link>
+    <description>Recent content in Rdp on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Wed, 18 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/rdp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate</title>
+      <link>http://localhost:1313/post/107_warpgate_bastion_jit/</link>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/107_warpgate_bastion_jit/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Te llega el típico encargo incómodo: un técnico externo necesita entrar a un servidor para trabajar un rato. ¿Le abres el RDP a Internet? ¿Le montas una VPN con acceso a media red? ¿Le pasas la contraseña del administrador por correo? Las tres opciones te dejan mal cuerpo, y con razón: todas suben la factura de riesgo mucho más de lo que vale ese &amp;ldquo;un rato&amp;rdquo;.&lt;/p&gt;&#xA;&lt;p&gt;La respuesta elegante tiene nombre: un &lt;strong&gt;bastión de acceso Just-In-Time&lt;/strong&gt;. Un único punto de entrada por el que pasa todo el mundo, que no abre ni un puerto hacia dentro, que no exige instalar nada en el cliente, que no revela la contraseña del destino y que lo &lt;strong&gt;graba todo&lt;/strong&gt;. Monté una prueba de concepto con &lt;strong&gt;&lt;a href=&#34;https://github.com/warp-tech/warpgate&#34;&gt;Warpgate&lt;/a&gt;&lt;/strong&gt; —un bastión SSH/RDP/VNC de código abierto, en Rust— y aquí va la crónica. Es el primero de una pequeña serie: hoy, el bastión y sus cimientos; en los siguientes, la vuelta de tuerca que me pidieron (supervisión a cuatro ojos por VNC) y el truco para tomar el control de un Windows cerrado a cal y canto.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

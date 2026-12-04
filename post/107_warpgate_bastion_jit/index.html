@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada en el cliente, montando un bastión Warpgate con un túnel saliente.">
+	<link rel="canonical" href="http://localhost:1313/post/107_warpgate_bastion_jit/">
+		<meta property="og:url" content="http://localhost:1313/post/107_warpgate_bastion_jit/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate">
+  <meta property="og:description" content="Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada en el cliente, montando un bastión Warpgate con un túnel saliente.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-11-18T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-18T00:00:00+00:00">
+    <meta property="article:tag" content="Warpgate">
+    <meta property="article:tag" content="Bastion">
+    <meta property="article:tag" content="Cloudflare-Tunnel">
+    <meta property="article:tag" content="Ssh">
+    <meta property="article:tag" content="Rdp">
+    <meta property="article:tag" content="Zero-Trust">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate",
+  "description": "Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada en el cliente, montando un bastión Warpgate con un túnel saliente.",
+  "datePublished": "2026-11-18",
+  "dateModified": "2026-11-18",
+  "url": "http:\/\/localhost:1313\/post\/107_warpgate_bastion_jit\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-18T00:00:00Z">18-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/seguridad/" rel="category">Seguridad</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<blockquote>
+<p><em>Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.</em></p>
+</blockquote>
+<p>Te llega el típico encargo incómodo: un técnico externo necesita entrar a un servidor para trabajar un rato. ¿Le abres el RDP a Internet? ¿Le montas una VPN con acceso a media red? ¿Le pasas la contraseña del administrador por correo? Las tres opciones te dejan mal cuerpo, y con razón: todas suben la factura de riesgo mucho más de lo que vale ese &ldquo;un rato&rdquo;.</p>
+<p>La respuesta elegante tiene nombre: un <strong>bastión de acceso Just-In-Time</strong>. Un único punto de entrada por el que pasa todo el mundo, que no abre ni un puerto hacia dentro, que no exige instalar nada en el cliente, que no revela la contraseña del destino y que lo <strong>graba todo</strong>. Monté una prueba de concepto con <strong><a href="https://github.com/warp-tech/warpgate">Warpgate</a></strong> —un bastión SSH/RDP/VNC de código abierto, en Rust— y aquí va la crónica. Es el primero de una pequeña serie: hoy, el bastión y sus cimientos; en los siguientes, la vuelta de tuerca que me pidieron (supervisión a cuatro ojos por VNC) y el truco para tomar el control de un Windows cerrado a cal y canto.</p>
+<h2 id="qué-problema-resuelve-de-verdad-un-bastión">Qué problema resuelve de verdad un bastión</h2>
+<p>Un bastión se pone <em>delante</em> de tus máquinas. Nadie habla directamente con el servidor: hablas con el bastión, el bastión te identifica, decide si puede dejarte pasar y, si te deja, abre la conexión al destino <strong>por su cuenta</strong>. El cliente nunca ve la IP ni la contraseña del servidor final.</p>
+<p>Warpgate añade a eso tres cosas que son justo las que pide el caso &ldquo;acceso a un tercero&rdquo;:</p>
+<ul>
+<li><strong>Acceso <em>clientless</em> por navegador</strong>: el técnico abre una URL, se autentica y tiene una terminal SSH o un escritorio RDP <strong>dentro de la pestaña del navegador</strong>. No instala cliente, no configura nada, no toca su <code>~/.ssh/config</code>.</li>
+<li><strong>Aprobación de sesión (JIT)</strong>: puedes dejar cada acceso &ldquo;en espera&rdquo; hasta que un administrador lo aprueba desde su panel. El técnico pulsa conectar y no entra hasta que alguien dice que sí.</li>
+<li><strong>Grabación de sesión</strong>: SSH se guarda como <em>replay</em> de terminal; RDP, como vídeo. Queda todo registrado y se revisa después.</li>
+</ul>
+<h2 id="la-parte-que-más-gusta-no-se-abre-ni-un-puerto">La parte que más gusta: no se abre ni un puerto</h2>
+<p>El instinto cuando publicas un servicio es abrir un puerto en el firewall y mapearlo (un DNAT). Aquí no hace falta, y esa es la mitad de la gracia.</p>
+<p>El bastión establece un <strong>túnel saliente</strong> hacia un borde de red público (yo usé un túnel tipo Cloudflare, pero el patrón sirve con cualquier <em>reverse tunnel</em>). Es decir: la conexión la inicia tu máquina <strong>hacia fuera</strong>, por el 443 que ya tienes abierto de salida. El borde publica un nombre de dominio —algo como <code>bastion.tudominio.com</code>— y reenvía el tráfico por ese túnel ya montado. <strong>Desde Internet no hay ningún puerto de entrada que escanear</strong>, porque no existe.</p>
+<pre tabindex="0"><code>Internet → borde público → túnel saliente (443) ─┐
+                                                 ▼
+                                   [ bastión Warpgate ]
+                            ┌──────────────┴──────────────┐
+                            ▼                              ▼
+                     servidor Linux (SSH)          Windows (RDP)
+</code></pre><p>El bastión alcanza a los servidores destino porque está en su misma red local; el mundo exterior solo ve un nombre de dominio y una pantalla de login. Para el firewall perimetral, esto es tráfico <strong>de salida</strong>, que es justo el que menos miedo da.</p>
+<h2 id="el-matiz-que-no-está-en-los-folletos-navegador--siempre-login">El matiz que no está en los folletos: navegador = siempre login</h2>
+<p>Aquí viene el hallazgo que me costó verificar y que conviene tener claro <strong>antes</strong> de prometerle nada a nadie.</p>
+<p>Warpgate tiene un sistema de <strong>tickets</strong>: enlaces o secretos de un solo uso, con caducidad, pensados para dar acceso puntual sin crear una cuenta. Suena ideal para &ldquo;te mando un enlace y entras&rdquo;. Pero la letra pequeña es contundente:</p>
+<ul>
+<li>El <strong>ticket de un solo uso / sin login interactivo</strong> funciona <strong>solo con cliente nativo</strong> (<code>ssh usuario:destino@...</code>, una app RDP, <code>psql</code>, <code>kubectl</code>&hellip;). Ahí sí: secreto, un uso, caduca, y no hay pantalla de login.</li>
+<li>El <strong>acceso por navegador SIEMPRE exige login</strong> (usuario y contraseña, más 2FA si lo activas). No existe el &ldquo;enlace mágico de un solo uso que abre un escritorio sin pedir nada&rdquo;.</li>
+</ul>
+<p>Lo comprobé por tres vías para no fiarme: probando contra el servidor, leyendo el <strong>código fuente</strong> del middleware que valida los tickets, y mirando qué hacía un navegador real. Las tres coinciden: pegar el secreto del ticket en la URL del navegador te lleva… a la pantalla de login. El acceso web a un destino SSH/RDP no se autoriza por ticket, y punto.</p>
+<p>¿Es un problema? No, si lo sabes de antemano. El modelo que acabó teniendo sentido fue <strong>acceso por navegador con cuenta propia</strong> (una por persona, con 2FA), sin inventar enlaces anónimos. Si de verdad quieres &ldquo;enlace sin login que abre un escritorio en el navegador&rdquo;, eso es otro producto (Apache Guacamole va por ahí), no Warpgate.</p>
+<h2 id="qué-me-llevo-y-qué-cambia-en-producción">Qué me llevo (y qué cambia en producción)</h2>
+<p>La prueba cumplió lo prometido: un servidor Linux y un Windows accesibles desde Internet por navegador, <strong>sin un solo puerto de entrada abierto</strong>, con aprobación de sesión, grabación y cuentas por persona. Para un acceso puntual a un tercero es difícil pedir más con tan poca superficie expuesta.</p>
+<p>Si esto pasara de PoC a producción, tres cosas a vigilar:</p>
+<ul>
+<li><strong>Identidad de verdad.</strong> Nada de usuarios locales: <strong>SSO (OIDC) con tu proveedor de identidad</strong> y MFA obligatorio. Cuentas por persona, revocables en un clic.</li>
+<li><strong>Red aislada.</strong> Los destinos, en un segmento <strong>dedicado</strong>, no en una DMZ compartida con otros servicios.</li>
+<li><strong>Lo de siempre.</strong> Licencia real del Windows, certificados propios en el bastión y, si lo expones a Internet, valora una capa extra de identidad (tipo Cloudflare Access) delante del túnel.</li>
+</ul>
+<p>El concepto, en una frase: <strong>la puerta más segura es la que no existe desde fuera</strong>. Un bastión con túnel saliente te da exactamente eso —acceso auditado y temporal sin abrir nada— y Warpgate lo resuelve sin Docker, sin agentes y sin pedirle al de enfrente que instale una sola cosa.</p>
+<p>En el <strong>próximo artículo</strong> de la serie, la vuelta de tuerca que me pidieron sobre la marcha: <strong>VNC y supervisión a cuatro ojos</strong> —un técnico trabaja y otro lo vigila sobre el mismo escritorio— y la tarde entera de peleas que costó que funcionara.</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/warpgate/" rel="tag">warpgate</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/bastion/" rel="tag">bastion</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/cloudflare-tunnel/" rel="tag">cloudflare-tunnel</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/ssh/" rel="tag">ssh</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/rdp/" rel="tag">rdp</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/zero-trust/" rel="tag">zero-trust</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/acceso-remoto/" rel="tag">acceso-remoto</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/homelab/" rel="tag">homelab</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

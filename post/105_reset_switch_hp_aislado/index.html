@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Tomar el control de un switch gestionado que no está en tu red (y actualizar su firmware) - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="Un switch gestionado de segunda mano, sin cable a tu red y con firmware antiguo: cómo tomar el control y flashearlo usando una Raspberry Pi como puente y TFTP.">
+	<link rel="canonical" href="http://localhost:1313/post/105_reset_switch_hp_aislado/">
+		<meta property="og:url" content="http://localhost:1313/post/105_reset_switch_hp_aislado/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="Tomar el control de un switch gestionado que no está en tu red (y actualizar su firmware)">
+  <meta property="og:description" content="Un switch gestionado de segunda mano, sin cable a tu red y con firmware antiguo: cómo tomar el control y flashearlo usando una Raspberry Pi como puente y TFTP.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-11-10T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-10T00:00:00+00:00">
+    <meta property="article:tag" content="Switch">
+    <meta property="article:tag" content="Firmware">
+    <meta property="article:tag" content="Tftp">
+    <meta property="article:tag" content="Raspberry-Pi">
+    <meta property="article:tag" content="Redes">
+    <meta property="article:tag" content="Homelab">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Tomar el control de un switch gestionado que no está en tu red (y actualizar su firmware)",
+  "description": "Un switch gestionado de segunda mano, sin cable a tu red y con firmware antiguo: cómo tomar el control y flashearlo usando una Raspberry Pi como puente y TFTP.",
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-11-10",
+  "url": "http:\/\/localhost:1313\/post\/105_reset_switch_hp_aislado\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Tomar el control de un switch gestionado que no está en tu red (y actualizar su firmware)</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-10T00:00:00Z">10-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/redes/" rel="category">Redes</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/hardware/" rel="category">Hardware</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<blockquote>
+<p><em>Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.</em></p>
+</blockquote>
+<p>Todo el mundo que me conoce sabe de mi siondrome de diogenes de harware, asi tengo la casa, el trastero, etc. Sinceramente me da igual al que no le guste que no venga. Llego a mis manos un switch gestionado por medio de un colega que lo quería tirar a la basura.. Ni sabia la contraseña, ni la IP que tiene configurada, ni qué versión de firmware trae, etc.No queria tocar mi red, me encuentro con el equipo &ldquo;encima de la mesa&rdquo;, mirándome.</p>
+<p>Este es el primer artículo de una pequeña serie sobre <strong>resetear y tomar el control de hardware de red heredado</strong>: switches, routers y cacharros que recuperas sin manual y sin credenciales. Hoy toca un switch gestionado por web con firmware viejo.</p>
+<h2 id="el-problema-un-equipo-aislado-y-sin-puerto-libre">El problema: un equipo aislado y sin puerto libre</h2>
+<p>El switch arranca y da enlace, pero su interfaz de gestión vive en una IP que desconocía, seguramente estaria configurado en una subred destinta a las mias ya configuradas. No queria tocar mi estacion de trabajo ni mi entorno de produccion.</p>
+<p>La solución elegante es usar un <strong>equipo intermedio como puente</strong>. En mi caso, una Raspberry Pi con Linux: tiene WiFi (para seguir gestionándola yo) y un puerto Ethernet libre (para colgar el switch). Algo que luego podria utilizar para recuperar mas hardware y contarlo en mas articulos del blog.</p>
+<h2 id="la-arquitectura-del-puente">La arquitectura del puente</h2>
+<p>La idea es sencilla una vez la ves dibujada:</p>
+<pre tabindex="0"><code>Tu portátil o pc de escritorio ──(SSH por WiFi)──&gt; Raspberry Pi ──(Ethernet)──&gt; switch aislado
+</code></pre><ul>
+<li>La <strong>Pi se conecta por WiFi</strong> a tu red, para que sigas entrando en ella sin depender del cable.</li>
+<li>Su <strong>puerto Ethernet</strong> se configura con una IP <strong>en la subred del switch</strong> (los switches de fábrica suelen traer algo como <code>192.168.2.10/24</code>, con el usuario <code>admin</code> sin contraseña). Es importante consultar datos del fabricante.</li>
+<li>Desde la Pi ya puedes <strong>hacer ping</strong> al switch y, para la interfaz web, abrir un <strong>túnel SSH</strong> que reenvíe el puerto 80 del switch a tu portátil.</li>
+</ul>
+<p>El orden esta vez es importante: <strong>primero pasas la Pi a WiFi y compruebas que entras por ahí</strong>, y solo después le quitas el cable de tu red para conectar el switch. Si lo haces al revés, te quedas sin acceso a la Pi.</p>
+<h2 id="gestión-web-a-través-de-un-túnel">Gestión web a través de un túnel</h2>
+<p>Con la Pi de puente, levantas un reenvío de puertos:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh -N -L 127.0.0.1:8080:192.168.2.10:80 usuario@&lt;ip-wifi-de-la-pi&gt;
+</span></span></code></pre></div><p>Y abres <code>http://127.0.0.1:8080</code> en tu navegador local. Ahí ya ves el panel del switch como si lo tuvieras delante.</p>
+<p>Un detalle que me costó tiempo: en estos switches el login web va por un parámetro <code>deviceid</code> que es un <code>base64(&quot;admin:contraseña&quot;)</code> metido en una cookie. Intenté replicar el inicio de sesión con <code>curl</code> para automatizarlo y <strong>no hubo manera</strong> (siempre me devolvía al login). El navegador, en cambio, entra sin problema. Moraleja: para leer estado y versión, a veces el navegador manual es más rápido que pelearse con la API.</p>
+<h2 id="actualizar-el-firmware-por-tftp">Actualizar el firmware por TFTP</h2>
+<p>Para el firmware, el método más robusto no es subir el fichero por HTTP a través del túnel, sino servirlo por <strong>TFTP</strong> desde la propia Pi:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># En la Pi, con el .img del firmware en /srv/tftp</span>
+</span></span><span style="display:flex;"><span>atftpd --daemon --port <span style="color:#ae81ff">69</span> --bind-address &lt;ip-ethernet-de-la-pi&gt; /srv/tftp
+</span></span></code></pre></div><p>En el panel del switch eliges <strong>Update por TFTP</strong>, pones la IP de la Pi como servidor, el nombre del fichero y a esperar. Estos equipo, según documentación del fabricante, suelen tener <strong>imagen dual</strong> (un banco activo y uno de respaldo), así que si algo sale mal, puedes volver al firmware anterior. Esa red de seguridad da mucha tranquilidad.</p>
+<p>Dos advertencias que valen oro:</p>
+<ul>
+<li><strong>Verifica la línea de firmware correcta para tu modelo exacto.</strong> Dentro de una misma familia conviven revisiones de hardware distintas, y poner la imagen de la revisión equivocada puede <strong>dejar el equipo inservible</strong>. Comprueba la referencia del equipo y descarga solo la imagen de esa variante.</li>
+<li><strong>Comprueba el checksum</strong> (MD5/SHA256) del fichero descargado contra el que publica el fabricante antes de flashear.</li>
+</ul>
+<h2 id="qué-me-llevo-de-aquí">Qué me llevo de aquí</h2>
+<p>Un switch &ldquo;sin dueño&rdquo; no es chatarra: con una Raspberry Pi de puente y un poco de paciencia, recuperas el control, lo actualizas y lo dejas listo para producción. El patrón del <strong>puente WiFi + Ethernet + TFTP</strong> es reutilizable para casi cualquier cacharro de red que te llegue aislado.</p>
+<p>Siempre buscar documentación cuanto mas especifica mejor del hardware para tener claro el prodedimiento de vuelta a los valores de fabrica. Tener siempre a mano la herramienta de reset de hardware mas universal, un clip.</p>
+<p>En el próximo artículo de la serie, un caso más dramático: un router al que <strong>el propio proceso de actualización dejó sin arrancar</strong>… un pisa papeles muy grande, te cuento cómo lo resucité.</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/switch/" rel="tag">switch</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/firmware/" rel="tag">firmware</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/tftp/" rel="tag">tftp</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/raspberry-pi/" rel="tag">raspberry-pi</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/redes/" rel="tag">redes</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/homelab/" rel="tag">homelab</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/reset-hardware/" rel="tag">reset-hardware</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

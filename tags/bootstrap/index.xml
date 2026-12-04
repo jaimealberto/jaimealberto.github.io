@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bootstrap on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/bootstrap/</link>
+    <description>Recent content in Bootstrap on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/bootstrap/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Tomar el control de un Windows sin WinRM, SMB ni SSH: el truco del irm | iex</title>
+      <link>http://localhost:1313/post/109_irm_iex_windows_sin_canal/</link>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/109_irm_iex_windows_sin_canal/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Te encuentras administrando un Windows por el que solo puedes entrar mirando la pantalla: tienes RDP o VNC, y nada más. Ni WinRM, ni SMB, ni SSH. Quieres instalarle un par de cosas y dejarlo gestionable de verdad, pero cada comando largo que tecleas &lt;strong&gt;a mano por un VNC&lt;/strong&gt; es una tortura: el teclado remoto cambia caracteres (el clásico &lt;code&gt;:&lt;/code&gt; que se convierte en &lt;code&gt;=&lt;/code&gt;), los pegados no funcionan bien y una URL de GitHub con su hash de más de cien caracteres es garantía de erratas.&lt;/p&gt;&#xA;&lt;p&gt;Necesitas un &lt;strong&gt;punto de apoyo&lt;/strong&gt;: una forma de ejecutar un script sin teclearlo entero. La solución más limpia que encontré cabe en una sola línea corta —fácil de teclear hasta por el peor VNC del mundo— y resuelve el problema de raíz. Es el patrón del &lt;strong&gt;mini servidor HTTP + &lt;code&gt;irm | iex&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

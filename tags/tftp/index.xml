@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tftp on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/tftp/</link>
+    <description>Recent content in Tftp on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Tue, 10 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/tftp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Tomar el control de un switch gestionado que no está en tu red (y actualizar su firmware)</title>
+      <link>http://localhost:1313/post/105_reset_switch_hp_aislado/</link>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/105_reset_switch_hp_aislado/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Todo el mundo que me conoce sabe de mi siondrome de diogenes de harware, asi tengo la casa, el trastero, etc. Sinceramente me da igual al que no le guste que no venga. Llego a mis manos un switch gestionado por medio de un colega que lo quería tirar a la basura.. Ni sabia la contraseña, ni la IP que tiene configurada, ni qué versión de firmware trae, etc.No queria tocar mi red, me encuentro con el equipo &amp;ldquo;encima de la mesa&amp;rdquo;, mirándome.&lt;/p&gt;&#xA;&lt;p&gt;Este es el primer artículo de una pequeña serie sobre &lt;strong&gt;resetear y tomar el control de hardware de red heredado&lt;/strong&gt;: switches, routers y cacharros que recuperas sin manual y sin credenciales. Hoy toca un switch gestionado por web con firmware viejo.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

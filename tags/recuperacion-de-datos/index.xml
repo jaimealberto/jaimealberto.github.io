@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Recuperacion De Datos on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/recuperacion-de-datos/</link>
+    <description>Recent content in Recuperacion De Datos on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Mon, 02 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/recuperacion-de-datos/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Clonar un disco que se muere: copia a ficheros, no a bloques</title>
+      <link>http://localhost:1313/post/99_clonar_disco_moribundo/</link>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/99_clonar_disco_moribundo/</guid>
+      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/clonar_disco_moribundo.jpg&#34; alt=&#34;Clonar un disco con sectores defectuosos a nivel de ficheros para migrarlo a un disco sano&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;En mitad del caos, también hay oportunidad.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;El disco de mi servidor de monitorización llevaba días muriéndose despacio, nada es eterno y mucho menos el hardware. Cada pocas horas, un sector nuevo dejaba de responder. La config seguía ahí, los servicios seguían funcionado… pero era cuestión de tiempo que un sector defectuoso cayera justo encima de un fichero crítico y todo fuera a tomar &amp;hellip;. vientos.&lt;/p&gt;&#xA;&lt;p&gt;Por fin pude comprar un disco nuevo, que segun esta el mercado &amp;hellip;&amp;hellip;. El problema no era el hardware: era &lt;strong&gt;cómo pasar el sistema de un disco que ya no se puede leer entero a uno limpio, sin reinstalar y sin perder la configuración&lt;/strong&gt;. Y hacerlo con el servidor encendido, porque apagar o reiniciarlo podria morir el el proceso.&lt;/p&gt;&#xA;&lt;p&gt;Spoiler: se puede. Y la clave es contraintuitiva —&lt;strong&gt;no clones los bloques, clona los ficheros&lt;/strong&gt;—. Ahora te cuento el porqué y el cómo.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vnc on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/vnc/</link>
+    <description>Recent content in Vnc on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/vnc/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>VNC y supervisión a cuatro ojos: un técnico trabaja, otro vigila (y la tarde que costó)</title>
+      <link>http://localhost:1313/post/108_vnc_supervision_cuatro_ojos/</link>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/108_vnc_supervision_cuatro_ojos/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;En el &lt;a href=&#34;http://localhost:1313/post/107_warpgate_bastion_jit/&#34;&gt;artículo anterior&lt;/a&gt; monté un bastión de acceso con Warpgate: SSH y RDP en el navegador, sin abrir puertos, con todo grabado. Funcionaba. Y entonces, como pasa siempre, el encargo creció: &lt;em&gt;&amp;quot;¿se puede añadir VNC y que un técnico trabaje mientras otro lo supervisa en tiempo real, sobre el mismo escritorio?&amp;quot;&lt;/em&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Suena a cambio de cinco minutos. Fue una tarde entera de peleas, con tres muros seguidos que no veía venir. Los cuento porque cada uno es una lección que te vas a encontrar tú también el día que montes VNC en serio.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

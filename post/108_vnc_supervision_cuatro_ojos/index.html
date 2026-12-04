@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>VNC y supervisión a cuatro ojos: un técnico trabaja, otro vigila (y la tarde que costó) - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="Montar VNC en un bastión para que un técnico trabaje y otro supervise el mismo escritorio Windows: VNC Auth tipo 2, el .ini fantasma de UltraVNC y las sesiones de Windows cliente.">
+	<link rel="canonical" href="http://localhost:1313/post/108_vnc_supervision_cuatro_ojos/">
+		<meta property="og:url" content="http://localhost:1313/post/108_vnc_supervision_cuatro_ojos/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="VNC y supervisión a cuatro ojos: un técnico trabaja, otro vigila (y la tarde que costó)">
+  <meta property="og:description" content="Montar VNC en un bastión para que un técnico trabaje y otro supervise el mismo escritorio Windows: VNC Auth tipo 2, el .ini fantasma de UltraVNC y las sesiones de Windows cliente.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-11-19T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-19T00:00:00+00:00">
+    <meta property="article:tag" content="Vnc">
+    <meta property="article:tag" content="Ultravnc">
+    <meta property="article:tag" content="Warpgate">
+    <meta property="article:tag" content="Bastion">
+    <meta property="article:tag" content="Windows">
+    <meta property="article:tag" content="Supervision">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "VNC y supervisión a cuatro ojos: un técnico trabaja, otro vigila (y la tarde que costó)",
+  "description": "Montar VNC en un bastión para que un técnico trabaje y otro supervise el mismo escritorio Windows: VNC Auth tipo 2, el .ini fantasma de UltraVNC y las sesiones de Windows cliente.",
+  "datePublished": "2026-11-19",
+  "dateModified": "2026-11-19",
+  "url": "http:\/\/localhost:1313\/post\/108_vnc_supervision_cuatro_ojos\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">VNC y supervisión a cuatro ojos: un técnico trabaja, otro vigila (y la tarde que costó)</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-19T00:00:00Z">19-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/seguridad/" rel="category">Seguridad</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<blockquote>
+<p><em>Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.</em></p>
+</blockquote>
+<p>En el <a href="/post/107_warpgate_bastion_jit/">artículo anterior</a> monté un bastión de acceso con Warpgate: SSH y RDP en el navegador, sin abrir puertos, con todo grabado. Funcionaba. Y entonces, como pasa siempre, el encargo creció: <em>&quot;¿se puede añadir VNC y que un técnico trabaje mientras otro lo supervisa en tiempo real, sobre el mismo escritorio?&quot;</em>.</p>
+<p>Suena a cambio de cinco minutos. Fue una tarde entera de peleas, con tres muros seguidos que no veía venir. Los cuento porque cada uno es una lección que te vas a encontrar tú también el día que montes VNC en serio.</p>
+<h2 id="primer-muro-warpgate-solo-habla-vnc-auth-tipo-2">Primer muro: Warpgate solo habla &ldquo;VNC Auth&rdquo; (tipo 2)</h2>
+<p>Instalé TightVNC en el Windows, lo apunté al bastión y… nada. Warpgate se negaba a conectar con un error críptico: <code>Security type apart from Vnc Auth has not been implemented</code>.</p>
+<p>Traducido: el protocolo VNC (RFB) negocia al principio <strong>qué método de autenticación</strong> usar, y hay varios. El cliente VNC que lleva Warpgate implementa <strong>solo el clásico &ldquo;VNC Auth&rdquo; (tipo 2)</strong>. TightVNC, en cambio, ofrece su propio método &ldquo;Tight&rdquo; y ninguno más. Incompatibles de raíz.</p>
+<p>La lección que me llevo para la próxima: <strong>antes de montar nada, negocia el handshake a mano</strong> contra el servidor VNC y mira qué métodos ofrece. Es un intercambio RFB sencillo que te dice, en la primera respuesta, la lista de tipos de seguridad disponibles. Si ahí no aparece el <code>2</code> (VNC Auth), ni lo intentes con Warpgate: cambia de servidor. Me habría ahorrado la primera hora.</p>
+<p>La solución fue pasar a <strong>UltraVNC</strong>, que sí ofrece VNC Auth estándar con contraseña. TigerVNC lo descarté porque en Windows su paquete trae <strong>solo el visor, no el servidor</strong>.</p>
+<h2 id="segundo-muro-el-fichero-de-configuración-fantasma">Segundo muro: el fichero de configuración fantasma</h2>
+<p>Con UltraVNC instalado, la contraseña que ponía no funcionaba. &ldquo;Autenticación rechazada&rdquo;, una y otra vez, con una contraseña que <em>sabía</em> que era la correcta.</p>
+<p>El problema me costó un buen rato: el <strong>servicio</strong> de UltraVNC no lee el <code>ultravnc.ini</code> que yo estaba editando. En Windows conviven dos: uno en <code>C:\Program Files\...</code> (el que tocaba yo) y otro en <code>C:\ProgramData\UltraVNC\</code> (el que de verdad lee el servicio). Mi contraseña, perfectamente cifrada, iba al fichero equivocado y el servicio la ignoraba.</p>
+<p>Dos moralejas muy de Windows:</p>
+<ul>
+<li><strong>Confirma qué fichero lee realmente el servicio</strong> antes de dar por mala tu configuración. Un <code>Process Monitor</code> o un simple vistazo a la documentación del servicio te lo aclara.</li>
+<li>Para fijar la contraseña VNC, usa la <strong>GUI propia de UltraVNC</strong>: escribe el valor cifrado en el <code>.ini</code> correcto sin que tengas que adivinar cuál es. Los ejecutables de línea de comandos para esto son de subsistema gráfico y no siempre sueltan salida útil por una conexión remota.</li>
+</ul>
+<p>Antes de volver a tocar el bastión, <strong>verifiqué la contraseña por mi cuenta</strong> completando el handshake VNC Auth a mano (el reto de 16 bytes cifrado con DES usando la contraseña como clave). Un detalle que muerde: <strong>OpenSSL 3.x necesita cargar el <em>provider</em> <code>legacy</code></strong> para hacer DES, que lo retiraron del set por defecto. Con la verificación en verde, ya sabía que el fallo no era la contraseña y pude mirar hacia otro lado.</p>
+<h2 id="tercer-muro-el-bueno-las-sesiones-de-windows-cliente">Tercer muro (el bueno): las sesiones de Windows cliente</h2>
+<p>Con el VNC por fin conectando, llegó el requisito real: <strong>uno por RDP trabajando, otro por VNC mirando, a la vez, lo mismo</strong>. Y aquí me estrellé contra una limitación que no es de Warpgate ni de UltraVNC, sino del <strong>propio Windows de escritorio</strong>.</p>
+<p>En un Windows cliente (10/11, no Server), <strong>RDP crea su propia sesión aislada</strong>. Cuando entras por RDP, Windows te da una sesión nueva (la &ldquo;2&rdquo;, por ejemplo) y <em>desconecta</em> la consola física (la sesión &ldquo;1&rdquo;). El servicio VNC muestra la <strong>consola</strong>. Resultado: el que mira por VNC ve la sesión 1, el que trabaja por RDP está en la sesión 2, y <strong>no se ven entre ellos</strong>. Dos personas, dos escritorios distintos.</p>
+<p>Para tener a dos personas en <strong>sesiones independientes</strong> sobre la misma máquina necesitas <strong>Windows Server</strong> (que sí permite multisesión con RDS). En un cliente, no hay manera.</p>
+<h2 id="la-solución-sin-gastar-en-licencias-los-dos-por-vnc">La solución sin gastar en licencias: los dos por VNC</h2>
+<p>Si no puedo mezclar RDP y VNC en la misma sesión, elimino el RDP de la ecuación para este caso: <strong>los dos entran por VNC</strong>, al mismo escritorio (la consola). UltraVNC admite <strong>varios visores simultáneos</strong>, así que uno trabaja y el otro ve —y puede controlar o cortar— en tiempo real. Supervisión a cuatro ojos, cero licencias nuevas, y todo grabado por el bastión que ya tenía montado.</p>
+<p>Un detalle de seguridad que marcó quien encargaba el trabajo, y con buen criterio: <strong>sin autologon</strong>. El escritorio arranca en la <strong>pantalla de login de Windows</strong>; la persona de confianza mete la credencial (que solo ella conoce) y, a partir de ahí, el externo trabaja sobre la sesión ya abierta. Doble candado: el bastión por fuera (login, 2FA, grabación) y el login de Windows controlado por quien debe, por dentro. UltraVNC como servicio <strong>sí muestra y deja interactuar con la pantalla de login</strong>, cosa que no todos los servidores VNC hacen.</p>
+<h2 id="el-rendimiento-la-cpu-manda">El rendimiento: la CPU manda</h2>
+<p>Una advertencia para producción, porque aquí es donde más se nota. El VNC <strong>codifica la pantalla por cada visor</strong> conectado, y el bastión encima <strong>retranscodifica</strong> ese VNC a algo que el navegador entienda. Con dos personas mirando a la vez sobre un host modesto y compartido, el escritorio se arrastra.</p>
+<p>Lo contraintuitivo: <strong>más RAM no arregla esto</strong>, y dar más CPU virtual al Windows tampoco si el host físico ya va justo. Lo que pide el cuerpo es <strong>CPU moderna con núcleos dedicados</strong> y, a ser posible, no meter el bastión en el mismo equipo que las máquinas destino.</p>
+<p>Lo que <strong>sí</strong> ayudó, y mucho, fueron dos ajustes en el Windows: <strong>fondo de escritorio liso</strong> (una foto de fondo castiga brutalmente al VNC, que tiene que recodificar todos esos píxeles) y el modo <strong>&ldquo;mejor rendimiento&rdquo;</strong> (sin animaciones ni sombras). Con eso, la cosa pasó de injugable a usable.</p>
+<h2 id="qué-me-llevo">Qué me llevo</h2>
+<p>El caso &ldquo;trabajar y supervisar&rdquo; es más sutil de lo que parece: choca con cómo gestiona las sesiones el Windows de escritorio, con los métodos de autenticación del VNC y con rincones de configuración que no documenta nadie. Pero se resuelve, sin licencias extra, poniendo a los dos por VNC sobre un bastión que lo graba todo.</p>
+<p>Me quedó un cabo suelto que da para otro artículo: para gestionar ese Windows —instalarle cosas, tocarle el registro— tuve que inventarme un <strong>canal de administración desde cero</strong>, porque la máquina no tenía ni WinRM, ni SMB, ni SSH, solo RDP y VNC. El truco que lo resolvió, con un <code>irm | iex</code> y un mini servidor HTTP, es el protagonista del <strong>próximo artículo</strong>.</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/vnc/" rel="tag">vnc</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/ultravnc/" rel="tag">ultravnc</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/warpgate/" rel="tag">warpgate</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/bastion/" rel="tag">bastion</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/windows/" rel="tag">windows</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/supervision/" rel="tag">supervision</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/acceso-remoto/" rel="tag">acceso-remoto</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/homelab/" rel="tag">homelab</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

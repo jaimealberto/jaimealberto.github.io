@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Systemd-Cryptenroll on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/systemd-cryptenroll/</link>
+    <description>Recent content in Systemd-Cryptenroll on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/systemd-cryptenroll/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cifrado de disco que se abre solo en Debian: LUKS &#43; TPM2, y los dos caminos (clevis o dracut)</title>
+      <link>http://localhost:1313/post/103_luks_tpm2_autounlock_debian/</link>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/103_luks_tpm2_autounlock_debian/</guid>
+      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/luks_tpm2.jpg&#34; alt=&#34;Auto-unlock de LUKS con TPM2 en Debian: clevis o dracut, el disco se abre solo hasta el login&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;Un Padawan copia el comando. Un Caballero Jedi entiende por qué falla.&lt;/p&gt;&#xA;&lt;p&gt;Hay una línea que medio Internet te da para que tu disco cifrado con LUKS se abra solo usando el TPM, sin teclear la contraseña en cada arranque. La copié tal cual. No funcionó. Y entender &lt;strong&gt;por qué&lt;/strong&gt; no funcionaba me llevó a un cruce de caminos: ante el mismo muro hay &lt;strong&gt;dos salidas&lt;/strong&gt; válidas en Debian, y elegir una u otra cambia bastante las cosas.&lt;/p&gt;&#xA;&lt;p&gt;Esto va de montar un portátil Debian con cifrado completo de disco que arranca solo hasta el login, sin renunciar a seguridad. Te cuento el muro, las dos salidas —clevis o migrar a dracut—, cuál elegí y por qué, y el caveat de seguridad que casi nadie menciona (con la mitigación que de verdad lo cierra). Baches incluidos.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

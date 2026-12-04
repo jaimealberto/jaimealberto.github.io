@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Clonar un disco que se muere: copia a ficheros, no a bloques - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="Un SSD con sectores defectuosos tumbó uno de mis servidores. Lo cloné en caliente a nivel de ficheros, replicando los UUID para que arrancara sin tocar GRUB. Probado y funciona.">
+	<link rel="canonical" href="http://localhost:1313/post/99_clonar_disco_moribundo/">
+		<meta property="og:url" content="http://localhost:1313/post/99_clonar_disco_moribundo/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="Clonar un disco que se muere: copia a ficheros, no a bloques">
+  <meta property="og:description" content="Un SSD con sectores defectuosos tumbó uno de mis servidores. Lo cloné en caliente a nivel de ficheros, replicando los UUID para que arrancara sin tocar GRUB. Probado y funciona.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-11-02T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-02T00:00:00+00:00">
+    <meta property="article:tag" content="Linux">
+    <meta property="article:tag" content="Ssd">
+    <meta property="article:tag" content="Clonar Disco">
+    <meta property="article:tag" content="Sectores Defectuosos">
+    <meta property="article:tag" content="Disco Defectuoso">
+    <meta property="article:tag" content="Ddrescue">
+    <meta property="og:image" content="https://www.jaimealberto.io/img/clonar_disco_moribundo.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clonar un disco que se muere: copia a ficheros, no a bloques",
+  "description": "Un SSD con sectores defectuosos tumbó uno de mis servidores. Lo cloné en caliente a nivel de ficheros, replicando los UUID para que arrancara sin tocar GRUB. Probado y funciona.",
+  "datePublished": "2026-11-02",
+  "dateModified": "2026-11-02",
+  "url": "http:\/\/localhost:1313\/post\/99_clonar_disco_moribundo\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Clonar un disco que se muere: copia a ficheros, no a bloques</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-02T00:00:00Z">02-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/homelab/" rel="category">Homelab</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<figure>
+  <img src="/img/clonar_disco_moribundo.jpg" alt="Clonar un disco con sectores defectuosos a nivel de ficheros para migrarlo a un disco sano">
+</figure>
+
+<blockquote>
+<p><em>&ldquo;En mitad del caos, también hay oportunidad.&rdquo;</em> — Sun Tzu</p>
+</blockquote>
+<p>El disco de mi servidor de monitorización llevaba días muriéndose despacio, nada es eterno y mucho menos el hardware. Cada pocas horas, un sector nuevo dejaba de responder. La config seguía ahí, los servicios seguían funcionado… pero era cuestión de tiempo que un sector defectuoso cayera justo encima de un fichero crítico y todo fuera a tomar &hellip;. vientos.</p>
+<p>Por fin pude comprar un disco nuevo, que segun esta el mercado &hellip;&hellip;. El problema no era el hardware: era <strong>cómo pasar el sistema de un disco que ya no se puede leer entero a uno limpio, sin reinstalar y sin perder la configuración</strong>. Y hacerlo con el servidor encendido, porque apagar o reiniciarlo podria morir el el proceso.</p>
+<p>Spoiler: se puede. Y la clave es contraintuitiva —<strong>no clones los bloques, clona los ficheros</strong>—. Ahora te cuento el porqué y el cómo.</p>
+<ul>
+<li><a href="#por-qu%C3%A9-un-dd-del-disco-entero-no-sirve">Por qué un <code>dd</code> del disco entero NO sirve</a></li>
+<li><a href="#la-idea-clave-copia-a-ficheros-no-a-bloques">La idea clave: copia a ficheros, no a bloques</a></li>
+<li><a href="#replicar-los-uuid-el-truco-para-que-arranque-sin-tocar-grub">Replicar los UUID: el truco para que arranque sin tocar GRUB</a></li>
+<li><a href="#el-proceso-paso-a-paso">El proceso paso a paso</a></li>
+<li><a href="#cuando-el-disco-corrompe-ficheros-vivos">Cuando el disco corrompe ficheros vivos</a></li>
+<li><a href="#el-cambio-f%C3%ADsico-y-la-verificaci%C3%B3n">El cambio físico y la verificación</a></li>
+<li><a href="#la-filosof%C3%ADa-un-problema-una-soluci%C3%B3n-probado">La filosofía: un problema, una solución, probado</a></li>
+</ul>
+<hr>
+<h2 id="por-qué-un-dd-del-disco-entero-no-sirve">Por qué un <code>dd</code> del disco entero NO sirve</h2>
+<p>El reflejo de todo sysadmin ante un cambio de disco es <code>dd if=/dev/viejo of=/dev/nuevo</code> y a dormir. Aquí eso falla por dos motivos, y los dos son importantes:</p>
+<ol>
+<li><strong>El tamaño.</strong> Mi disco viejo era más grande que el nuevo. <code>dd</code> del disco completo es físicamente imposible: el destino no cabe. En cuanto pasa del último byte, revienta. Operación fallida.</li>
+<li><strong>Los sectores defectuosos.</strong> <code>dd</code> lee el disco <strong>bloque a bloque, de principio a fin</strong>, incluyendo el espacio libre. Y en un disco que se muere, los sectores malos no están solo donde hay datos: están repartidos, muchos en zonas vacías. <code>dd</code> se <strong>atasca</strong> o mete ceros en el primer sector ilegible.</li>
+</ol>
+<p>Lo comprobé del tirón, un simple <code>cat</code> de la partición EFI (menos del 1% ocupada) se paraba en seco a los 986 MB de 999. Había un sector muerto en pleno <strong>espacio vacío</strong> de la partición.</p>
+<blockquote>
+<p>Para discos que fallan, la herramienta correcta es <code>ddrescue</code>, no <code>dd</code> —salta los sectores malos y sigue—. Pero aquí hay algo mejor.</p>
+</blockquote>
+<h2 id="la-idea-clave-copia-a-ficheros-no-a-bloques">La idea clave: copia a ficheros, no a bloques</h2>
+<p>Aquí está el detalle que lo cambia todo. Mi sistema de ficheros raíz (btrfs) reportaba <strong>cero errores de integridad</strong>: <code>btrfs device stats</code> todo a cero. ¿Cómo, si el disco está lleno de sectores malos?</p>
+<p>Porque <strong>los sectores defectuosos caían en espacio libre</strong>. Todos los datos <em>asignados</em> —los ficheros reales— seguían siendo legibles. Los sectores muertos vivían en los huecos. Suerte ?, no lo se pero fue el escenario que me encontré y a ello adapte la solución.</p>
+<p>De ahí la jugada:</p>
+<ul>
+<li>Una copia <strong>a nivel de bloques</strong> (<code>dd</code>, <code>ddrescue</code>) lee <em>todo</em> el disco, huecos incluidos → tropieza con los sectores malos.</li>
+<li>Una copia <strong>a nivel de ficheros</strong> (<code>tar</code>, <code>rsync</code>) lee <em>solo los datos asignados</em> → esquiva por completo las zonas muertas, porque nunca las toca.</li>
+</ul>
+<p>Además es más rápida: copié ~18 GB de datos reales, no el espacio vacío.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># En vez de clonar bloques (tropieza con los sectores malos)…</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># dd if=/dev/sda2 of=/dev/sdb2        ← NO</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># …copiamos los ficheros, que sí son legibles:</span>
+</span></span><span style="display:flex;"><span>tar --one-file-system --numeric-owner --xattrs --acls <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>    --ignore-failed-read -C / -cf - . &gt; /ruta/segura/root.tar
+</span></span></code></pre></div><p>El <code>--one-file-system</code> es oro: <code>tar</code> no cruza puntos de montaje, así que captura exactamente la raíz sin colarse en <code>/proc</code>, <code>/sys</code>, <code>/dev</code> ni en otras particiones.</p>
+<h2 id="replicar-los-uuid-el-truco-para-que-arranque-sin-tocar-grub">Replicar los UUID: el truco para que arranque sin tocar GRUB</h2>
+<p>Copiar los ficheros es la mitad. La otra mitad es que el disco nuevo <strong>arranque solo</strong>, sin pelearte con GRUB ni con el <code>fstab</code>.</p>
+<p>El secreto: <strong>replicar los identificadores</strong> del disco viejo en el nuevo. Dos niveles:</p>
+<ul>
+<li><strong>PARTUUID</strong> (identificador de la <em>partición</em> en la tabla GPT) → lo que usa la entrada de arranque UEFI.</li>
+<li><strong>UUID del sistema de ficheros</strong> → lo que usa <code>fstab</code> y la cadena de GRUB.</li>
+</ul>
+<p>Si los clonas, el firmware y el sistema <strong>no notan el cambio de disco</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Particionar el disco nuevo clonando los PARTUUID del viejo:</span>
+</span></span><span style="display:flex;"><span>sgdisk -n1:1MiB:+1G -t1:EF00 -u1:&lt;PARTUUID-EFI-del-viejo&gt; <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>       -n2:0:+100G  -t2:8300 -u2:&lt;PARTUUID-root-del-viejo&gt; <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>       -n3:0:0      -t3:8300 -u3:&lt;PARTUUID-datos-del-viejo&gt; /dev/sdb
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Recrear los sistemas de ficheros con el MISMO UUID:</span>
+</span></span><span style="display:flex;"><span>mkfs.vfat -i &lt;VOLID-EFI&gt;     /dev/sdb1
+</span></span><span style="display:flex;"><span>mkfs.btrfs -U &lt;UUID-root&gt;    /dev/sdb2
+</span></span><span style="display:flex;"><span>mkfs.xfs  -m uuid<span style="color:#f92672">=</span>&lt;UUID-datos&gt; /dev/sdb3
+</span></span></code></pre></div><p>Con esto, la entrada UEFI &ldquo;debian&rdquo; encuentra su partición por PARTUUID, GRUB busca la raíz por UUID y <code>fstab</code> monta todo sin cambiar una coma. <strong>Cero reconfiguración de arranque.</strong> Si además el gestor usa subvolúmenes btrfs (<code>@rootfs</code>, <code>@var_log</code>…), recréalos con el mismo nombre y listo.</p>
+<h2 id="el-proceso-paso-a-paso">El proceso paso a paso</h2>
+<p>El disco nuevo lo conecté por USB a mi portátil y trabajé contra el servidor por SSH, que siguió <strong>encendido</strong> todo el tiempo. Así el disco medio muerto nunca tuvo que volver a arrancar: el único apagado fue el del cambio físico, cuando ya no importaba.</p>
+<ol>
+<li><strong>Backup off-host primero.</strong> Red de seguridad antes de tocar nada. Si algo sale mal, no se pierde la config.</li>
+<li><strong>Particionar</strong> el disco nuevo replicando PARTUUID.</li>
+<li><strong>Recrear los FS</strong> con los UUID idénticos.</li>
+<li><strong><code>tar</code></strong> de la raíz, del EFI y de los datos (solo ficheros legibles).</li>
+<li><strong>Extraer</strong> cada <code>tar</code> en su partición del disco nuevo.</li>
+<li><strong>Verificar</strong> la cadena de arranque y los ficheros clave (<code>fstab</code>, kernel, <code>initrd</code>, <code>grub.cfg</code>).</li>
+</ol>
+<h2 id="cuando-el-disco-corrompe-ficheros-vivos">Cuando el disco corrompe ficheros vivos</h2>
+<p>Aquí vino la sorpresa honesta. Al revisar el log del <code>tar</code> de la raíz, <strong>cinco librerías del sistema</strong> salieron jodidas: el disco había corrompido en caliente ficheros que <em>sí</em> estaban en uso. No eran de arranque, pero no me vale un sistema con librerías a medias ni en mal estado.</p>
+<p>La solución fue limpia y rápida: esos ficheros pertenecen a paquetes de Debian. Descargué los <code>.deb</code> <strong>exactos</strong> (misma versión) desde otra máquina con la misma distribución, extraje los ficheros concretos y sobrescribí las versiones corruptas:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># En una máquina con la misma versión de Debian:</span>
+</span></span><span style="display:flex;"><span>apt-get download libproc2-0<span style="color:#f92672">=</span>&lt;version&gt; libtirpc3t64<span style="color:#f92672">=</span>&lt;version&gt; ...
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Extraer y copiar solo el fichero afectado al clon:</span>
+</span></span><span style="display:flex;"><span>dpkg-deb -x paquete.deb /tmp/limpio
+</span></span><span style="display:flex;"><span>cp -a /tmp/limpio/usr/lib/.../libXXX.so.Y /mnt/clon/usr/lib/.../
+</span></span></code></pre></div><p>Tip: <strong>revisa siempre los avisos de <code>tar</code></strong>. &ldquo;File shrank, padding with zeros&rdquo; no es ruido —es el disco que te habla y te esta diciendo qué se está llevando a la tumba—.</p>
+<h2 id="el-cambio-físico-y-la-verificación">El cambio físico y la verificación</h2>
+<p>Con el clon listo, apagué el servidor, saqué el disco chungo, monté el nuevo y encendí. <strong>Arrancó a la primera.</strong> Sin pantalla de GRUB rescue, sin <code>emergency mode</code>, sin drama.</p>
+<p>Y entonces, lo que de verdad importa —<strong>verificar</strong>—:</p>
+<ul>
+<li>El arranque fue desde el disco nuevo.</li>
+<li>SMART del disco nuevo: impecable, cero sectores reasignados.</li>
+<li><code>dmesg</code> sin un solo error de medio (el síntoma del disco viejo, desaparecido).</li>
+<li>Los servicios, arriba y escuchando.</li>
+<li>La configuración, <strong>intacta</strong>.</li>
+</ul>
+<p>Un par de tablas de base de datos llegaron corruptas (sectores malos que ya tocaban datos vivos), pero eran historial prescindible: un <code>TRUNCATE</code> y a seguir. Lo cuento porque <strong>un buen post-mortem no esconde las cicatrices</strong>.</p>
+<h2 id="la-filosofía-un-problema-una-solución-probado">La filosofía: un problema, una solución, probado</h2>
+<p>No hay magia aquí no existe en este mundo del sysadmin. Hay un diagnóstico honesto (los sectores malos están en el espacio libre), una decisión contraintuitiva (ficheros, no bloques) y un detalle importante que ahorra horas de espera y trabajo (replicar los UUID). Y, sobre todo, <strong>lo probé y funciona</strong>: el servidor lleva horas corriendo sobre el disco nuevo como si nada hubiera pasado.</p>
+<p>Si te toca cambiar un disco que agoniza, recuerda las tres ideas:</p>
+<ol>
+<li><strong>Copia a ficheros, no a bloques</strong> —esquivas los sectores muertos—.</li>
+<li><strong>Replica PARTUUID y UUID</strong> —arranca sin tocar GRUB—.</li>
+<li><strong>Trabaja con el origen encendido</strong> —el único apagado, el del cambio—.</li>
+</ol>
+<p>El disco viejo lo guardo. Por si acaso. Pero no voy a volver a él ni de broma.</p>
+<hr>
+<blockquote>
+<p>DISCLAIMER_PLACEHOLDER</p>
+</blockquote>
+<p>CIERRE_PLACEHOLDER</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/linux/" rel="tag">linux</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/ssd/" rel="tag">ssd</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/clonar-disco/" rel="tag">clonar disco</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/sectores-defectuosos/" rel="tag">sectores defectuosos</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/disco-defectuoso/" rel="tag">disco defectuoso</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/ddrescue/" rel="tag">ddrescue</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/tar/" rel="tag">tar</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/btrfs/" rel="tag">btrfs</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/xfs/" rel="tag">xfs</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/uuid/" rel="tag">uuid</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/partuuid/" rel="tag">partuuid</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/grub/" rel="tag">grub</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/uefi/" rel="tag">uefi</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/debian/" rel="tag">debian</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/recuperacion-de-datos/" rel="tag">recuperacion de datos</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/sysadmin/" rel="tag">sysadmin</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/homelab/" rel="tag">homelab</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

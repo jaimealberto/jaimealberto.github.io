@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Actualizar brickeó el router: rescate de un MikroTik con Netinstall - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="Actualizar RouterOS en hardware viejo brickeó el router. Cómo lo resucité con Netinstall desde un portátil x86, y por qué una Raspberry Pi no servía.">
+	<link rel="canonical" href="http://localhost:1313/post/106_rescate_mikrotik_netinstall/">
+		<meta property="og:url" content="http://localhost:1313/post/106_rescate_mikrotik_netinstall/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="Actualizar brickeó el router: rescate de un MikroTik con Netinstall">
+  <meta property="og:description" content="Actualizar RouterOS en hardware viejo brickeó el router. Cómo lo resucité con Netinstall desde un portátil x86, y por qué una Raspberry Pi no servía.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-11-11T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-11T00:00:00+00:00">
+    <meta property="article:tag" content="Mikrotik">
+    <meta property="article:tag" content="Routeros">
+    <meta property="article:tag" content="Netinstall">
+    <meta property="article:tag" content="Firmware">
+    <meta property="article:tag" content="Redes">
+    <meta property="article:tag" content="Homelab">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Actualizar brickeó el router: rescate de un MikroTik con Netinstall",
+  "description": "Actualizar RouterOS en hardware viejo brickeó el router. Cómo lo resucité con Netinstall desde un portátil x86, y por qué una Raspberry Pi no servía.",
+  "datePublished": "2026-11-11",
+  "dateModified": "2026-11-11",
+  "url": "http:\/\/localhost:1313\/post\/106_rescate_mikrotik_netinstall\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Actualizar brickeó el router: rescate de un MikroTik con Netinstall</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-11T00:00:00Z">11-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/redes/" rel="category">Redes</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/hardware/" rel="category">Hardware</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<blockquote>
+<p><em>Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.</em></p>
+</blockquote>
+<p>Hay una regla no escrita del sysadmin: <strong>la actualización que parecía trivial es la que te arruina la tarde</strong>. Este es el segundo artículo de la serie sobre recuperar hardware de red, y cuenta cómo un update rutinario dejó un router sin arrancar… y cómo lo devolví a la vida.</p>
+<h2 id="el-punto-de-partida">El punto de partida</h2>
+<p>Me llega un router MikroTik pequeño, de los clásicos de sobremesa. Funciona, pero trae un <strong>RouterOS de hace años</strong>, con su correspondiente lista de vulnerabilidades conocidas. Lo sensato parece obvio: actualizarlo a la última versión de su rama antes de ponerlo a hacer nada serio.</p>
+<p>Descargo el paquete oficial para su arquitectura, lo subo al router por FTP, compruebo que el propio sistema lo reconoce como válido, y reinicio para que instale. Hasta aquí, un procedimiento de manual.</p>
+<h2 id="el-brick">El brick</h2>
+<p>El router no vuelve.</p>
+<p>El LED de alimentación se queda fijo, pero no da señales de vida: no responde a ping, no aparece en el descubrimiento de vecinos, nada. El equipo tiene la memoria flash con <strong>algún bloque defectuoso</strong> —algo normal en hardware viejo— y, al reescribir el firmware entero, la operación ha fallado a medias. Resultado: un sistema corrupto que no arranca.</p>
+<p>Aquí es fácil entrar en pánico, pero hay un dato que lo cambia todo: <strong>el LED de alimentación enciende</strong>. Eso significa que el <em>bootloader</em> (el cargador de arranque de bajo nivel, por debajo del sistema operativo) sigue sano. Y mientras el bootloader viva, el equipo es <strong>recuperable</strong>.</p>
+<h2 id="netinstall-reinstalar-por-red-desde-cero">Netinstall: reinstalar por red desde cero</h2>
+<p>La herramienta de rescate de MikroTik se llama <strong>Netinstall</strong>. Funciona así: tu PC hace de servidor de arranque por red; el router arranca en un modo especial (manteniendo pulsado el botón de reset mientras le das corriente), pide una dirección por la red, y el servidor le <strong>reinstala el sistema operativo desde cero</strong>, formateando la memoria y esquivando los bloques dañados.</p>
+<p>Sobre el papel, 10 minutos. En la práctica, me topé con el primer muro.</p>
+<h2 id="el-muro-netinstall-es-x86-y-yo-quería-usar-una-raspberry-pi">El muro: Netinstall es x86, y yo quería usar una Raspberry Pi</h2>
+<p>Mi primer instinto fue usar una Raspberry Pi como servidor de Netinstall, igual que había hecho de puente con un switch en <a href="#">el artículo anterior</a>. Problema: el binario de Netinstall es <strong>solo para x86</strong> (arquitectura Intel/AMD), y la Pi es ARM.</p>
+<p>Intenté ejecutarlo <strong>emulado</strong> con QEMU. Y aquí está la lección técnica del día: Netinstall <strong>arrancaba y veía al router pedir arranque</strong>, pero nunca completaba el proceso. Una captura de tráfico lo dejó claro: llegaban las peticiones del router, pero <strong>las respuestas nunca salían</strong>. La emulación de QEMU no manejaba bien los paquetes de red de bajo nivel que Netinstall necesita enviar.</p>
+<p>Conclusión: para esto hace falta <strong>una máquina x86 de verdad, en la misma red física que el router</strong>. La solución fue un <strong>portátil x86 con un adaptador USB-Ethernet</strong>: el portátil sigue en su red normal por su tarjeta principal, y el router cuelga del adaptador USB en una red aislada. Netinstall nativo, sin emular, y a volar.</p>
+<h2 id="el-rescate-por-fin">El rescate, por fin</h2>
+<p>Con el portátil x86 de servidor:</p>
+<ol>
+<li>Lanzas Netinstall apuntando al paquete del sistema operativo.</li>
+<li>Conectas el router al adaptador por su <strong>puerto de arranque por red</strong>.</li>
+<li><strong>Modo arranque por red</strong>: desenchufas, mantienes pulsado el botón de reset, enchufas sin soltar, y aguantas hasta que el patrón de LEDs cambia. Entonces sueltas.</li>
+</ol>
+<p>El log cantó lo que quería oír:</p>
+<pre tabindex="0"><code>Discovered RouterBOARD...
+Formatting...
+Sending package...
+Sent reboot command
+</code></pre><p>El router reinició <strong>limpio</strong>, con el sistema reinstalado y formateado de cero. Resucitado.</p>
+<h2 id="los-tropiezos-que-me-quedan-por-contar">Los tropiezos que me quedan por contar</h2>
+<p>No todo fue recto. Netinstall permite aplicar un <strong>script de configuración automática</strong> en el primer arranque, y ahí me di de bruces con un detalle traicionero: ese script <strong>reemplaza la configuración de fábrica</strong>, así que si no incluyes la parte de red, el router arranca… <strong>sin IP</strong>, inalcanzable. También descubrí que automatizar la consola de estos equipos es un campo de minas (el eco del terminal, los cambios de contraseña forzados), y que a veces lo más rápido es que un humano teclee el paso delicado.</p>
+<p>Pero esas son batallas para otro apartado. La lección grande de hoy es doble:</p>
+<ul>
+<li><strong>En hardware viejo con la flash tocada, actualizar es un riesgo real.</strong> Si lo haces, ten preparado el plan de rescate <em>antes</em> de pulsar enter.</li>
+<li><strong>Netinstall necesita x86 nativo.</strong> Un portátil y un adaptador USB-Ethernet de tres euros valen más que la Pi más potente para esta tarea concreta.</li>
+</ul>
+<p>Un router que daba por muerto acabó la tarde con el sistema limpio y actualizado. No salió a la primera —ni a la segunda— pero salió. Y a veces esa es toda la victoria que necesitas.</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/mikrotik/" rel="tag">mikrotik</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/routeros/" rel="tag">routeros</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/netinstall/" rel="tag">netinstall</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/firmware/" rel="tag">firmware</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/redes/" rel="tag">redes</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/homelab/" rel="tag">homelab</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/reset-hardware/" rel="tag">reset-hardware</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/recuperacion/" rel="tag">recuperacion</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

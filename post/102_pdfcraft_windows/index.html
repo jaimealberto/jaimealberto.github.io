@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="Cómo instalar PdfCraft en Windows con winget: verificar que el paquete es el oficial, la instalación desatendida y, lo mejor, que las actualizaciones entran solas en el circuito del sistema. CLI y app gráfica incluidas.">
+	<link rel="canonical" href="http://localhost:1313/post/102_pdfcraft_windows/">
+		<meta property="og:url" content="http://localhost:1313/post/102_pdfcraft_windows/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo">
+  <meta property="og:description" content="Cómo instalar PdfCraft en Windows con winget: verificar que el paquete es el oficial, la instalación desatendida y, lo mejor, que las actualizaciones entran solas en el circuito del sistema. CLI y app gráfica incluidas.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-07T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-07T00:00:00+00:00">
+    <meta property="article:tag" content="Pdf">
+    <meta property="article:tag" content="Pdfcraft">
+    <meta property="article:tag" content="Windows">
+    <meta property="article:tag" content="Winget">
+    <meta property="article:tag" content="Rust">
+    <meta property="article:tag" content="Cli">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo",
+  "description": "Cómo instalar PdfCraft en Windows con winget: verificar que el paquete es el oficial, la instalación desatendida y, lo mejor, que las actualizaciones entran solas en el circuito del sistema. CLI y app gráfica incluidas.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "http:\/\/localhost:1313\/post\/102_pdfcraft_windows\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-12-07T00:00:00Z">07-12-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/herramientas/" rel="category">Herramientas</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/software-libre/" rel="category">Software Libre</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<figure>
+  <img src="/img/pdfcraft_windows.jpg" alt="PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo">
+</figure>
+
+<p>En el <a href="/post/100_pdfcraft_instalacion/">primer artículo</a> instalé PdfCraft en Linux a mano: descargar el binario, verificar el checksum, crear el lanzador. Para Windows puedes hacer exactamente lo mismo: tienes un instalador MSI firmado o un ZIP portable. Pero hay una vía mejor para quien quiera olvidarse del mantenimiento — porque luego salen versiones nuevas y ya sabes lo que pasa.</p>
+<p>Se llama <strong>winget</strong>, es el gestor de paquetes oficial de Windows, y con él la instalación se convierte en una línea. Pero lo que de verdad lo hace interesante no es instalar, es <strong>actualizar sin pensar</strong>.</p>
+<hr>
+<h2 id="qué-es-winget-y-por-qué-cambia-las-cosas">Qué es winget y por qué cambia las cosas</h2>
+<p><code>winget</code> (Windows Package Manager) es el equivalente a <code>apt</code> o <code>dnf</code> del mundo Linux, pero para Windows. Viene preinstalado en Windows 10 y 11 modernos. Instala software desde un repositorio oficial, verifica el hash de cada paquete por ti y —esto es la clave de la seguridad— lleva la cuenta de lo que tienes instalado para poder actualizarlo después.</p>
+<p>La diferencia con bajarse el MSI a mano no es la comodidad del primer día. Es que un programa instalado con winget entra en un <strong>inventario</strong> que puedes actualizar en bloque, igual que harías un <code>apt upgrade</code>. Lo instalas una vez y lo mantienes al día para siempre con un solo comando.</p>
+<hr>
+<h2 id="antes-de-instalar-verifica-que-es-el-paquete-oficial">Antes de instalar: verifica que es el paquete oficial</h2>
+<p>Que un paquete esté en el repositorio de winget no te exime de mirar qué estás instalando: seguridad ante todo. El repositorio es abierto y el buen hábito del checksum del primer artículo tiene aquí su equivalente: <strong>comprobar que el instalador apunta al origen oficial del proyecto</strong>.</p>
+<p>Primero, búscalo:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>winget search pdfcraft
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Nombre    Id                 Versión</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># PdfCraft  ArtCraft.PdfCraft  0.18.1</span>
+</span></span></code></pre></div><p>Y antes de instalar nada, pide la ficha completa y mira de dónde viene el binario:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>winget show ArtCraft.PdfCraft
+</span></span></code></pre></div><p>En la salida te interesan dos campos. El <strong>editor</strong> (debe ser el equipo del proyecto, no un tercero desconocido) y, sobre todo, la <strong>URL del instalador</strong>: tiene que apuntar al repositorio oficial de las <em>releases</em>, en este caso <code>github.com/storytold/pdfcraft/...</code>. Si la URL apunta a cualquier otro sitio, para. Es el mismo reflejo de siempre: saber qué ejecutas antes de ejecutarlo.</p>
+<p>Un apunte de honestidad: la versión que sirve winget suele ir un paso por detrás de la última publicada en GitHub. Si necesitas la bleeding edge, tira del MSI oficial. Si lo que quieres es una herramienta estable y que se mantenga sola, el pequeño retraso de winget es un precio más que razonable —y, como verás al final, se corrige solo.</p>
+<hr>
+<h2 id="la-instalación-una-línea">La instalación: una línea</h2>
+<p>Con la ficha revisada, instalar es esto:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>winget install --id ArtCraft.PdfCraft `
+</span></span><span style="display:flex;"><span>  --accept-package-agreements `
+</span></span><span style="display:flex;"><span>  --accept-source-agreements `
+</span></span><span style="display:flex;"><span>  --silent
+</span></span></code></pre></div><p>winget descarga el MSI oficial, <strong>verifica su hash automáticamente</strong> (si no cuadra, aborta solo) y lo instala en modo desatendido. El <code>--silent</code> evita el asistente gráfico; los dos <code>--accept-*</code> responden que sí a las licencias para que no se quede esperando. Al terminar devuelve código de salida <code>0</code> y listo.</p>
+<hr>
+<h2 id="lo-que-acabas-de-instalar-cli-y-app-juntas">Lo que acabas de instalar: CLI y app, juntas</h2>
+<p>A diferencia de Linux, donde la CLI y la app gráfica son descargas separadas, en Windows <strong>el paquete trae las dos piezas dentro</strong>. Las encontrarás en la carpeta de programas del usuario:</p>
+<pre tabindex="0"><code>%LOCALAPPDATA%\Programs\ArtCraft\PdfCraft\pdfcraft.exe      ← la app gráfica
+%LOCALAPPDATA%\Programs\ArtCraft\PdfCraft\pdfcraft-cli.exe  ← la CLI
+</code></pre><p>La app se abre desde el menú Inicio como cualquier otro programa. Y la CLI es idéntica a la de Linux, solo cambia la extensión:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>$cli = <span style="color:#e6db74">&#34;</span>$env:LOCALAPPDATA<span style="color:#e6db74">\Programs\ArtCraft\PdfCraft\pdfcraft-cli.exe&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&amp; $cli --version
+</span></span><span style="display:flex;"><span>&amp; $cli info     documento.pdf          <span style="color:#75715e"># metadatos en JSON</span>
+</span></span><span style="display:flex;"><span>&amp; $cli text     documento.pdf          <span style="color:#75715e"># extrae el texto, con sus acentos</span>
+</span></span><span style="display:flex;"><span>&amp; $cli render   documento.pdf --page <span style="color:#ae81ff">1</span> --out pagina.png
+</span></span><span style="display:flex;"><span>&amp; $cli combine  a.pdf b.pdf --out unido.pdf
+</span></span><span style="display:flex;"><span>&amp; $cli audit    documento.pdf          <span style="color:#75715e"># busca redacciones falsas</span>
+</span></span></code></pre></div><p>Si vas a usarla a menudo desde consola, añade esa carpeta a tu <code>PATH</code> y la invocas por su nombre. Todo lo que conté de la CLI en el primer artículo —la numeración de páginas que empieza en 1, el <code>audit</code> de redacciones falsas, el JSON rico del <code>info</code>— funciona igual aquí. Es el mismo binario en Rust, compilado para Windows.</p>
+<hr>
+<h2 id="el-motivo-real-actualizarlo-sin-pensar">El motivo real: actualizarlo sin pensar</h2>
+<p>Aquí está el pago de haber usado winget en vez del MSI a mano. Comprobar si hay versión nueva:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>winget upgrade
+</span></span></code></pre></div><p>Te lista todo lo que tiene actualización pendiente, PdfCraft incluido. Y para ponerlo al día:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>winget upgrade --id ArtCraft.PdfCraft   <span style="color:#75715e"># solo PdfCraft</span>
+</span></span><span style="display:flex;"><span>winget upgrade --all                     <span style="color:#75715e"># todo lo gestionado por winget</span>
+</span></span></code></pre></div><p>Esto es lo que no te da descargar el instalador a mano. Un programa instalado por fuera de winget se queda congelado en la versión que bajaste hasta que te acuerdes de repetir el proceso. Uno instalado con winget aparece en <code>winget upgrade</code> y se actualiza en el mismo gesto con el que mantienes el resto del sistema.</p>
+<p>Y si tienes alguna automatización —una tarea programada, un script que corra <code>winget upgrade</code> de madrugada, o un panel que te avise de pendientes—, PdfCraft <strong>entra solo en ese circuito</strong> sin que tengas que hacer nada especial. Instalar bien el primer día es lo que te ahorra el mantenimiento manual todos los demás.</p>
+<hr>
+<h2 id="y-si-prefieres-no-usar-winget">¿Y si prefieres no usar winget?</h2>
+<p>Es una opción perfectamente válida. En las <em>releases</em> oficiales tienes, para Windows:</p>
+<ul>
+<li><strong>MSI firmado</strong> (x64, x86 y ARM64): instalación clásica con doble clic.</li>
+<li><strong>ZIP portable</strong>: descomprimir y ejecutar, sin permisos de administrador ni tocar el sistema.</li>
+</ul>
+<p>En ambos casos, la <code>pdfcraft-cli.exe</code> viaja dentro del paquete. Si eliges esta vía, recupera el reflejo del primer artículo: descarga el <code>SHA256SUMS.txt</code> de la <em>release</em> y verifica el hash antes de ejecutar nada. Lo que ganas en independencia del repositorio lo pagas teniendo que actualizar tú a mano.</p>
+<hr>
+<h2 id="el-valor-real">El valor real</h2>
+<p>Instalar software en Windows lleva años significando &ldquo;busca la web oficial, confía en que es la buena, baja el .exe y dale a siguiente-siguiente-siguiente&rdquo;. winget le da la vuelta: un origen verificable, un hash comprobado solo, y —lo que más vale— un inventario que puedes mantener al día de golpe.</p>
+<p>PdfCraft encaja perfecto en ese modelo porque es lo que es: software libre, local, sin telemetría, que hace su trabajo sin pedirte tus documentos a cambio. Instalarlo de la forma que además lo mantiene actualizado solo es cerrar el círculo. La herramienta es tuya, está en tu máquina, y seguir al día no te va a costar ni un clic.</p>
+<hr>
+<p><strong>Relacionado:</strong></p>
+<ul>
+<li><a href="/post/100_pdfcraft_instalacion/">PdfCraft: un editor de PDF local, en Rust y sin nube</a></li>
+<li><a href="/post/101_pdfcraft_mcp/">Convierte una herramienta local en un MCP de tu agente</a></li>
+</ul>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/pdf/" rel="tag">pdf</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/pdfcraft/" rel="tag">pdfcraft</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/windows/" rel="tag">windows</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/winget/" rel="tag">winget</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/rust/" rel="tag">rust</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/cli/" rel="tag">cli</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/software-libre/" rel="tag">software libre</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/privacidad/" rel="tag">privacidad</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/soberan%C3%ADa-digital/" rel="tag">soberanía digital</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/herramientas/" rel="tag">herramientas</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/ofim%C3%A1tica/" rel="tag">ofimática</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/open-source/" rel="tag">open source</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

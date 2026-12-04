@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Edge on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/edge/</link>
+    <description>Recent content in Edge on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/edge/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Una página de mantenimiento para un túnel caído, con un Cloudflare Worker</title>
+      <link>http://localhost:1313/post/111_warpgate_pagina_mantenimiento/</link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/111_warpgate_pagina_mantenimiento/</guid>
+      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/warpgate_pagina_mantenimiento.jpg&#34; alt=&#34;Página de mantenimiento de marca servida por un Cloudflare Worker cuando el túnel está caído&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;Tu enfoque determina tu realidad.&amp;rdquo;&lt;/em&gt; — Qui-Gon Jinn&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Esta es la cuarta parada de la serie sobre el bastión &lt;a href=&#34;https://github.com/warp-tech/warpgate&#34;&gt;Warpgate&lt;/a&gt;. Monté la prueba de concepto, documenté el acceso &lt;em&gt;clientless&lt;/em&gt;, la supervisión a cuatro ojos y el truco para gestionar un Windows cerrado. Y entonces llegó el momento prosaico: &lt;strong&gt;apagar el PoC para liberar recursos&lt;/strong&gt;. Problema inmediato: el subdominio del bastión seguía publicado, y cualquiera que entrara se topaba con la página de error cruda de Cloudflare —ese &lt;strong&gt;Error 1033&lt;/strong&gt; gris y feo que grita &amp;ldquo;aquí había algo y se ha roto&amp;rdquo;—.&lt;/p&gt;&#xA;&lt;p&gt;Quería algo mejor: una página de mantenimiento &lt;strong&gt;con mi marca&lt;/strong&gt;, que dijera con elegancia &amp;ldquo;esto está en mantenimiento, vuelve luego&amp;rdquo;. El obstáculo: mi cuenta de Cloudflare es la &lt;strong&gt;gratuita&lt;/strong&gt;, y las &lt;em&gt;custom error pages&lt;/em&gt; son cosa de los planes de pago. La buena noticia: hay una puerta de atrás, y es más potente que las páginas de error de pago. Se llama &lt;strong&gt;Workers&lt;/strong&gt;, y además resuelve un problema que las páginas estáticas no pueden: distinguir si el servicio sigue caído o ya ha revivido.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

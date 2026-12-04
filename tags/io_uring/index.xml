@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Io_uring on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/io_uring/</link>
+    <description>Recent content in Io_uring on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/io_uring/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Backups que se cuelgan tras actualizar Proxmox: el caso io_uring</title>
+      <link>http://localhost:1313/post/110_proxmox_backup_pbs_iouring/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/110_proxmox_backup_pbs_iouring/</guid>
+      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/proxmox_backup_iouring.jpg&#34; alt=&#34;Un backup de Proxmox a PBS que cuelga QEMU tras actualizar, causado por io_uring&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;Conoce a tu enemigo y conócete a ti mismo, y no temerás el resultado de cien batallas.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Una actualización rutinaria. De esas que haces un martes por la noche sin pensar, le das a &lt;code&gt;apt full-upgrade&lt;/code&gt;, reinicias y a dormir. A la mañana siguiente, el dashboard de monitorización en rojo: &lt;strong&gt;los backups nocturnos de dos máquinas virtuales habían fallado&lt;/strong&gt;. Y no un fallo cualquiera, sino uno que dejaba el proceso QEMU completamente colgado:&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;ERROR: VM 106 qmp command &amp;#39;cont&amp;#39; failed - got timeout&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Lo peor: el resto de invitados del mismo servidor se respaldaban sin problema. Solo esas dos. Spoiler: el culpable no era ni la VM, ni el disco, ni el servidor de backup. Era &lt;strong&gt;io_uring&lt;/strong&gt;, el motor de entrada/salida por defecto del disco. Y para llegar hasta él tuve que descartar, uno a uno, a todos los sospechosos obvios. Te cuento el camino, porque el método vale más que la respuesta.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
