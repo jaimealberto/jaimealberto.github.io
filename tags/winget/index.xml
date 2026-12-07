@@ -1,19 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Winget on JaimeAlberto.io</title>
-    <link>http://localhost:1313/tags/winget/</link>
-    <description>Recent content in Winget on JaimeAlberto.io</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/winget/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo</title>
-      <link>http://localhost:1313/post/102_pdfcraft_windows/</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/102_pdfcraft_windows/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/pdfcraft_windows.jpg&#34; alt=&#34;PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;En el &lt;a href=&#34;http://localhost:1313/post/100_pdfcraft_instalacion/&#34;&gt;primer artículo&lt;/a&gt; instalé PdfCraft en Linux a mano: descargar el binario, verificar el checksum, crear el lanzador. Para Windows puedes hacer exactamente lo mismo: tienes un instalador MSI firmado o un ZIP portable. Pero hay una vía mejor para quien quiera olvidarse del mantenimiento — porque luego salen versiones nuevas y ya sabes lo que pasa.&lt;/p&gt;&#xA;&lt;p&gt;Se llama &lt;strong&gt;winget&lt;/strong&gt;, es el gestor de paquetes oficial de Windows, y con él la instalación se convierte en una línea. Pero lo que de verdad lo hace interesante no es instalar, es &lt;strong&gt;actualizar sin pensar&lt;/strong&gt;.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Winget on JaimeAlberto.io</title><link>https://jaimealberto.io/tags/winget/</link><description>Recent content in Winget on JaimeAlberto.io</description><generator>Hugo</generator><language>es</language><lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://jaimealberto.io/tags/winget/index.xml" rel="self" type="application/rss+xml"/><item><title>PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo</title><link>https://jaimealberto.io/post/102_pdfcraft_windows/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/102_pdfcraft_windows/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/pdfcraft_windows.jpg" alt="PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;En el &lt;a href="https://jaimealberto.io/post/100_pdfcraft_instalacion/"&gt;primer artículo&lt;/a&gt; instalé PdfCraft en Linux a mano: descargar el binario, verificar el checksum, crear el lanzador. Para Windows puedes hacer exactamente lo mismo: tienes un instalador MSI firmado o un ZIP portable. Pero hay una vía mejor para quien quiera olvidarse del mantenimiento — porque luego salen versiones nuevas y ya sabes lo que pasa.&lt;/p&gt;
+&lt;p&gt;Se llama &lt;strong&gt;winget&lt;/strong&gt;, es el gestor de paquetes oficial de Windows, y con él la instalación se convierte en una línea. Pero lo que de verdad lo hace interesante no es instalar, es &lt;strong&gt;actualizar sin pensar&lt;/strong&gt;.&lt;/p&gt;</description></item></channel></rss>

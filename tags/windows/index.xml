@@ -1,40 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Windows on JaimeAlberto.io</title>
-    <link>http://localhost:1313/tags/windows/</link>
-    <description>Recent content in Windows on JaimeAlberto.io</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/windows/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo</title>
-      <link>http://localhost:1313/post/102_pdfcraft_windows/</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/102_pdfcraft_windows/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/pdfcraft_windows.jpg&#34; alt=&#34;PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;En el &lt;a href=&#34;http://localhost:1313/post/100_pdfcraft_instalacion/&#34;&gt;primer artículo&lt;/a&gt; instalé PdfCraft en Linux a mano: descargar el binario, verificar el checksum, crear el lanzador. Para Windows puedes hacer exactamente lo mismo: tienes un instalador MSI firmado o un ZIP portable. Pero hay una vía mejor para quien quiera olvidarse del mantenimiento — porque luego salen versiones nuevas y ya sabes lo que pasa.&lt;/p&gt;&#xA;&lt;p&gt;Se llama &lt;strong&gt;winget&lt;/strong&gt;, es el gestor de paquetes oficial de Windows, y con él la instalación se convierte en una línea. Pero lo que de verdad lo hace interesante no es instalar, es &lt;strong&gt;actualizar sin pensar&lt;/strong&gt;.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Clonación en el homelab real: cuándo usas Clonezilla, cuándo PBS y cuándo Macrium (y por qué no son intercambiables)</title>
-      <link>http://localhost:1313/post/91_clonacion_sistemas/</link>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/91_clonacion_sistemas/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/clonacion_sistemas.jpg&#34; alt=&#34;Clonezilla, Proxmox Backup Server y Macrium Reflect: tres herramientas de clonación y backup para tres casos de uso distintos&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;El que sabe cuándo puede luchar y cuándo no, saldrá victorioso.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Cada pocas semanas, alguien me pregunta lo mismo: &lt;em&gt;&amp;quot;¿con qué hago el backup / la copia / el clon?&amp;quot;&lt;/em&gt;. Y la respuesta sincera es la que menos gusta: &lt;strong&gt;depende&lt;/strong&gt;. No porque me quiera escaquear, sino porque &amp;ldquo;copiar un sistema&amp;rdquo; son en realidad tres problemas distintos que la gente mete en el mismo saco: clonar un disco físico, respaldar máquinas virtuales y proteger un Windows concreto. Tres problemas, tres herramientas, y no son intercambiables.&lt;/p&gt;&#xA;&lt;p&gt;En mi homelab conviven las tres: &lt;strong&gt;Clonezilla&lt;/strong&gt; para los discos físicos, &lt;strong&gt;Proxmox Backup Server&lt;/strong&gt; para lo virtualizado y, cuando el objetivo es un Windows de verdad, la familia de &lt;strong&gt;Macrium Reflect&lt;/strong&gt; y sus alternativas. Usar la equivocada no es que sea peor: muchas veces directamente &lt;strong&gt;no resuelve tu caso&lt;/strong&gt;. Te cuento cómo las reparto y por qué.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Tomar el control de un Windows sin WinRM, SMB ni SSH: el truco del irm | iex</title>
-      <link>http://localhost:1313/post/109_irm_iex_windows_sin_canal/</link>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/109_irm_iex_windows_sin_canal/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Te encuentras administrando un Windows por el que solo puedes entrar mirando la pantalla: tienes RDP o VNC, y nada más. Ni WinRM, ni SMB, ni SSH. Quieres instalarle un par de cosas y dejarlo gestionable de verdad, pero cada comando largo que tecleas &lt;strong&gt;a mano por un VNC&lt;/strong&gt; es una tortura: el teclado remoto cambia caracteres (el clásico &lt;code&gt;:&lt;/code&gt; que se convierte en &lt;code&gt;=&lt;/code&gt;), los pegados no funcionan bien y una URL de GitHub con su hash de más de cien caracteres es garantía de erratas.&lt;/p&gt;&#xA;&lt;p&gt;Necesitas un &lt;strong&gt;punto de apoyo&lt;/strong&gt;: una forma de ejecutar un script sin teclearlo entero. La solución más limpia que encontré cabe en una sola línea corta —fácil de teclear hasta por el peor VNC del mundo— y resuelve el problema de raíz. Es el patrón del &lt;strong&gt;mini servidor HTTP + &lt;code&gt;irm | iex&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>VNC y supervisión a cuatro ojos: un técnico trabaja, otro vigila (y la tarde que costó)</title>
-      <link>http://localhost:1313/post/108_vnc_supervision_cuatro_ojos/</link>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/108_vnc_supervision_cuatro_ojos/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;En el &lt;a href=&#34;http://localhost:1313/post/107_warpgate_bastion_jit/&#34;&gt;artículo anterior&lt;/a&gt; monté un bastión de acceso con Warpgate: SSH y RDP en el navegador, sin abrir puertos, con todo grabado. Funcionaba. Y entonces, como pasa siempre, el encargo creció: &lt;em&gt;&amp;quot;¿se puede añadir VNC y que un técnico trabaje mientras otro lo supervisa en tiempo real, sobre el mismo escritorio?&amp;quot;&lt;/em&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Suena a cambio de cinco minutos. Fue una tarde entera de peleas, con tres muros seguidos que no veía venir. Los cuento porque cada uno es una lección que te vas a encontrar tú también el día que montes VNC en serio.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Windows on JaimeAlberto.io</title><link>https://jaimealberto.io/tags/windows/</link><description>Recent content in Windows on JaimeAlberto.io</description><generator>Hugo</generator><language>es</language><lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://jaimealberto.io/tags/windows/index.xml" rel="self" type="application/rss+xml"/><item><title>PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo</title><link>https://jaimealberto.io/post/102_pdfcraft_windows/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/102_pdfcraft_windows/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/pdfcraft_windows.jpg" alt="PdfCraft en Windows: instálalo con winget y despreocúpate de actualizarlo"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;En el &lt;a href="https://jaimealberto.io/post/100_pdfcraft_instalacion/"&gt;primer artículo&lt;/a&gt; instalé PdfCraft en Linux a mano: descargar el binario, verificar el checksum, crear el lanzador. Para Windows puedes hacer exactamente lo mismo: tienes un instalador MSI firmado o un ZIP portable. Pero hay una vía mejor para quien quiera olvidarse del mantenimiento — porque luego salen versiones nuevas y ya sabes lo que pasa.&lt;/p&gt;
+&lt;p&gt;Se llama &lt;strong&gt;winget&lt;/strong&gt;, es el gestor de paquetes oficial de Windows, y con él la instalación se convierte en una línea. Pero lo que de verdad lo hace interesante no es instalar, es &lt;strong&gt;actualizar sin pensar&lt;/strong&gt;.&lt;/p&gt;</description></item></channel></rss>
