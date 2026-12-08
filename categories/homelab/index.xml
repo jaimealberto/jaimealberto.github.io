@@ -1,40 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Homelab on JaimeAlberto.io</title>
-    <link>http://localhost:1313/categories/homelab/</link>
-    <description>Recent content in Homelab on JaimeAlberto.io</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/categories/homelab/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Backups que se cuelgan tras actualizar Proxmox: el caso io_uring</title>
-      <link>http://localhost:1313/post/110_proxmox_backup_pbs_iouring/</link>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/110_proxmox_backup_pbs_iouring/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/proxmox_backup_iouring.jpg&#34; alt=&#34;Un backup de Proxmox a PBS que cuelga QEMU tras actualizar, causado por io_uring&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;Conoce a tu enemigo y conócete a ti mismo, y no temerás el resultado de cien batallas.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Una actualización rutinaria. De esas que haces un martes por la noche sin pensar, le das a &lt;code&gt;apt full-upgrade&lt;/code&gt;, reinicias y a dormir. A la mañana siguiente, el dashboard de monitorización en rojo: &lt;strong&gt;los backups nocturnos de dos máquinas virtuales habían fallado&lt;/strong&gt;. Y no un fallo cualquiera, sino uno que dejaba el proceso QEMU completamente colgado:&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;ERROR: VM 106 qmp command &amp;#39;cont&amp;#39; failed - got timeout&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Lo peor: el resto de invitados del mismo servidor se respaldaban sin problema. Solo esas dos. Spoiler: el culpable no era ni la VM, ni el disco, ni el servidor de backup. Era &lt;strong&gt;io_uring&lt;/strong&gt;, el motor de entrada/salida por defecto del disco. Y para llegar hasta él tuve que descartar, uno a uno, a todos los sospechosos obvios. Te cuento el camino, porque el método vale más que la respuesta.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Clonación en el homelab real: cuándo usas Clonezilla, cuándo PBS y cuándo Macrium (y por qué no son intercambiables)</title>
-      <link>http://localhost:1313/post/91_clonacion_sistemas/</link>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/91_clonacion_sistemas/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/clonacion_sistemas.jpg&#34; alt=&#34;Clonezilla, Proxmox Backup Server y Macrium Reflect: tres herramientas de clonación y backup para tres casos de uso distintos&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;El que sabe cuándo puede luchar y cuándo no, saldrá victorioso.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Cada pocas semanas, alguien me pregunta lo mismo: &lt;em&gt;&amp;quot;¿con qué hago el backup / la copia / el clon?&amp;quot;&lt;/em&gt;. Y la respuesta sincera es la que menos gusta: &lt;strong&gt;depende&lt;/strong&gt;. No porque me quiera escaquear, sino porque &amp;ldquo;copiar un sistema&amp;rdquo; son en realidad tres problemas distintos que la gente mete en el mismo saco: clonar un disco físico, respaldar máquinas virtuales y proteger un Windows concreto. Tres problemas, tres herramientas, y no son intercambiables.&lt;/p&gt;&#xA;&lt;p&gt;En mi homelab conviven las tres: &lt;strong&gt;Clonezilla&lt;/strong&gt; para los discos físicos, &lt;strong&gt;Proxmox Backup Server&lt;/strong&gt; para lo virtualizado y, cuando el objetivo es un Windows de verdad, la familia de &lt;strong&gt;Macrium Reflect&lt;/strong&gt; y sus alternativas. Usar la equivocada no es que sea peor: muchas veces directamente &lt;strong&gt;no resuelve tu caso&lt;/strong&gt;. Te cuento cómo las reparto y por qué.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Clonar un disco que se muere: copia a ficheros, no a bloques</title>
-      <link>http://localhost:1313/post/99_clonar_disco_moribundo/</link>
-      <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/99_clonar_disco_moribundo/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/clonar_disco_moribundo.jpg&#34; alt=&#34;Clonar un disco con sectores defectuosos a nivel de ficheros para migrarlo a un disco sano&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;En mitad del caos, también hay oportunidad.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;El disco de mi servidor de monitorización llevaba días muriéndose despacio, nada es eterno y mucho menos el hardware. Cada pocas horas, un sector nuevo dejaba de responder. La config seguía ahí, los servicios seguían funcionado… pero era cuestión de tiempo que un sector defectuoso cayera justo encima de un fichero crítico y todo fuera a tomar &amp;hellip;. vientos.&lt;/p&gt;&#xA;&lt;p&gt;Por fin pude comprar un disco nuevo, que segun esta el mercado &amp;hellip;&amp;hellip;. El problema no era el hardware: era &lt;strong&gt;cómo pasar el sistema de un disco que ya no se puede leer entero a uno limpio, sin reinstalar y sin perder la configuración&lt;/strong&gt;. Y hacerlo con el servidor encendido, porque apagar o reiniciarlo podria morir el el proceso.&lt;/p&gt;&#xA;&lt;p&gt;Spoiler: se puede. Y la clave es contraintuitiva —&lt;strong&gt;no clones los bloques, clona los ficheros&lt;/strong&gt;—. Ahora te cuento el porqué y el cómo.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Cloudflare R2: alternativa a S3 sin egress y 10 GB gratis</title>
-      <link>http://localhost:1313/post/79_cloudflare_r2/</link>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/79_cloudflare_r2/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/cloudflare_r2.jpg&#34; alt=&#34;Cloudflare R2: object storage sin egress, compatible con S3 y 10 GB gratis&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;El que elige el terreno elige el resultado. Sun Tzu lo escribió pensando en batallas. Los proveedores de nube lo aplicaron a su modelo de precios.&lt;/p&gt;&#xA;&lt;p&gt;Almacenar en S3 es barato. Mover datos fuera de S3 — hacia internet, hacia otros servicios, hacia tus propios servidores — es donde Amazon recupera el margen. Se llama egress cost. Cada gigabyte que sale tiene un precio. Pones los datos dentro gratis. Sacarlos te cuesta.&lt;/p&gt;&#xA;&lt;p&gt;Cloudflare R2 nació para cambiar ese terreno. Sin egress. Sin asteriscos. Con compatibilidad total con la API de S3 — rclone, boto3 y aws-cli funcionan sin cambiar una línea. Y tiene un caso de uso que nadie documenta bien y que uso constantemente en el homelab: compartir un fichero desde la terminal y obtener una URL pública en dos segundos.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Homelab on JaimeAlberto.io</title><link>https://jaimealberto.io/categories/homelab/</link><description>Recent content in Homelab on JaimeAlberto.io</description><generator>Hugo</generator><language>es</language><lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://jaimealberto.io/categories/homelab/index.xml" rel="self" type="application/rss+xml"/><item><title>Backups que se cuelgan tras actualizar Proxmox: el caso io_uring</title><link>https://jaimealberto.io/post/110_proxmox_backup_pbs_iouring/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/110_proxmox_backup_pbs_iouring/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/proxmox_backup_iouring.jpg" alt="Un backup de Proxmox a PBS que cuelga QEMU tras actualizar, causado por io_uring"&gt;
+&lt;/figure&gt;
+
+&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;&amp;ldquo;Conoce a tu enemigo y conócete a ti mismo, y no temerás el resultado de cien batallas.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Una actualización rutinaria. De esas que haces un martes por la noche sin pensar, le das a &lt;code&gt;apt full-upgrade&lt;/code&gt;, reinicias y a dormir. A la mañana siguiente, el dashboard de monitorización en rojo: &lt;strong&gt;los backups nocturnos de dos máquinas virtuales habían fallado&lt;/strong&gt;. Y no un fallo cualquiera, sino uno que dejaba el proceso QEMU completamente colgado:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;ERROR: VM 106 qmp command &amp;#39;cont&amp;#39; failed - got timeout
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Lo peor: el resto de invitados del mismo servidor se respaldaban sin problema. Solo esas dos. Spoiler: el culpable no era ni la VM, ni el disco, ni el servidor de backup. Era &lt;strong&gt;io_uring&lt;/strong&gt;, el motor de entrada/salida por defecto del disco. Y para llegar hasta él tuve que descartar, uno a uno, a todos los sospechosos obvios. Te cuento el camino, porque el método vale más que la respuesta.&lt;/p&gt;</description></item></channel></rss>
