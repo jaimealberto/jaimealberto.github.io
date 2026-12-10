@@ -1,19 +1,9 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Rescuezilla on JaimeAlberto.io</title>
-    <link>http://localhost:1313/tags/rescuezilla/</link>
-    <description>Recent content in Rescuezilla on JaimeAlberto.io</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/rescuezilla/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Clonación en el homelab real: cuándo usas Clonezilla, cuándo PBS y cuándo Macrium (y por qué no son intercambiables)</title>
-      <link>http://localhost:1313/post/91_clonacion_sistemas/</link>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/91_clonacion_sistemas/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/clonacion_sistemas.jpg&#34; alt=&#34;Clonezilla, Proxmox Backup Server y Macrium Reflect: tres herramientas de clonación y backup para tres casos de uso distintos&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;em&gt;&amp;ldquo;El que sabe cuándo puede luchar y cuándo no, saldrá victorioso.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Cada pocas semanas, alguien me pregunta lo mismo: &lt;em&gt;&amp;quot;¿con qué hago el backup / la copia / el clon?&amp;quot;&lt;/em&gt;. Y la respuesta sincera es la que menos gusta: &lt;strong&gt;depende&lt;/strong&gt;. No porque me quiera escaquear, sino porque &amp;ldquo;copiar un sistema&amp;rdquo; son en realidad tres problemas distintos que la gente mete en el mismo saco: clonar un disco físico, respaldar máquinas virtuales y proteger un Windows concreto. Tres problemas, tres herramientas, y no son intercambiables.&lt;/p&gt;&#xA;&lt;p&gt;En mi homelab conviven las tres: &lt;strong&gt;Clonezilla&lt;/strong&gt; para los discos físicos, &lt;strong&gt;Proxmox Backup Server&lt;/strong&gt; para lo virtualizado y, cuando el objetivo es un Windows de verdad, la familia de &lt;strong&gt;Macrium Reflect&lt;/strong&gt; y sus alternativas. Usar la equivocada no es que sea peor: muchas veces directamente &lt;strong&gt;no resuelve tu caso&lt;/strong&gt;. Te cuento cómo las reparto y por qué.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rescuezilla on JaimeAlberto.io</title><link>https://jaimealberto.io/tags/rescuezilla/</link><description>Recent content in Rescuezilla on JaimeAlberto.io</description><generator>Hugo</generator><language>es</language><lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://jaimealberto.io/tags/rescuezilla/index.xml" rel="self" type="application/rss+xml"/><item><title>Clonezilla vs PBS vs Macrium: cuál usar y por qué no son intercambiables</title><link>https://jaimealberto.io/post/91_clonacion_sistemas/</link><pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/91_clonacion_sistemas/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/clonacion_sistemas.jpg" alt="Clonezilla, Proxmox Backup Server y Macrium Reflect: tres herramientas de clonación y backup para tres casos de uso distintos"&gt;
+&lt;/figure&gt;
+
+&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;&amp;ldquo;El que sabe cuándo puede luchar y cuándo no, saldrá victorioso.&amp;rdquo;&lt;/em&gt; — Sun Tzu&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Cada pocas semanas, alguien me pregunta lo mismo: &lt;em&gt;&amp;quot;¿con qué hago el backup / la copia / el clon?&amp;quot;&lt;/em&gt;. Y la respuesta sincera es la que menos gusta: &lt;strong&gt;depende&lt;/strong&gt;. No porque me quiera escaquear, sino porque &amp;ldquo;copiar un sistema&amp;rdquo; son en realidad tres problemas distintos que la gente mete en el mismo saco: clonar un disco físico, respaldar máquinas virtuales y proteger un Windows concreto. Tres problemas, tres herramientas, y no son intercambiables.&lt;/p&gt;
+&lt;p&gt;En mi homelab conviven las tres: &lt;strong&gt;Clonezilla&lt;/strong&gt; para los discos físicos, &lt;strong&gt;Proxmox Backup Server&lt;/strong&gt; para lo virtualizado y, cuando el objetivo es un Windows de verdad, la familia de &lt;strong&gt;Macrium Reflect&lt;/strong&gt; y sus alternativas. Usar la equivocada no es que sea peor: muchas veces directamente &lt;strong&gt;no resuelve tu caso&lt;/strong&gt;. Te cuento cómo las reparto y por qué.&lt;/p&gt;</description></item></channel></rss>
