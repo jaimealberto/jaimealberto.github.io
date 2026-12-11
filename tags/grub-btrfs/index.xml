@@ -1,19 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Grub-Btrfs on JaimeAlberto.io</title>
-    <link>http://localhost:1313/tags/grub-btrfs/</link>
-    <description>Recent content in Grub-Btrfs on JaimeAlberto.io</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/grub-btrfs/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Timeshift o snapper en Debian: por qué empecé con uno y acabé migrando todos mis portátiles al otro</title>
-      <link>http://localhost:1313/post/104_timeshift_snapper_btrfs_debian/</link>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/104_timeshift_snapper_btrfs_debian/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/timeshift_snapper.jpg&#34; alt=&#34;Timeshift y snapper: snapshots btrfs antes de cada apt en Debian, y la migración de uno a otro&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;Un disco que se abre solo hasta el login —como el que dejé cifrado con TPM2 en el &lt;a href=&#34;http://localhost:1313/post/103_luks_tpm2_autounlock_debian/&#34;&gt;artículo anterior&lt;/a&gt;— es un equipo cómodo. Y un equipo cómodo invita a dejar que se mantenga solo: que los parches entren sin que estés delante. Ahí nace un problema nuevo.&lt;/p&gt;&#xA;&lt;p&gt;Un sistema que se actualiza solo es cómodo hasta el día en que una actualización te rompe algo mientras no miras. La respuesta no es dejar de actualizar —un equipo sin parches es un equipo abierto—, sino poder &lt;strong&gt;volver atrás en treinta segundos&lt;/strong&gt; cuando pase. En btrfs eso casi no cuesta nada: una foto del sistema antes de cada &lt;code&gt;apt&lt;/code&gt;, y si el arranque se tuerce, restauras la de antes.&lt;/p&gt;&#xA;&lt;p&gt;Monté esto en el primer portátil con &lt;strong&gt;Timeshift&lt;/strong&gt; y funcionó a la primera. En el segundo, con un disco cifrado un poco más elaborado, Timeshift se plantó y no hubo manera. Ahí descubrí que la herramienta cómoda no sirve para todos los discos, y acabé migrando los dos equipos a &lt;strong&gt;snapper&lt;/strong&gt;. Te cuento el camino entero: por qué empecé con uno, por qué me cambié, y cuándo elegir cada uno.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Grub-Btrfs on JaimeAlberto.io</title><link>https://jaimealberto.io/tags/grub-btrfs/</link><description>Recent content in Grub-Btrfs on JaimeAlberto.io</description><generator>Hugo</generator><language>es</language><lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://jaimealberto.io/tags/grub-btrfs/index.xml" rel="self" type="application/rss+xml"/><item><title>Timeshift o snapper en Debian: por qué empecé con uno y acabé migrando todos mis portátiles al otro</title><link>https://jaimealberto.io/post/104_timeshift_snapper_btrfs_debian/</link><pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/104_timeshift_snapper_btrfs_debian/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/timeshift_snapper.jpg" alt="Timeshift y snapper: snapshots btrfs antes de cada apt en Debian, y la migración de uno a otro"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Un disco que se abre solo hasta el login —como el que dejé cifrado con TPM2 en el &lt;a href="https://jaimealberto.io/post/103_luks_tpm2_autounlock_debian/"&gt;artículo anterior&lt;/a&gt;— es un equipo cómodo. Y un equipo cómodo invita a dejar que se mantenga solo: que los parches entren sin que estés delante. Ahí nace un problema nuevo.&lt;/p&gt;
+&lt;p&gt;Un sistema que se actualiza solo es cómodo hasta el día en que una actualización te rompe algo mientras no miras. La respuesta no es dejar de actualizar —un equipo sin parches es un equipo abierto—, sino poder &lt;strong&gt;volver atrás en treinta segundos&lt;/strong&gt; cuando pase. En btrfs eso casi no cuesta nada: una foto del sistema antes de cada &lt;code&gt;apt&lt;/code&gt;, y si el arranque se tuerce, restauras la de antes.&lt;/p&gt;
+&lt;p&gt;Monté esto en el primer portátil con &lt;strong&gt;Timeshift&lt;/strong&gt; y funcionó a la primera. En el segundo, con un disco cifrado un poco más elaborado, Timeshift se plantó y no hubo manera. Ahí descubrí que la herramienta cómoda no sirve para todos los discos, y acabé migrando los dos equipos a &lt;strong&gt;snapper&lt;/strong&gt;. Te cuento el camino entero: por qué empecé con uno, por qué me cambié, y cuándo elegir cada uno.&lt;/p&gt;</description></item></channel></rss>
