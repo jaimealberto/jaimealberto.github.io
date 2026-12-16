@@ -6,12 +6,12 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
+	<meta name="description" content="Circulan listas de 100 &#39;técnicas&#39; para Claude. Las 10 que de verdad uso a diario en producción, por qué estas y no otras, y cómo se combinan entre sí.">
 	<link rel="canonical" href="http://localhost:1313/post/96_tecnicas_claude_seleccion/">
 		<meta property="og:url" content="http://localhost:1313/post/96_tecnicas_claude_seleccion/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales">
-  <meta property="og:description" content="INTRO_PLACEHOLDER">
+  <meta property="og:description" content="Circulan listas de 100 &#39;técnicas&#39; para Claude. Las 10 que de verdad uso a diario en producción, por qué estas y no otras, y cómo se combinan entre sí.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
@@ -21,13 +21,13 @@
     <meta property="article:tag" content="Ia">
     <meta property="article:tag" content="Prompt">
     <meta property="article:tag" content="Productividad">
-    <meta property="article:tag" content="Claude Code">
+    <meta property="article:tag" content="Claude-Code">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales",
-  "description": "\u003cfigure\u003e\n  \u003cimg src=\u0022\/img\/tecnicas_claude_seleccion.jpg\u0022 alt=\u0022De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales\u0022\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eINTRO_PLACEHOLDER\u003c\/p\u003e",
+  "description": "Circulan listas de 100 \u0027técnicas\u0027 para Claude. Las 10 que de verdad uso a diario en producción, por qué estas y no otras, y cómo se combinan entre sí.",
   "datePublished": "2026-01-01",
   "dateModified": "2026-01-01",
   "url": "http:\/\/localhost:1313\/post\/96_tecnicas_claude_seleccion\/",
@@ -139,7 +139,7 @@
   <img src="/img/tecnicas_claude_seleccion.jpg" alt="De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales">
 </figure>
 
-<p>INTRO_PLACEHOLDER</p>
+<p>Internet está lleno de infografías con &ldquo;100 técnicas para dominar Claude&rdquo;. Son bonitas, se comparten mucho y tienen un problema: nadie usa cien técnicas. Yo no, desde luego. Después de meses usando Claude a diario para operar mi infraestructura y escribir este blog, la lista real de lo que de verdad aplico cabe en los dedos de dos manos. Estas son esas diez, con el porqué de cada una. No son las más llamativas; son las que sobreviven al uso real.</p>
 <p><strong>Índice</strong></p>
 <ul>
 <li><a href="#de-100-a-10-el-criterio-de-selecci%C3%B3n">De 100 a 10: el criterio de selección</a></li>
@@ -148,13 +148,44 @@
 </ul>
 <hr>
 <h2 id="de-100-a-10-el-criterio-de-selección">De 100 a 10: el criterio de selección</h2>
+<p>Mi filtro para quedarme con una técnica es brutal y tiene una sola pregunta: <strong>¿la sigo usando a la tercera semana?</strong> La mayoría de los &ldquo;trucos&rdquo; virales son fuegos artificiales: los pruebas, hacen gracia un día y los olvidas. Lo que queda después de ese desgaste es lo que de verdad aporta. Todas las de esta lista han pasado ese filtro: las uso sin pensarlas, porque me ahorran tiempo o me evitan disgustos de forma medible. Si una técnica no hace ni una cosa ni la otra, no está aquí.</p>
 <h2 id="las-10-técnicas">Las 10 técnicas</h2>
+<ol>
+<li>
+<p><strong>Dale forma de verificar su trabajo.</strong> La número uno, y por goleada. Si el modelo puede comprobar lo que hace —ejecutar un test, un <code>curl</code>, un <code>systemctl status</code>—, la calidad se dispara. No le pido que confíe en que algo funciona: le pido que lo demuestre.</p>
+</li>
+<li>
+<p><strong>Plan Mode antes de lo gordo.</strong> Para cualquier tarea de más de tres pasos o que toque algo difícil de revertir, primero el plan, luego la ejecución. Ver el plan antes de que actúe me ha salvado de más de un camino equivocado tomado con mucha seguridad.</p>
+</li>
+<li>
+<p><strong>Contexto por delante.</strong> Antes de lanzar una tarea compleja, dejo claras tres cosas: qué quiero (objetivo), qué no se puede tocar (restricciones) y cómo sabremos que está hecho (criterio de aceptación). Cinco líneas al principio ahorran media hora de correcciones.</p>
+</li>
+<li>
+<p><strong>Memoria persistente.</strong> Un fichero de instrucciones del proyecto y unas notas de decisiones hacen que no tenga que explicar lo mismo cada día. Es la diferencia entre un becario nuevo cada mañana y uno que ya conoce la casa.</p>
+</li>
+<li>
+<p><strong>Pedir el razonamiento.</strong> En problemas peliagudos, &ldquo;piénsalo paso a paso antes de responder&rdquo; cambia el resultado. No es un conjuro: es darle espacio para no disparar a la primera idea.</p>
+</li>
+<li>
+<p><strong>Trocear y delegar.</strong> Cuando una tarea es grande y separable, repartirla en subagentes que trabajan en paralelo acelera de verdad. El matiz: solo cuando las partes son independientes; si hay dependencias, en orden. Un subagente de más cuesta y añade ruido.</p>
+</li>
+<li>
+<p><strong>Un chat nuevo para un tema nuevo.</strong> Gestionar el contexto es media batalla. Arrastrar una conversación kilométrica degrada las respuestas; empezar limpio para un tema distinto las mejora. Cerrar y abrir no es perder trabajo, es higiene.</p>
+</li>
+<li>
+<p><strong>Comandos propios.</strong> Lo que repito, lo guardo como comando reutilizable. Mi flujo de publicar un artículo, de revisar la infraestructura, de cerrar la sesión… cada uno es un atajo que me monté yo. Ese es el verdadero &ldquo;modo experto&rdquo;.</p>
+</li>
+<li>
+<p><strong>Iterar, no acertar a la primera.</strong> La primera respuesta es un borrador. &ldquo;Casi, pero cambia esto y aquello&rdquo; llega más lejos que intentar el prompt perfecto de una sola tacada. Trabajo con el modelo, no le encargo y me voy.</p>
+</li>
+<li>
+<p><strong>Automatizar lo repetitivo con enganches.</strong> Lo que pasa siempre —comprobar el estado al arrancar, avisar de algo al terminar— no lo dejo a la memoria: lo convierto en un <em>hook</em> que se dispara solo. La IA propone; la automatización garantiza.</p>
+</li>
+</ol>
 <h2 id="cómo-combinarlas">Cómo combinarlas</h2>
-<hr>
-<blockquote>
-<p>DISCLAIMER_PLACEHOLDER</p>
-</blockquote>
-<p>CIERRE_PLACEHOLDER</p>
+<p>El secreto no es ninguna técnica suelta: es que <strong>se refuerzan entre sí</strong>. Una tarea seria en mi día a día las encadena casi todas sin darme cuenta. Lanzo con contexto por delante (3), en Plan Mode (2), apoyándome en la memoria del proyecto (4); si es grande, troceo y delego (6); exijo que verifique cada paso (1) y que me enseñe la evidencia; itero sobre el resultado (9); y lo que vea que repito, lo acabo convirtiendo en comando (8) o en hook (10).</p>
+<p>Visto así, las diez no son diez trucos: son un <strong>método</strong>. Y por eso aguantan la tercera semana cuando los cien trucos virales ya se han evaporado. Si tuviera que resumirlo en una frase para quien empieza: deja de buscar el atajo mágico y monta tu sistema. Pocas piezas, bien combinadas, usadas siempre. Eso es lo que convierte la IA en una herramienta de trabajo de verdad, y no en un juguete que impresiona un rato.</p>
+<p><em>Con este cierro la mini-serie sobre sacarle partido a Claude: <a href="/post/88_configura_claude_desde_cero/">configurarlo desde cero</a>, <a href="/post/90_comandos_falsos_claude/">desmontar los comandos falsos</a>, <a href="/post/93_anatomia_prompt_claude/">la anatomía de un prompt</a> y, ahora, las técnicas que de verdad sobreviven al uso.</em></p>
 		</div>
 		<footer class="post__footer">
 			

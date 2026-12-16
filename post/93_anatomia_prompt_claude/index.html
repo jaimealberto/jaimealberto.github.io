@@ -6,12 +6,12 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo) - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
+	<meta name="description" content="Los 11 bloques de un buen prompt para un agente de IA —tarea, contexto, alcance, evidencia, memoria…— separan un encargo que funciona de uno que se tuerce.">
 	<link rel="canonical" href="http://localhost:1313/post/93_anatomia_prompt_claude/">
 		<meta property="og:url" content="http://localhost:1313/post/93_anatomia_prompt_claude/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)">
-  <meta property="og:description" content="INTRO_PLACEHOLDER">
+  <meta property="og:description" content="Los 11 bloques de un buen prompt para un agente de IA —tarea, contexto, alcance, evidencia, memoria…— separan un encargo que funciona de uno que se tuerce.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
@@ -20,14 +20,14 @@
     <meta property="article:tag" content="Claude">
     <meta property="article:tag" content="Ia">
     <meta property="article:tag" content="Prompt">
-    <meta property="article:tag" content="Claude Code">
+    <meta property="article:tag" content="Claude-Code">
     <meta property="article:tag" content="Productividad">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)",
-  "description": "\u003cfigure\u003e\n  \u003cimg src=\u0022\/img\/anatomia_prompt_claude.jpg\u0022 alt=\u0022Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)\u0022\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eINTRO_PLACEHOLDER\u003c\/p\u003e",
+  "description": "Los 11 bloques de un buen prompt para un agente de IA —tarea, contexto, alcance, evidencia, memoria…— separan un encargo que funciona de uno que se tuerce.",
   "datePublished": "2026-01-01",
   "dateModified": "2026-01-01",
   "url": "http:\/\/localhost:1313\/post\/93_anatomia_prompt_claude\/",
@@ -139,7 +139,7 @@
   <img src="/img/anatomia_prompt_claude.jpg" alt="Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)">
 </figure>
 
-<p>INTRO_PLACEHOLDER</p>
+<p>La diferencia entre quien dice &ldquo;la IA no me entiende&rdquo; y quien le saca trabajo de verdad casi nunca es el modelo: es el <strong>prompt</strong>. Y un buen prompt para una tarea seria no es una frase ingeniosa, es una estructura. Cuando le encargo algo complejo a mi asistente de infraestructura, el encargo tiene siempre las mismas piezas, aunque no las escriba como una lista. Son once bloques. Una vez los ves, no puedes dejar de verlos, y tus prompts dan un salto.</p>
 <p><strong>Índice</strong></p>
 <ul>
 <li><a href="#los-11-componentes-de-un-prompt">Los 11 componentes de un prompt</a></li>
@@ -157,22 +157,31 @@
 </ul>
 <hr>
 <h2 id="los-11-componentes-de-un-prompt">Los 11 componentes de un prompt</h2>
+<p>No hace falta meter los once en cada mensaje —para &ldquo;¿qué hora es en Tokio?&rdquo; sobra con uno—, pero cuanto más grande es la tarea, más de ellos conviene explicitar. Piénsalos como un menú del que eliges según el tamaño del encargo. Los dos primeros (tarea y contexto) casi siempre; el resto, según haga falta. Vamos uno a uno, con lo que significa cada uno y cómo lo aplico en la práctica.</p>
 <h2 id="tarea">Tarea</h2>
+<p>El qué. Parece obvio y es donde más gente falla: pedir &ldquo;mejora esto&rdquo; en vez de &ldquo;reescribe esta función para que maneje el caso de la lista vacía sin romperse&rdquo;. Un objetivo vago da un resultado vago. El verbo concreto y el resultado esperado son la mitad de un buen prompt.</p>
 <h2 id="archivos-de-contexto">Archivos de contexto</h2>
+<p>El modelo no adivina tu proyecto: se lo das. Los ficheros relevantes, el fragmento de log, la configuración que importa. Darle el contexto correcto de entrada es, con diferencia, lo que más multiplica la calidad. Un prompt perfecto sobre un contexto ausente no vale nada.</p>
 <h2 id="referencia">Referencia</h2>
+<p>El ejemplo a imitar. &ldquo;Hazlo con el mismo estilo que este otro módulo&rdquo;, &ldquo;sigue el formato de esta plantilla&rdquo;, un enlace a la documentación buena. Darle una referencia concreta le ahorra adivinar tu criterio, y a ti te ahorra corregir después.</p>
 <h2 id="esfuerzo">Esfuerzo</h2>
+<p>Cuánto quieres que piense. No toda tarea merece el mismo gasto: para una pregunta trivial, respuesta directa; para un diseño delicado, &ldquo;piénsalo a fondo antes de responder&rdquo;. Ajustar el esfuerzo al problema es eficiencia pura —ni malgastar razonamiento en lo simple, ni escatimarlo en lo difícil—.</p>
 <h2 id="actúa">Actúa</h2>
+<p>El rol. &ldquo;Actúa como un revisor de seguridad&rdquo;, &ldquo;ponte en la piel de alguien que no ha visto nunca este código&rdquo;. No es magia (lo vimos al desmontar los <a href="/post/90_comandos_falsos_claude/">comandos falsos</a>), pero sí es contexto útil: encuadra la respuesta en una perspectiva concreta.</p>
 <h2 id="alcance">Alcance</h2>
+<p>Los límites. Igual de importante que decir qué hacer es decir <strong>qué no tocar</strong>: &ldquo;no cambies la configuración de red&rdquo;, &ldquo;solo este fichero&rdquo;, &ldquo;no toques producción&rdquo;. El alcance es la barandilla que convierte una tarea potente en una tarea segura. En mi caso es una regla de hierro: hay cosas que el asistente no toca, y punto.</p>
 <h2 id="delega">Delega</h2>
+<p>Cuándo repartir el trabajo. Para tareas grandes y troceables, lanzar varios subagentes en paralelo acelera; para una cadena con dependencias, mejor en orden. Saber cuándo delegar —y cuándo no, porque un subagente de más cuesta tokens y añade ruido— es criterio que se aprende.</p>
 <h2 id="evidencia">Evidencia</h2>
+<p>La prueba. &ldquo;No me digas que funciona: enséñame la salida del test&rdquo;. Pedir evidencia es el mayor multiplicador de fiabilidad que conozco: obliga a verificar en vez de afirmar. Un resultado sin prueba es una hipótesis con buena presentación.</p>
 <h2 id="memoria">Memoria</h2>
+<p>El contexto que persiste entre conversaciones. Un fichero de instrucciones del proyecto, unas notas con tus convenciones y decisiones. Es lo que hace que no tengas que explicar lo mismo cada día. La memoria bien llevada es la diferencia entre un ayudante nuevo cada mañana y uno que ya conoce la casa.</p>
 <h2 id="punto-de-control">Punto de control</h2>
+<p>El &ldquo;para y confírmame antes de seguir&rdquo;. Para acciones difíciles de revertir, lo correcto no es que el agente tire para adelante: es que te enseñe el plan, o pregunte, antes de ejecutar. Los puntos de control son los que te dejan dormir tranquilo cuando le das herramientas de verdad.</p>
 <h2 id="informe">Informe</h2>
+<p>Cómo quieres el resultado. ¿Una tabla? ¿Un resumen de tres líneas? ¿El diff y nada más? Si no lo dices, el modelo elige por ti, y rara vez acierta con tu formato ideal. Definir la salida te ahorra la segunda vuelta.</p>
 <hr>
-<blockquote>
-<p>DISCLAIMER_PLACEHOLDER</p>
-</blockquote>
-<p>CIERRE_PLACEHOLDER</p>
+<p>Ninguno de estos once bloques es un truco secreto: son, en el fondo, lo mismo que le pedirías a un buen colaborador humano. Qué hacer, con qué, a imitar de qué, con cuánto cuidado, en qué papel, hasta dónde, con qué ayuda, probando qué, recordando qué, confirmando cuándo y entregando cómo. La gracia es que, una vez los tienes interiorizados, dejas de escribir prompts a ciegas y empiezas a <strong>diseñarlos</strong>. Y ahí es donde la herramienta empieza a trabajar para ti de verdad.</p>
 		</div>
 		<footer class="post__footer">
 			

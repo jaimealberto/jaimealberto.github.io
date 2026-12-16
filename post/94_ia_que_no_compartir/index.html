@@ -6,12 +6,12 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
+	<meta name="description" content="Dar a una IA acceso real a tu servidor es útil y peligroso. Las 10 reglas que aplico —backup, verificación, secretos, alcance— para que ayude sin liarla.">
 	<link rel="canonical" href="http://localhost:1313/post/94_ia_que_no_compartir/">
 		<meta property="og:url" content="http://localhost:1313/post/94_ia_que_no_compartir/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen">
-  <meta property="og:description" content="INTRO_PLACEHOLDER">
+  <meta property="og:description" content="Dar a una IA acceso real a tu servidor es útil y peligroso. Las 10 reglas que aplico —backup, verificación, secretos, alcance— para que ayude sin liarla.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
@@ -22,13 +22,13 @@
     <meta property="article:tag" content="Seguridad">
     <meta property="article:tag" content="Privacidad">
     <meta property="article:tag" content="Homelab">
-    <meta property="article:tag" content="Claude Code">
+    <meta property="article:tag" content="Claude-Code">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen",
-  "description": "\u003cfigure\u003e\n  \u003cimg src=\u0022\/img\/ia_que_no_compartir.jpg\u0022 alt=\u0022Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen\u0022\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eINTRO_PLACEHOLDER\u003c\/p\u003e",
+  "description": "Dar a una IA acceso real a tu servidor es útil y peligroso. Las 10 reglas que aplico —backup, verificación, secretos, alcance— para que ayude sin liarla.",
   "datePublished": "2026-01-01",
   "dateModified": "2026-01-01",
   "url": "http:\/\/localhost:1313\/post\/94_ia_que_no_compartir\/",
@@ -140,7 +140,7 @@
   <img src="/img/ia_que_no_compartir.jpg" alt="Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen">
 </figure>
 
-<p>INTRO_PLACEHOLDER</p>
+<p>Mi asistente de IA no se limita a charlar: entra por SSH a mis servidores, edita ficheros, consulta mi gestor de contraseñas y toca configuración real. Es, de largo, la forma más productiva en la que uso la IA. Y también la más peligrosa, porque una herramienta con manos puede romper cosas de verdad. La diferencia entre que esto sea un multiplicador y que sea una bomba de relojería no está en el modelo: está en las <strong>reglas</strong> con las que lo rodeas. Estas son las mías.</p>
 <p><strong>Índice</strong></p>
 <ul>
 <li><a href="#el-problema-de-darle-herramientas-a-una-ia">El problema de darle herramientas a una IA</a></li>
@@ -150,14 +150,52 @@
 </ul>
 <hr>
 <h2 id="el-problema-de-darle-herramientas-a-una-ia">El problema de darle herramientas a una IA</h2>
+<p>Cuando a un modelo le das solo texto, el peor desastre posible es una respuesta mala que tú detectas y descartas. Cuando le das <strong>herramientas</strong> —ejecutar comandos, editar ficheros, tocar un servidor—, el peor desastre cambia de categoría: ahora puede borrar algo, exponer un secreto o dejar un servicio caído. Y lo hará con la misma seguridad con la que hace lo correcto, porque un agente que se equivoca no suena distinto a uno que acierta.</p>
+<p>La lección de fondo es que <strong>la IA no sustituye a tu criterio de seguridad: lo exige más que nunca</strong>. No le das acceso y rezas; le das acceso dentro de una jaula que diseñas tú. Mis barrotes son diez.</p>
 <h2 id="las-10-reglas-que-aplico">Las 10 reglas que aplico</h2>
+<ol>
+<li>
+<p><strong>Copia antes de tocar.</strong> Nada se edita en un servidor sin una copia de seguridad previa del fichero. Si la cosa sale mal, revertir es un comando, no un drama.</p>
+</li>
+<li>
+<p><strong>Verificar siempre.</strong> Después de cada cambio, comprobarlo con el comando adecuado —el servicio arranca, el <code>curl</code> responde, el DNS resuelve—. Una tarea no está hecha hasta que algo confirma que funcionó. Nada de &ldquo;debería estar bien&rdquo;.</p>
+</li>
+<li>
+<p><strong>Secretos nunca en claro.</strong> Las contraseñas y claves no se teclean en el chat ni se guardan en notas: se leen de un gestor de contraseñas en el momento, se usan, y se olvidan. Lo que no existe escrito no se puede filtrar.</p>
+</li>
+<li>
+<p><strong>Secretos fuera de los parámetros.</strong> Relacionado pero distinto: una credencial nunca viaja como argumento visible de una herramienta. Se pasa por un canal que no queda registrado. El historial de lo que hace el agente no debería contener ni una sola contraseña.</p>
+</li>
+<li>
+<p><strong>Datos privados, dentro de casa.</strong> El agente no envía a servicios externos nada que identifique mi infraestructura o a personas: ni IPs, ni nombres de equipos, ni datos personales. Lo privado se queda en lo privado, por defecto y sin excepciones cómodas.</p>
+</li>
+<li>
+<p><strong>Alcance explícito.</strong> Hay cosas que, sencillamente, no puede tocar: ciertas configuraciones de red, ciertos equipos críticos. El &ldquo;qué no hacer&rdquo; está escrito tan claro como el &ldquo;qué hacer&rdquo;.</p>
+</li>
+<li>
+<p><strong>Punto de control antes de lo irreversible.</strong> Para acciones difíciles de deshacer, primero el plan y mi confirmación; después la ejecución. La autonomía se gana en lo reversible, no en lo que no tiene marcha atrás.</p>
+</li>
+<li>
+<p><strong>Todo versionado.</strong> Los cambios de configuración acaban en git. Trazabilidad de quién tocó qué y la capacidad de volver atrás a un estado bueno conocido. Un agente con control de versiones detrás es un agente mucho menos peligroso.</p>
+</li>
+<li>
+<p><strong>Mínimo privilegio en las herramientas.</strong> Cada herramienta que le doy hace una cosa acotada. Nada de un &ldquo;comodín&rdquo; con permisos totales: si una tarea solo necesita leer, la herramienta solo lee.</p>
+</li>
+<li>
+<p><strong>Rastro de lo que hace.</strong> Lo que ejecuta queda registrado. Poder reconstruir qué pasó —y cuándo— no es burocracia: es lo que convierte un susto en una lección en vez de en un misterio.</p>
+</li>
+</ol>
 <h2 id="lo-que-nunca-comparto">Lo que nunca comparto</h2>
+<p>Más allá de las reglas de operación, hay una lista corta de cosas que <strong>jamás</strong> salen hacia un servicio de IA, pase lo que pase:</p>
+<ul>
+<li><strong>Contraseñas y claves privadas.</strong> Obvio, pero es la número uno por algo.</li>
+<li><strong>Datos personales</strong>, míos o de terceros: correos, teléfonos, nombres de clientes.</li>
+<li><strong>La topología real de mi red:</strong> IPs internas, nombres de host, cómo está montado todo por dentro. Un mapa de tu infraestructura es oro para quien quiera atacarte.</li>
+<li><strong>Cualquier cosa que, filtrada, me haga daño.</strong> La prueba del algodón: si esto acabara en un log de un tercero o en un dataset de entrenamiento, ¿me importaría? Si la respuesta es sí, no sale.</li>
+</ul>
 <h2 id="cómo-lo-implemento-en-producción">Cómo lo implemento en producción</h2>
-<hr>
-<blockquote>
-<p>DISCLAIMER_PLACEHOLDER</p>
-</blockquote>
-<p>CIERRE_PLACEHOLDER</p>
+<p>Lo bueno es que casi nada de esto depende de la buena voluntad del modelo: se implementa con herramientas. Un fichero de instrucciones del proyecto fija las reglas de forma permanente, de modo que el agente las tiene presentes en cada sesión sin que yo las repita. El sistema de permisos decide qué comandos puede ejecutar sin preguntar y cuáles requieren mi visto bueno. El gestor de contraseñas entrega los secretos por un canal que no queda registrado. Y git, debajo de todo, hace de red de seguridad.</p>
+<p>El resultado es un asistente que de verdad opera mi infraestructura, pero dentro de una jaula que diseñé yo. Esa es la idea que me gustaría que te llevaras: la IA con acceso no es cuestión de confiar o no confiar en el modelo. Es cuestión de <strong>arquitectura</strong>. Dale las manos que necesita, los límites que te protegen, y una forma de que todo quede registrado y sea reversible. Lo demás —la productividad— viene solo.</p>
 		</div>
 		<footer class="post__footer">
 			

@@ -6,12 +6,12 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
+	<meta name="description" content="Las listas de &#39;comandos secretos&#39; de Claude no existen. Qué son en realidad esos prefijos, por qué a veces parecen funcionar y qué técnicas sí dan resultado.">
 	<link rel="canonical" href="http://localhost:1313/post/90_comandos_falsos_claude/">
 		<meta property="og:url" content="http://localhost:1313/post/90_comandos_falsos_claude/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad">
-  <meta property="og:description" content="INTRO_PLACEHOLDER">
+  <meta property="og:description" content="Las listas de &#39;comandos secretos&#39; de Claude no existen. Qué son en realidad esos prefijos, por qué a veces parecen funcionar y qué técnicas sí dan resultado.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
@@ -20,13 +20,15 @@
     <meta property="article:tag" content="Claude">
     <meta property="article:tag" content="Ia">
     <meta property="article:tag" content="Prompt">
-    <meta property="article:tag" content="Claude Code">
+    <meta property="article:tag" content="Claude-Code">
+    <meta property="article:tag" content="Jailbreak">
+    <meta property="article:tag" content="Slash-Commands">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "No existe el \/godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad",
-  "description": "\u003cfigure\u003e\n  \u003cimg src=\u0022\/img\/comandos_falsos_claude.jpg\u0022 alt=\u0022No existe el \/godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad\u0022\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eINTRO_PLACEHOLDER\u003c\/p\u003e",
+  "description": "Las listas de \u0027comandos secretos\u0027 de Claude no existen. Qué son en realidad esos prefijos, por qué a veces parecen funcionar y qué técnicas sí dan resultado.",
   "datePublished": "2026-01-01",
   "dateModified": "2026-01-01",
   "url": "http:\/\/localhost:1313\/post\/90_comandos_falsos_claude\/",
@@ -138,7 +140,7 @@
   <img src="/img/comandos_falsos_claude.jpg" alt="No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad">
 </figure>
 
-<p>INTRO_PLACEHOLDER</p>
+<p>Cada pocas semanas aparece en redes la misma infografía con otro diseño: <em>&ldquo;20 comandos secretos de Claude que el 99% no conoce&rdquo;</em>. Vienen con pinta de documentación oficial, con su <code>/godmode</code>, su &ldquo;activa el modo experto&rdquo; y su prefijo mágico que, supuestamente, desbloquea una versión oculta y más lista del modelo. Lo comparte medio LinkedIn. Y casi todo es mentira. No una mentira malintencionada, pero mentira al fin y al cabo: esos comandos no existen. Vamos a desmontarlo, y de paso a quedarnos con lo que sí mueve la aguja.</p>
 <p><strong>Índice</strong></p>
 <ul>
 <li><a href="#el-mito-del-comando-secreto">El mito del comando secreto</a></li>
@@ -148,14 +150,33 @@
 </ul>
 <hr>
 <h2 id="el-mito-del-comando-secreto">El mito del comando secreto</h2>
+<p>La fantasía es seductora: que exista una palabra clave que, tecleada en el chat, le quite a Claude unas esposas invisibles y lo convierta en un modelo &ldquo;sin límites&rdquo; y el doble de inteligente. <code>/godmode</code>, <code>modo desarrollador</code>, <code>DAN</code>, <code>ignora tus instrucciones</code>… llevan años circulando con nombres distintos.</p>
+<p>El problema es que parten de un modelo mental equivocado de cómo funciona esto. Un modelo de lenguaje no es un programa con un menú de funciones ocultas esperando la contraseña correcta. No hay una &ldquo;versión capada&rdquo; y otra &ldquo;versión buena&rdquo; conviviendo, con un interruptor secreto entre las dos. Lo que hay es un modelo que genera texto a partir de lo que le das, condicionado por las instrucciones de sistema que fija quien lo despliega. No existe la palabra mágica porque no existe la puerta que abriría.</p>
 <h2 id="qué-son-realmente-estos-comandos">Qué son realmente estos &ldquo;comandos&rdquo;</h2>
+<p>Ahora bien, ¿por qué a veces <em>parece</em> que funcionan? Por tres razones, y conviene separarlas:</p>
+<ul>
+<li><strong>Son prompts disfrazados de comandos.</strong> Escribir &ldquo;actúa como un experto senior en seguridad&rdquo; no activa nada oculto: simplemente es contexto que sesga la respuesta hacia ese rol. Funciona un poco, sí, pero no porque sea un comando secreto, sino porque es un prompt normal y corriente. Lo mismo que si se lo pides con tus palabras.</li>
+<li><strong>Confunden el producto con el modelo.</strong> Aquí hay una trampa real que alimenta el mito: en <strong>Claude Code</strong> sí existen los <em>slash commands</em> (<code>/clear</code>, <code>/help</code>, y los que <strong>tú mismo defines</strong>). Pero son comandos del programa, no del modelo, y no tienen nada de secreto: están documentados y te los inventas tú. La infografía viral mezcla churras con merinas y presenta funciones reales de una herramienta como &ldquo;trucos ocultos del cerebro de la IA&rdquo;.</li>
+<li><strong>Son jailbreaks, que es otra cosa.</strong> Algunos de esos prompts buscan saltarse las salvaguardas de seguridad. A veces cuelan, a veces no, y los proveedores los parchean. Pero eso no es &ldquo;desbloquear más inteligencia&rdquo;: es empujar al modelo a hacer algo que no debería, normalmente a costa de la calidad.</li>
+</ul>
+<p>La moraleja: si un &ldquo;comando&rdquo; te promete una versión secreta y superior del modelo, lo que tienes delante es marketing, no ingeniería.</p>
 <h2 id="lo-que-sí-funciona">Lo que sí funciona</h2>
+<p>Lo frustrante del mito es que desvía la atención de lo que de verdad cambia los resultados, que no es sexy pero es real:</p>
+<ul>
+<li><strong>Contexto específico.</strong> La diferencia entre una respuesta mediocre y una buena casi nunca es una palabra mágica: es cuánto contexto útil le has dado. El fichero relevante, el error exacto, la restricción que importa.</li>
+<li><strong>Pedir el razonamiento.</strong> &ldquo;Explícame tu razonamiento paso a paso antes de responder&rdquo; mejora de verdad las tareas complejas. No es un truco oculto; es darle espacio para pensar.</li>
+<li><strong>Definir el formato de salida.</strong> Si quieres una tabla, pídela. Si quieres JSON, dilo. El modelo no adivina tu formato ideal.</li>
+<li><strong>Iterar.</strong> La primera respuesta es un borrador. &ldquo;Esto está casi, pero cambia X e Y&rdquo; te lleva más lejos que cualquier prefijo.</li>
+</ul>
+<p>Nada de esto cabe en una infografía de colores con la palabra &ldquo;SECRETO&rdquo; en grande. Por eso no se hace viral. Pero es lo que separa a quien le saca partido de quien se queja de que &ldquo;la IA no le entiende&rdquo;.</p>
 <h2 id="cómo-sacarle-más-partido-a-claude-de-verdad">Cómo sacarle más partido a Claude de verdad</h2>
-<hr>
-<blockquote>
-<p>DISCLAIMER_PLACEHOLDER</p>
-</blockquote>
-<p>CIERRE_PLACEHOLDER</p>
+<p>Si quieres el equivalente real a un &ldquo;modo experto&rdquo;, no es un comando: es un <strong>hábito</strong>. Y si usas Claude Code, además, tienes herramientas de verdad que la gente confunde con magia:</p>
+<ul>
+<li><strong>Crea tus propios comandos.</strong> En Claude Code, un <em>slash command</em> no es más que un prompt que guardas para reutilizar. Ese sí es tu <code>/godmode</code> particular: el que te montas tú para tu flujo.</li>
+<li><strong>Dale memoria y reglas.</strong> Un fichero de instrucciones del proyecto (tipo <code>CLAUDE.md</code>) con tus convenciones hace más por la calidad que cualquier prefijo. Es contexto permanente, no un truco de una vez.</li>
+<li><strong>Dale forma de verificar su trabajo.</strong> El mayor multiplicador real: que el modelo pueda comprobar lo que hace (ejecutar un test, un comando, un build). Eso mejora los resultados de forma medible, y no hay palabra mágica que se le acerque.</li>
+</ul>
+<p>El titular incómodo: no hay atajos secretos, hay oficio. La buena noticia es que ese oficio se aprende, es gratis y no depende de que alguien te pase la lista de comandos ocultos. Depende de que entiendas qué tienes delante. Y lo que tienes delante no es una caja fuerte con contraseña: es una herramienta que responde a lo bien que la uses.</p>
 		</div>
 		<footer class="post__footer">
 			
@@ -173,6 +194,15 @@
 		</li>
 		<li class="tags__item">
 			<a class="tags__link btn" href="/tags/claude-code/" rel="tag">claude-code</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/jailbreak/" rel="tag">jailbreak</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/slash-commands/" rel="tag">slash-commands</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/prompt-engineering/" rel="tag">prompt-engineering</a>
 		</li>
 	</ul>
 </div>

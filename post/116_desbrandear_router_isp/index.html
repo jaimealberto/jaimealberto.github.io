@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Tu antiguo ISP te dejó un MikroTik: desbrandéalo y hazlo tuyo - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="El router que te dejó tu operador es un MikroTik con otra cara. Le quité el branding del ISP con Netinstall y el flag -b, y me llevé una sorpresa dentro.">
+	<link rel="canonical" href="http://localhost:1313/post/116_desbrandear_router_isp/">
+		<meta property="og:url" content="http://localhost:1313/post/116_desbrandear_router_isp/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="Tu antiguo ISP te dejó un MikroTik: desbrandéalo y hazlo tuyo">
+  <meta property="og:description" content="El router que te dejó tu operador es un MikroTik con otra cara. Le quité el branding del ISP con Netinstall y el flag -b, y me llevé una sorpresa dentro.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2027-01-07T00:00:00+00:00">
+    <meta property="article:modified_time" content="2027-01-07T00:00:00+00:00">
+    <meta property="article:tag" content="Mikrotik">
+    <meta property="article:tag" content="Routeros">
+    <meta property="article:tag" content="Netinstall">
+    <meta property="article:tag" content="Isp">
+    <meta property="article:tag" content="Reutilizar-Hardware">
+    <meta property="article:tag" content="Lte">
+    <meta property="og:image" content="https://www.jaimealberto.io/img/116_desbrandear_router_isp.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Tu antiguo ISP te dejó un MikroTik: desbrandéalo y hazlo tuyo",
+  "description": "El router que te dejó tu operador es un MikroTik con otra cara. Le quité el branding del ISP con Netinstall y el flag -b, y me llevé una sorpresa dentro.",
+  "datePublished": "2027-01-07",
+  "dateModified": "2027-01-07",
+  "url": "http:\/\/localhost:1313\/post\/116_desbrandear_router_isp\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Tu antiguo ISP te dejó un MikroTik: desbrandéalo y hazlo tuyo</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2027-01-07T00:00:00Z">07-01-2027</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>, <a class="meta__link" href="/categories/hardware/" rel="category">Hardware</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<p>Cambias de operador y te quedas con su router en un cajón. No lo devuelves porque ya estaba amortizado, pero tampoco lo usas: tiene el firmware del ISP, un nombre de modelo que no existe en ningún catálogo y una contraseña que no conoces.</p>
+<p>La mayoría acaba en la basura. Y es una pena, porque muchos de esos aparatos son <strong>MikroTik de gama media con otra pegatina</strong>. Este es el tercer artículo de la serie sobre recuperar hardware de red, y cuenta cómo convertí uno de esos CPE bloqueados en un router MikroTik limpio y de fábrica.</p>
+<h2 id="un-cpe-de-operador-es-un-mikrotik-con-otra-cara">Un CPE de operador es un MikroTik con otra cara</h2>
+<p>Los ISP no fabrican routers: compran hardware estándar y lo rebautizan. El que me tocó era un <strong>RB912UAG-2HPnD</strong> —un RouterBOARD normal y corriente— al que el operador le había puesto su propio nombre de modelo y su firmware personalizado.</p>
+<p>Rebrandear un MikroTik es poco más que cambiar unas cadenas de texto y bloquear la actualización por los canales normales. Por dentro sigue siendo RouterOS. Y RouterOS se puede reinstalar desde cero con la herramienta oficial de MikroTik: <strong>Netinstall</strong>.</p>
+<p>El objetivo es simple: dejar el router como recién salido de fábrica, con RouterOS oficial, sin rastro del operador y con el usuario <code>admin</code> bajo tu control.</p>
+<h2 id="por-qué-necesitas-un-pc-x86-y-no-una-raspberry-pi">Por qué necesitas un PC x86 (y no una Raspberry Pi)</h2>
+<p>Netinstall arranca el router por red (etherboot) y le inyecta el firmware. Para eso, el PC que lo ejecuta tiene que estar en la <strong>misma red física</strong> que el router, conectado por cable.</p>
+<p>Aquí viene la primera trampa: <strong>el binario de Netinstall es i386</strong>. Intenté correrlo en una Raspberry Pi bajo emulación y no hubo manera. El programa ve al router pedir arranque, pero las respuestas BOOTP nunca salen de la emulación. Lo confirmé con <code>tcpdump</code>: entraba la petición del router, no salía la respuesta.</p>
+<p>La solución que funciona es un <strong>portátil x86</strong> con un <strong>adaptador USB-ethernet</strong> dedicado al router. El portátil mantiene su conexión normal por su tarjeta de siempre, y el router cuelga del USB-ethernet en una red aparte.</p>
+<p>Hay un detalle que me costó tres intentos: <strong>NetworkManager le roba la IP estática al adaptador USB</strong> en cuanto la pones. Netinstall ve al cliente pero no le responde y se queda colgado. La cura es sacar el adaptador de las manos de NetworkManager antes de configurarlo:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nmcli dev set enxXXXXXXXX managed no
+</span></span><span style="display:flex;"><span>sudo ip addr add 192.168.88.10/24 dev enxXXXXXXXX
+</span></span></code></pre></div><p>Comprueba que la IP sigue puesta antes de lanzar nada. Si NetworkManager la ha quitado, Netinstall no va a funcionar.</p>
+<h2 id="el-error-que-casi-me-rinde-key-was-rejected">El error que casi me rinde: «Key was rejected»</h2>
+<p>Con todo montado, lancé Netinstall y el router aparecía… pero con un mensaje en bucle:</p>
+<pre tabindex="0"><code>Discovered RouterBOARD...
+Key was rejected
+</code></pre><p>Lo primero que piensas es que el operador ha metido un bloqueo de fábrica y que el aparato está muerto para otros usos. Estuve a punto de rendirme.</p>
+<p>No era eso. <strong><code>Key was rejected</code> casi siempre significa que tu Netinstall es demasiado viejo</strong> para el firmware que intentas instalar, no que el router esté bloqueado. Estaba usando una versión antigua.</p>
+<p>La lección vale para cualquier MikroTik que se resista: antes de dar un router por perdido, <strong>prueba con el Netinstall más nuevo</strong>. La última versión estable se consulta así:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -s https://upgrade.mikrotik.com/routeros/NEWESTa7.stable
+</span></span></code></pre></div><p>En las versiones 7, además, el binario cambió de nombre: ya no es <code>netinstall</code>, es <strong><code>netinstall-cli</code></strong>.</p>
+<h2 id="netinstall-con--b-quitar-el-branding-de-verdad">Netinstall con -b: quitar el branding de verdad</h2>
+<p>El flag que hace la magia es <strong><code>-b</code> (remove branding)</strong>. Reinstala RouterOS oficial y, de paso, borra la personalización del operador. Necesita Netinstall y RouterOS <strong>7.22 o superior</strong>.</p>
+<p>Antes de lanzarlo, prepara un pequeño script de configuración para que el router arranque ya con una IP conocida. Guárdalo como <code>config.scr</code> (la extensión <strong>.scr</strong> es obligatoria):</p>
+<pre tabindex="0"><code>/ip address add address=192.168.88.1/24 interface=ether1
+</code></pre><p>Y ahora el comando completo, con el paquete correspondiente a la arquitectura del router (este modelo es <code>mipsbe</code>):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo ./netinstall-cli -r -b -a 192.168.88.100 -s config.scr routeros-7.25.3-mipsbe.npk
+</span></span></code></pre></div><p>Netinstall queda esperando al cliente. Toca meter el router en modo etherboot, y aquí está el gesto que más gente falla.</p>
+<p>Con el router apagado, <strong>mantén pulsado el botón de reset mientras lo enchufas</strong>. No lo sueltes. Vas a ver el LED parpadear, luego quedarse fijo, y por fin <strong>apagarse del todo</strong>: es ahí, con el LED ya apagado, cuando sueltas. Si lo sueltas mientras parpadea, el router hace un reset normal y arranca RouterOS en vez de entrar en etherboot.</p>
+<p>Lo sabrás porque Netinstall pasa de esperar a trabajar:</p>
+<pre tabindex="0"><code>Received a BOOTP request (mips)
+Formatting...
+Sending package...
+Sent reboot command
+</code></pre><p>Si en cambio ves <code>Could not determine architecture for BOOTP request</code> en bucle, el router arrancó normal: apágalo y repite el ritual del botón con más paciencia.</p>
+<h2 id="dale-una-ip-y-olvídate-de-la-capa-2">Dale una IP y olvídate de la capa 2</h2>
+<p>MikroTik permite gestionar un router sin IP, hablando a nivel de enlace por su MAC (mac-telnet, WinBox por MAC). Sobre el papel es cómodo. En la práctica, a través de un adaptador USB-ethernet, es un desastre: <code>mactelnet</code> se caía con un volcado de memoria y WinBox se llenaba de errores de paquetes desordenados hasta reventar.</p>
+<p>Por eso el <code>config.scr</code> del paso anterior le da una <strong>IP fija</strong> al router (<code>192.168.88.1</code>). Con IP, todo va por TCP, ordenado y estable: SSH, WebFig y WinBox funcionan sin dramas.</p>
+<p>Un truco útil antes de entrar siquiera: puedes <strong>comprobar la versión de RouterOS sin hacer login</strong>, pidiendo la página de WebFig. Así confirmas que el desbrandeo funcionó sin gastar el cambio de contraseña obligatorio del primer acceso:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -s http://192.168.88.1/ | grep -o <span style="color:#e6db74">&#39;RouterOS v[0-9.]*&#39;</span>
+</span></span></code></pre></div><h2 id="entrar-webfig-ssh-y-winbox">Entrar: WebFig, SSH y WinBox</h2>
+<p>Con la IP puesta tienes tres puertas. <strong>WebFig</strong> en el puerto 80 desde el navegador. <strong>SSH</strong> si el modelo lo soporta (este, con CPU AR9342 y RouterOS 7, sí; otros modelos más antiguos tienen el SSH roto y hay que tirar de la API). Y <strong>WinBox</strong>, la herramienta gráfica de MikroTik.</p>
+<p>Si usas WinBox 4 en Linux sobre Wayland, se cae nada más abrir con un error de aserción. Se arregla forzándolo a X11:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>QT_QPA_PLATFORM<span style="color:#f92672">=</span>xcb ./WinBox
+</span></span></code></pre></div><p>El primer login con <code>admin</code> y sin contraseña te obliga a poner una. Ponla, guárdala en tu gestor de contraseñas y ya tienes el router bajo tu control, con RouterOS oficial y cero rastro del operador.</p>
+<h2 id="la-sorpresa-dentro-del-router-módem-lte">La sorpresa dentro del router: módem LTE</h2>
+<p>Al revisar las interfaces del router recién liberado me encontré algo que no esperaba:</p>
+<pre tabindex="0"><code>/interface lte print
+</code></pre><p>Tenía un <strong>módem LTE</strong> en una ranura miniPCIe, con la SIM del operador todavía puesta (pedía el PIN). Ese módem, comprado aparte, cuesta un dinero. Y venía de regalo dentro de un aparato que casi acaba en la basura.</p>
+<p>Es el mejor argumento para no tirar el router viejo del ISP: no solo recuperas un MikroTik de gama media, a veces recuperas también una tarjeta que ni sabías que tenías.</p>
+<h2 id="lo-que-te-llevas">Lo que te llevas</h2>
+<p>Un router de operador no es chatarra: es hardware estándar esperando a que le quites la cáscara. Con un portátil x86, un adaptador USB-ethernet y el Netinstall correcto, pasa de CPE bloqueado a router propio en media tarde.</p>
+<p>La próxima vez que cambies de compañía, antes de tirar su router, ábrele las tripas con un <code>/interface print</code>. Igual te llevas una sorpresa como la mía.</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/mikrotik/" rel="tag">mikrotik</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/routeros/" rel="tag">routeros</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/netinstall/" rel="tag">netinstall</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/isp/" rel="tag">isp</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/reutilizar-hardware/" rel="tag">reutilizar-hardware</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/lte/" rel="tag">lte</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/homelab/" rel="tag">homelab</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

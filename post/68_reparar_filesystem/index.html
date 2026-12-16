@@ -6,31 +6,32 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Cuando el disco no arranca: fsck y reparación de filesystems en Linux - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
+	<meta name="description" content="fsck en Linux sin romper nada: por qué se corrompe un filesystem, cómo forzar la revisión al arrancar, reparar en modo rescate y los casos de ext4, XFS y btrfs.">
 	<link rel="canonical" href="http://localhost:1313/post/68_reparar_filesystem/">
 		<meta property="og:url" content="http://localhost:1313/post/68_reparar_filesystem/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="Cuando el disco no arranca: fsck y reparación de filesystems en Linux">
-  <meta property="og:description" content="INTRO_PLACEHOLDER">
+  <meta property="og:description" content="fsck en Linux sin romper nada: por qué se corrompe un filesystem, cómo forzar la revisión al arrancar, reparar en modo rescate y los casos de ext4, XFS y btrfs.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2026-01-01T08:00:00+02:00">
-    <meta property="article:modified_time" content="2026-01-01T08:00:00+02:00">
+    <meta property="article:published_time" content="2026-12-17T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-17T00:00:00+00:00">
     <meta property="article:tag" content="Linux">
     <meta property="article:tag" content="Fsck">
     <meta property="article:tag" content="Filesystem">
     <meta property="article:tag" content="Debian">
     <meta property="article:tag" content="Ubuntu">
     <meta property="article:tag" content="Ext4">
+    <meta property="og:image" content="https://www.jaimealberto.io/img/reparar_filesystem.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cuando el disco no arranca: fsck y reparación de filesystems en Linux",
-  "description": "\u003cfigure\u003e\n  \u003cimg src=\u0022\/img\/reparar_filesystem.jpg\u0022 alt=\u0022Cuando el disco no arranca: fsck y reparación de filesystems en Linux\u0022\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eINTRO_PLACEHOLDER\u003c\/p\u003e",
-  "datePublished": "2026-01-01",
-  "dateModified": "2026-01-01",
+  "description": "fsck en Linux sin romper nada: por qué se corrompe un filesystem, cómo forzar la revisión al arrancar, reparar en modo rescate y los casos de ext4, XFS y btrfs.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
   "url": "http:\/\/localhost:1313\/post\/68_reparar_filesystem\/",
   "inLanguage": "es",
   "author": {
@@ -132,7 +133,7 @@
 	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
 </div>
 <div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-01-01T08:00:00&#43;02:00">01-01-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/linux/" rel="category">Linux</a>
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-12-17T00:00:00Z">17-12-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/linux/" rel="category">Linux</a>
 	</span>
 </div></div>
 		</header><div class="content post__content clearfix">
@@ -140,7 +141,7 @@
   <img src="/img/reparar_filesystem.jpg" alt="Cuando el disco no arranca: fsck y reparación de filesystems en Linux">
 </figure>
 
-<p>INTRO_PLACEHOLDER</p>
+<p>Enciendes el servidor y, en vez del login, te recibe una pantalla negra con un mensaje que te hiela: <em>&ldquo;UNEXPECTED INCONSISTENCY; RUN fsck MANUALLY&rdquo;</em>. El sistema se ha parado en seco, antes de montar el disco raíz, y te deja en un prompt de emergencia. Tranquilo: en la mayoría de los casos esto tiene arreglo, y la herramienta para arreglarlo lleva cuarenta años con nosotros. Se llama <strong>fsck</strong>, y conviene saber usarla <em>antes</em> de necesitarla a las tres de la mañana.</p>
 <p><strong>Índice</strong></p>
 <ul>
 <li><a href="#por-qu%C3%A9-se-corrompe-un-filesystem">Por qué se corrompe un filesystem</a></li>
@@ -152,25 +153,83 @@
 </ul>
 <hr>
 <h2 id="por-qué-se-corrompe-un-filesystem">Por qué se corrompe un filesystem</h2>
-<h2 id="fsck-qué-es-y-cuándo-usarlo">fsck: qué es y cuándo usarlo</h2>
-<h2 id="reparar-en-arranque-forzar-fsck-al-reiniciar">Reparar en arranque: forzar fsck al reiniciar</h2>
-<h2 id="reparar-en-modo-rescate">Reparar en modo rescate</h2>
-<h2 id="casos-específicos-ext4-xfs-btrfs">Casos específicos: ext4, xfs, btrfs</h2>
-<h2 id="cuándo-fsck-no-es-suficiente">Cuándo fsck no es suficiente</h2>
-<hr>
-<blockquote>
-<p>DISCLAIMER_PLACEHOLDER</p>
-</blockquote>
-<p>CIERRE_PLACEHOLDER</p>
-<hr>
-<h3 id="referencias">Referencias</h3>
+<p>Un <a href="https://es.wikipedia.org/wiki/Sistema_de_archivos">filesystem</a> no son solo &ldquo;los ficheros&rdquo;: es una contabilidad. Tablas de inodos, mapas de bloques libres, directorios que apuntan a <a href="https://es.wikipedia.org/wiki/Inodo">inodos</a>, un <em>journal</em> que anota lo que está a medio escribir. Mientras esa contabilidad cuadra, todo va bien. Se rompe cuando una escritura se queda a medias y empezamos con los problemas.</p>
+<p>Las causas de siempre:</p>
 <ul>
-<li><a href="https://www.linuxshelltips.com/repair-filesystem-errors-debian/">https://www.linuxshelltips.com/repair-filesystem-errors-debian/</a></li>
-<li><a href="https://www.linuxshelltips.com/repair-ubuntu-filesystem/">https://www.linuxshelltips.com/repair-ubuntu-filesystem/</a></li>
-<li><a href="https://www.linuxshelltips.com/repair-ubuntu-filesystem-errors/">https://www.linuxshelltips.com/repair-ubuntu-filesystem-errors/</a></li>
-<li><a href="https://www.linuxshelltips.com/force-fsck-on-reboot-ubuntu/">https://www.linuxshelltips.com/force-fsck-on-reboot-ubuntu/</a></li>
-<li><a href="https://www.linuxshelltips.com/repair-linuxmint-file-system-errors/">https://www.linuxshelltips.com/repair-linuxmint-file-system-errors/</a></li>
+<li><strong>Cortes de luz</strong> o apagados de botonazo con el disco escribiendo. El clásico. Si no hay SAI, es cuestión de tiempo.</li>
+<li><strong>Desconexión en caliente</strong> de un disco USB o de red que estaba montado en escritura.</li>
+<li><strong>Bloques defectuosos</strong> en discos viejos: el hardware empieza a fallar y la contabilidad deja de cuadrar sola.</li>
+<li><strong>Montar en escritura algo que ya estaba montado</strong> en otro sitio (dos máquinas tocando el mismo disco iSCSI, por ejemplo). Es la receta perfecta para el desastre.</li>
 </ul>
+<p>El <em>journal</em> de ext4 o XFS cubre la mayoría de los cortes limpios —reproduce o descarta la operación a medias al montar—, pero no es magia: ante un bloque físico dañado o una corrupción gorda, el journal no llega, y ahí entra fsck.</p>
+<h2 id="fsck-qué-es-y-cuándo-usarlo">fsck: qué es y cuándo usarlo</h2>
+<p><code>fsck</code> (<em>file system check</em>) no es un programa, es un <strong>despachador</strong>: según el tipo de filesystem, llama a la herramienta real (<code>e2fsck</code> para ext2/3/4, <code>fsck.xfs</code>, <code>fsck.fat</code>…). Recorre la contabilidad, detecta inconsistencias y las repara.</p>
+<p>Y aquí va la regla de oro, la que te ahorrará una catástrofe:</p>
+<blockquote>
+<p><strong>Nunca pases fsck a un filesystem montado en lectura-escritura.</strong> Reparar la contabilidad por debajo de un sistema que está escribiendo encima es la forma más rápida de convertir un problema pequeño en pérdida total de datos.</p>
+</blockquote>
+<p>Lo correcto es trabajar <strong>siempre sobre el filesystem desmontado</strong> (o montado solo lectura). Por eso las reparaciones serias se hacen desde el prompt de emergencia o desde un USB live, nunca sobre el sistema en marcha. Para el disco raíz, que no puedes desmontar con el sistema arrancado, la solución es forzar la revisión en el próximo arranque.</p>
+<p>El comando, sobre una partición desmontada:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo fsck -y /dev/sdXN     <span style="color:#75715e"># -y = responde &#34;sí&#34; a cada reparación</span>
+</span></span></code></pre></div><p>El <code>-y</code> es cómodo pero tiene matiz: le dices a fsck que aplique <strong>todas</strong> las correcciones sin preguntar. En un disco sano es lo normal; en un disco que se está muriendo, puede acelerar el desastre (veremos eso al final).</p>
+<h2 id="reparar-en-arranque-forzar-fsck-al-reiniciar">Reparar en arranque: forzar fsck al reiniciar</h2>
+<p>En un sistema con systemd (Debian, Ubuntu y derivados modernos), la forma limpia de revisar el disco raíz es pedírselo al <strong>arranque</strong> del sistema, cuando aún está montado en solo lectura. Tienes dos vías:</p>
+<p><strong>Opción rápida, puntual</strong> — editas la línea del kernel en GRUB (pulsa <code>e</code> sobre la entrada) y añades:</p>
+<pre tabindex="0"><code>fsck.mode=force fsck.repair=yes
+</code></pre><p>Arranca, revisa y repara una vez. Para el 90 % de los sustos, con esto es suficiente.</p>
+<p><strong>Opción recurrente</strong> — si quieres que ext4 se revise cada cierto número de montajes, <code>tune2fs</code> es quien lo controla:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo tune2fs -c <span style="color:#ae81ff">30</span> /dev/sdXN   <span style="color:#75715e"># revisión cada 30 montajes</span>
+</span></span><span style="display:flex;"><span>sudo tune2fs -l /dev/sdXN | grep -i <span style="color:#e6db74">&#39;mount count&#39;</span>
+</span></span></code></pre></div><p>Lo que <strong>ya no funciona</strong> es el viejo truco de <code>touch /forcefsck</code>: en sistemas con systemd está deprecado y, según la versión, directamente lo ignora. Si llevas años tirando de él, es hora de pasarte a <code>fsck.mode=force</code>.</p>
+<h2 id="reparar-en-modo-rescate">Reparar en modo rescate</h2>
+<p>Cuando el sistema ni arranca, o el daño está en una partición que no es la raíz, lo más seguro es trabajar desde fuera: un <strong>USB live</strong> (el propio instalador de Debian en modo rescate vale) o el prompt de emergencia que te ofrece el propio arranque fallido.</p>
+<p>La manera es siempre la misma:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. Identifica la partición (NO la montes)</span>
+</span></span><span style="display:flex;"><span>lsblk -f
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. Si por lo que sea está montada, desmóntala</span>
+</span></span><span style="display:flex;"><span>sudo umount /dev/sdXN
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. Repárala</span>
+</span></span><span style="display:flex;"><span>sudo fsck -y /dev/sdXN
+</span></span></code></pre></div><p>Desde un USB live tienes la ventaja de que el disco del sistema está desmontado por defecto: es el entorno ideal para un <code>e2fsck</code> a fondo sin riesgo de pisarte a ti mismo.</p>
+<h2 id="casos-específicos-ext4-xfs-btrfs">Casos específicos: ext4, xfs, btrfs</h2>
+<p>No todos los filesystems se reparan igual, y meter la herramienta equivocada es un error de novato con consecuencias graves:</p>
+<ul>
+<li>
+<p><strong>ext4</strong> → <code>e2fsck</code>. Es el caso estándar, el que cubre todo lo anterior. Maduro, predecible y con journal.</p>
+</li>
+<li>
+<p><strong>XFS</strong> → <strong>aquí <code>fsck</code> no hace nada</strong>. <code>fsck.xfs</code> existe pero es un script que no repara: en XFS la herramienta real es <code>xfs_repair</code>, y se pasa sobre la partición <strong>desmontada</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo xfs_repair /dev/sdXN
+</span></span></code></pre></div><p>Si se queja del journal, <code>xfs_repair -L</code> lo descarta (perdiendo lo que hubiera a medias) — último recurso, no primera opción.</p>
+</li>
+<li>
+<p><strong>btrfs</strong> → otra filosofía. Antes de tocar nada, un <code>btrfs scrub</code> (verifica checksums contra copias) y <code>btrfs check</code> <strong>sin</strong> <code>--repair</code> para ver el diagnóstico. El <code>btrfs check --repair</code> es <strong>peligroso</strong> y la propia documentación recomienda no usarlo sin saber exactamente qué haces: en btrfs, muchas veces montar con <code>-o ro,rescue=...</code> y copiar los datos a otro sitio es más seguro que &ldquo;reparar&rdquo; en sitio.</p>
+</li>
+</ul>
+<p>La moraleja: identifica el filesystem (<code>lsblk -f</code>) <strong>antes</strong> de elegir la herramienta.</p>
+<h2 id="cuándo-fsck-no-es-suficiente">Cuándo fsck no es suficiente</h2>
+<p>Esta es la parte que más gente se salta, y la más importante. fsck arregla la <strong>contabilidad lógica</strong>. No arregla un disco que se está muriendo físicamente.</p>
+<p>Si el disco tiene sectores defectuosos reales —lo ves con <code>smartctl -a /dev/sdX</code>, mirando <em>Reallocated_Sector_Ct</em> y <em>Current_Pending_Sector</em>—, lanzar un <code>fsck -y</code> encima es jugar a la ruleta: cada lectura/escritura forzada sobre un sector moribundo puede llevarse por delante más datos.</p>
+<p>El orden correcto cuando sospechas hardware:</p>
+<ol>
+<li>
+<p><strong>Imagen primero, reparación después.</strong> Clona el disco a otro sano con <code>ddrescue</code> (que reintenta y salta los sectores malos), y trabaja sobre la copia:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo ddrescue -d -r3 /dev/sdX imagen.img rescate.log
+</span></span><span style="display:flex;"><span>sudo fsck -y imagen.img
+</span></span></code></pre></div></li>
+<li>
+<p>Si los datos son críticos y el disco hace ruidos raros, <strong>para y valora un laboratorio</strong>. Cada arranque extra puede ser el último.</p>
+</li>
+<li>
+<p>Y la verdad incómoda: fsck es una red de seguridad, no un plan de backup. Si la contabilidad está tan rota que fsck quiere borrar medio árbol de directorios, lo que te salva no es la herramienta, es <strong>la copia que hiciste ayer</strong>.</p>
+</li>
+</ol>
+<blockquote>
+<p>⚠️ <code>fsck -y</code> sobre un disco con fallo físico puede empeorar la pérdida de datos. Ante la mínima sospecha de hardware (ruidos, errores SMART), <strong>clona con <code>ddrescue</code> y repara sobre la imagen</strong>, nunca sobre el disco original.</p>
+</blockquote>
+<p>Un filesystem corrupto asusta, pero casi siempre es recuperable si mantienes la cabeza fría: no lo toques montado, identifica el tipo, repara en frío y, si huele a hardware, imagen antes que reparación. Lo demás es tener una copia reciente y no haber apagado el servidor de un tirón. Que para eso existen los SAI.</p>
 		</div>
 		<footer class="post__footer">
 			

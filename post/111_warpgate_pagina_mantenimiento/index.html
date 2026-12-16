@@ -6,31 +6,32 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Una página de mantenimiento para un túnel caído, con un Cloudflare Worker - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="La cuenta gratuita de Cloudflare no deja personalizar la página de error del túnel. Con un Worker inteligente sirves una página de marca con 503 y passthrough cuando el servicio revive.">
+	<meta name="description" content="Cloudflare gratis no deja cambiar la página de error de un túnel caído: un Worker sirve una página de marca con 503 y passthrough cuando el origen revive.">
 	<link rel="canonical" href="http://localhost:1313/post/111_warpgate_pagina_mantenimiento/">
 		<meta property="og:url" content="http://localhost:1313/post/111_warpgate_pagina_mantenimiento/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="Una página de mantenimiento para un túnel caído, con un Cloudflare Worker">
-  <meta property="og:description" content="La cuenta gratuita de Cloudflare no deja personalizar la página de error del túnel. Con un Worker inteligente sirves una página de marca con 503 y passthrough cuando el servicio revive.">
+  <meta property="og:description" content="Cloudflare gratis no deja cambiar la página de error de un túnel caído: un Worker sirve una página de marca con 503 y passthrough cuando el origen revive.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2026-11-24T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-11-24T00:00:00+00:00">
+    <meta property="article:published_time" content="2026-12-29T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-29T00:00:00+00:00">
     <meta property="article:tag" content="Warpgate">
     <meta property="article:tag" content="Cloudflare">
-    <meta property="article:tag" content="Cloudflare Workers">
-    <meta property="article:tag" content="Cloudflare-Tunnel">
+    <meta property="article:tag" content="Cloudflare-Workers">
+    <meta property="article:tag" content="Cloudflare Tunnel">
     <meta property="article:tag" content="Bastion">
     <meta property="article:tag" content="Pagina-Mantenimiento">
+    <meta property="og:image" content="https://www.jaimealberto.io/img/111_warpgate_pagina_mantenimiento.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Una página de mantenimiento para un túnel caído, con un Cloudflare Worker",
-  "description": "La cuenta gratuita de Cloudflare no deja personalizar la página de error del túnel. Con un Worker inteligente sirves una página de marca con 503 y passthrough cuando el servicio revive.",
-  "datePublished": "2026-11-24",
-  "dateModified": "2026-11-24",
+  "description": "Cloudflare gratis no deja cambiar la página de error de un túnel caído: un Worker sirve una página de marca con 503 y passthrough cuando el origen revive.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
   "url": "http:\/\/localhost:1313\/post\/111_warpgate_pagina_mantenimiento\/",
   "inLanguage": "es",
   "author": {
@@ -132,7 +133,7 @@
 	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
 </div>
 <div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-24T00:00:00Z">24-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/seguridad/" rel="category">Seguridad</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-12-29T00:00:00Z">29-12-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/seguridad/" rel="category">Seguridad</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
 	</span>
 </div></div>
 		</header><div class="content post__content clearfix">
@@ -141,15 +142,12 @@
 </figure>
 
 <blockquote>
-<p><em>Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.</em></p>
-</blockquote>
-<blockquote>
 <p><em>&ldquo;Tu enfoque determina tu realidad.&rdquo;</em> — Qui-Gon Jinn</p>
 </blockquote>
-<p>Esta es la cuarta parada de la serie sobre el bastión <a href="https://github.com/warp-tech/warpgate">Warpgate</a>. Monté la prueba de concepto, documenté el acceso <em>clientless</em>, la supervisión a cuatro ojos y el truco para gestionar un Windows cerrado. Y entonces llegó el momento prosaico: <strong>apagar el PoC para liberar recursos</strong>. Problema inmediato: el subdominio del bastión seguía publicado, y cualquiera que entrara se topaba con la página de error cruda de Cloudflare —ese <strong>Error 1033</strong> gris y feo que grita &ldquo;aquí había algo y se ha roto&rdquo;—.</p>
+<p>Esta es la cuarta parada de la serie sobre el bastión <a href="https://github.com/warp-tech/warpgate">Warpgate</a>. Montamos la prueba de concepto, documentamos el acceso <em>clientless</em>, la <a href="/post/108_vnc_supervision_cuatro_ojos/">supervisión a cuatro ojos</a> y el <a href="/post/109_irm_iex_windows_sin_canal/">truco para gestionar un Windows cerrado</a>. Y entonces llegó el momento prosaico: <strong>apagar el PoC para liberar recursos</strong>. Problema inmediato: el subdominio del bastión seguía publicado, y cualquiera que entrara se topaba con la página de error cruda de Cloudflare —ese <strong>Error 1033</strong> gris y feo que grita &ldquo;aquí había algo y se ha roto&rdquo;—.</p>
 <p>Quería algo mejor: una página de mantenimiento <strong>con mi marca</strong>, que dijera con elegancia &ldquo;esto está en mantenimiento, vuelve luego&rdquo;. El obstáculo: mi cuenta de Cloudflare es la <strong>gratuita</strong>, y las <em>custom error pages</em> son cosa de los planes de pago. La buena noticia: hay una puerta de atrás, y es más potente que las páginas de error de pago. Se llama <strong>Workers</strong>, y además resuelve un problema que las páginas estáticas no pueden: distinguir si el servicio sigue caído o ya ha revivido.</p>
 <ul>
-<li><a href="#el-problema-un-t%C3%BAnel-apagado-es-una-p%C3%A1gina-fea">El problema: un túnel apagado es una página fea</a></li>
+<li><a href="#el-problema-un-t%C3%BAnel-apagado-da-mala-imagen">El problema: un túnel apagado da mala imagen</a></li>
 <li><a href="#la-idea-un-worker-que-se-pone-delante">La idea: un Worker que se pone delante</a></li>
 <li><a href="#la-l%C3%B3gica-inteligente-passthrough-o-mantenimiento">La lógica inteligente: passthrough o mantenimiento</a></li>
 <li><a href="#el-worker-paso-a-paso">El Worker, paso a paso</a></li>
@@ -159,18 +157,21 @@
 <li><a href="#la-filosof%C3%ADa-cuida-hasta-el-error">La filosofía: cuida hasta el error</a></li>
 </ul>
 <hr>
-<h2 id="el-problema-un-túnel-apagado-es-una-página-fea">El problema: un túnel apagado es una página fea</h2>
-<p>Un túnel de Cloudflare publica un servicio interno sin abrir puertos (lo conté en la <a href="/post/107_warpgate_bastion_jit/">primera entrega</a> de esta serie). Mientras el origen está vivo, perfecto. Pero en cuanto apagas la máquina del otro lado, el borde de Cloudflare se queda sin nadie a quien hablar y devuelve su <strong>Error 1033</strong> (túnel no disponible), que por debajo es un HTTP <strong>530</strong>.</p>
+<h2 id="el-problema-un-túnel-apagado-da-mala-imagen">El problema: un túnel apagado da mala imagen</h2>
+<p>Un túnel de Cloudflare publica un servicio interno sin abrir puertos (lo conté en la <a href="/post/107_warpgate_bastion_jit/">primera entrega</a> de esta serie). Mientras el origen está vivo, perfecto. Pero en cuanto apagas la máquina del otro lado, el borde de Cloudflare se queda sin nadie a quien hablar y devuelve su <strong>Error 1033</strong> (túnel no disponible), que por debajo es un HTTP <strong>530</strong>. Muy poco profesional.</p>
 <p>Para un servicio de cara a usuarios —aunque sean cuatro técnicos— esa página cruda es una mala señal. Da sensación de abandono, no de mantenimiento. Y en el plan gratuito no puedes sustituirla desde el panel. Primer instinto: <em>&ldquo;pues monto una página estática en otro lado y redirijo&rdquo;</em>. Pero eso tiene un problema de fondo: una página estática <strong>no sabe</strong> cuándo el servicio vuelve. Tendrías que acordarte de quitarla a mano.</p>
 <h2 id="la-idea-un-worker-que-se-pone-delante">La idea: un Worker que se pone delante</h2>
 <p>Un <strong>Cloudflare Worker</strong> es una función que corre en el borde, delante de tu dominio, antes de que la petición llegue al origen. Se asocia a una <em>route</em> (por ejemplo <code>bastion.tudominio.com/*</code>) y a partir de ahí <strong>toda</strong> petición a ese host pasa primero por tu código.</p>
+<blockquote>
+<p>Si es tu primer Worker, conté de cero qué son y cómo se despliegan en <a href="/post/78_cloudflare_workers/"><strong>Cloudflare Workers: serverless en el edge sin servidor que mantener</strong></a>. Aquí doy por hecho que ya te manejas con lo básico y me centro en usar uno como página de mantenimiento.</p>
+</blockquote>
 <p>Eso te da el control total con una lógica muy simple:</p>
 <ul>
 <li>Intenta hablar con el origen (el túnel).</li>
 <li>Si responde → déjalo pasar como si el Worker no existiera (<em>passthrough</em>).</li>
 <li>Si está caído → sirve <strong>tú</strong> la página de mantenimiento, con tu marca y un <code>503</code> honesto.</li>
 </ul>
-<p>Lo elegante: <strong>no hay que acordarse de nada</strong>. El mismo Worker que muestra el mantenimiento deja de mostrarlo solo en cuanto enciendes la máquina y el túnel revive. Se autogestiona.</p>
+<p>Lo elegante: <strong>no hay que acordarse de nada</strong>. El mismo Worker que muestra el mantenimiento deja de mostrarlo solo en cuanto enciendes la máquina y el túnel revive. Se autogestiona. Mantenimiento 0.</p>
 <h2 id="la-lógica-inteligente-passthrough-o-mantenimiento">La lógica inteligente: passthrough o mantenimiento</h2>
 <p>El corazón del Worker es decidir <em>&quot;¿está vivo el origen?&quot;</em>. Cloudflare nos lo pone fácil: cuando el túnel está caído, la subpetición al origen devuelve un código de la familia <strong>52x / 530</strong> (errores propios del edge), o un <strong>502/504</strong> si el gateway falla. Esos códigos son la señal de &ldquo;caído&rdquo;. Cualquier otra respuesta (200, 302, 401…) significa &ldquo;vivo, deja pasar&rdquo;.</p>
 <p>Y un detalle crítico: cuando el Worker hace <code>fetch(request)</code> a la misma ruta, <strong>Cloudflare envía la subpetición al origen, no vuelve a disparar el Worker</strong>. Esa protección anti-bucle integrada es la que hace que todo el patrón sea viable sin montar un lío de reescrituras de URL.</p>
@@ -244,7 +245,7 @@
 <h2 id="la-filosofía-cuida-hasta-el-error">La filosofía: cuida hasta el error</h2>
 <p>Apagar un servicio para ahorrar recursos es sensato. Dejar que quien lo busque se encuentre un error gris de sistema es descuidado. Entre las dos cosas hay media hora de trabajo y treinta líneas de JavaScript que corren en el borde, sin servidor que mantener, gratis, y que se quitan de en medio solos en cuanto el servicio vuelve.</p>
 <p>La diferencia entre un montaje casero y algo que parece un servicio de verdad está muchas veces en estos detalles: <strong>el mensaje de error también es parte del producto</strong>. Cuídalo.</p>
-<p>Un problema. Una solución <em>serverless</em>. Y una caída con buena cara.</p>
+<p>Un problema. Una solución <em>serverless</em>. Y una caída con buena cara. El detalle es importante trasmite fiabilidad y profesionalidad.</p>
 		</div>
 		<footer class="post__footer">
 			

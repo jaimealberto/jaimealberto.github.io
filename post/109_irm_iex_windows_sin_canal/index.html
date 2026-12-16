@@ -6,31 +6,32 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Tomar el control de un Windows sin WinRM, SMB ni SSH: el truco del irm | iex - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="Administrar un Windows que solo tiene RDP/VNC abiertos, sin canal de gestión: el patrón del mini servidor HTTP y un irm | iex para bootstrapear OpenSSH y gestionarlo en condiciones.">
+	<meta name="description" content="Administrar un Windows sin WinRM, SMB ni SSH, solo con RDP o VNC: el patrón del mini servidor HTTP y un irm | iex para instalar OpenSSH y dejarlo gestionable.">
 	<link rel="canonical" href="http://localhost:1313/post/109_irm_iex_windows_sin_canal/">
 		<meta property="og:url" content="http://localhost:1313/post/109_irm_iex_windows_sin_canal/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="Tomar el control de un Windows sin WinRM, SMB ni SSH: el truco del irm | iex">
-  <meta property="og:description" content="Administrar un Windows que solo tiene RDP/VNC abiertos, sin canal de gestión: el patrón del mini servidor HTTP y un irm | iex para bootstrapear OpenSSH y gestionarlo en condiciones.">
+  <meta property="og:description" content="Administrar un Windows sin WinRM, SMB ni SSH, solo con RDP o VNC: el patrón del mini servidor HTTP y un irm | iex para instalar OpenSSH y dejarlo gestionable.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2026-11-19T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-11-19T00:00:00+00:00">
+    <meta property="article:published_time" content="2026-12-28T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-28T00:00:00+00:00">
     <meta property="article:tag" content="Windows">
-    <meta property="article:tag" content="Powershell">
+    <meta property="article:tag" content="PowerShell">
     <meta property="article:tag" content="Openssh">
     <meta property="article:tag" content="Irm">
     <meta property="article:tag" content="Bootstrap">
     <meta property="article:tag" content="Automatizacion">
+    <meta property="og:image" content="https://www.jaimealberto.io/img/109_irm_iex_windows_sin_canal.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Tomar el control de un Windows sin WinRM, SMB ni SSH: el truco del irm | iex",
-  "description": "Administrar un Windows que solo tiene RDP\/VNC abiertos, sin canal de gestión: el patrón del mini servidor HTTP y un irm | iex para bootstrapear OpenSSH y gestionarlo en condiciones.",
-  "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
+  "description": "Administrar un Windows sin WinRM, SMB ni SSH, solo con RDP o VNC: el patrón del mini servidor HTTP y un irm | iex para instalar OpenSSH y dejarlo gestionable.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
   "url": "http:\/\/localhost:1313\/post\/109_irm_iex_windows_sin_canal\/",
   "inLanguage": "es",
   "author": {
@@ -132,17 +133,14 @@
 	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
 </div>
 <div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-19T00:00:00Z">19-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/windows/" rel="category">Windows</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-12-28T00:00:00Z">28-12-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/windows/" rel="category">Windows</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
 	</span>
 </div></div>
 		</header><div class="content post__content clearfix">
-			<blockquote>
-<p><em>Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.</em></p>
-</blockquote>
-<p>Te encuentras administrando un Windows por el que solo puedes entrar mirando la pantalla: tienes RDP o VNC, y nada más. Ni WinRM, ni SMB, ni SSH. Quieres instalarle un par de cosas y dejarlo gestionable de verdad, pero cada comando largo que tecleas <strong>a mano por un VNC</strong> es una tortura: el teclado remoto cambia caracteres (el clásico <code>:</code> que se convierte en <code>=</code>), los pegados no funcionan bien y una URL de GitHub con su hash de más de cien caracteres es garantía de erratas.</p>
+			<p>Te encuentras delante de  un Windows por el que solo puedes acceder mirando la pantalla: tienes RDP o VNC, y nada más. Ni WinRM, ni SMB, ni SSH. Quieres instalar un par de cosas y dejarlo gestionable de verdad, pero cada comando largo que tecleas <strong>a mano por un VNC</strong> es una tortura: el teclado remoto cambia caracteres (el clásico <code>:</code> que se convierte en <code>=</code>), los pegados de texto funcionan bien y una URL de GitHub con su hash de más de cien caracteres es garantía de fallos.</p>
 <p>Necesitas un <strong>punto de apoyo</strong>: una forma de ejecutar un script sin teclearlo entero. La solución más limpia que encontré cabe en una sola línea corta —fácil de teclear hasta por el peor VNC del mundo— y resuelve el problema de raíz. Es el patrón del <strong>mini servidor HTTP + <code>irm | iex</code></strong>.</p>
-<h2 id="el-problema-una-máquina-sin-asideros">El problema: una máquina sin asideros</h2>
-<p>Un Windows recién instalado, o uno endurecido, puede no tener <strong>ningún canal de administración remota</strong> activo. Solo ves su escritorio. Para automatizar cualquier cosa necesitas meter comandos, y meterlos de uno en uno por una pantalla remota es inviable para nada serio.</p>
+<h2 id="el-problema-una-máquina-que-no-tiene-ni-por-dónde-cogerla">El problema: una máquina que no tiene ni por dónde cogerla</h2>
+<p>Es, de hecho, justo donde me quedé en el <a href="/post/108_vnc_supervision_cuatro_ojos/">artículo anterior</a>: un Windows accesible por RDP y VNC, pero sin un triste canal para gestionarlo. Un equipo recién instalado, o uno endurecido, puede no tener <strong>ningún canal de administración remota</strong> activo. Solo ves su escritorio. Para automatizar cualquier cosa necesitas meter comandos, y meterlos de uno en uno por una pantalla remota es inviable para nada serio.</p>
 <p>El primer impulso —&ldquo;activo OpenSSH desde las características de Windows&rdquo;— se tuerce enseguida. La <em>feature</em> oficial (<code>Add-WindowsCapability -Online -Name OpenSSH.Server…</code>) tiene que <strong>descargarse de Windows Update</strong>, y en una máquina con la red justa o con WU caprichoso <strong>se queda colgada</strong> minutos y minutos sin decir nada. No es el camino.</p>
 <h2 id="la-idea-no-teclees-el-script-descárgalo">La idea: no teclees el script, descárgalo</h2>
 <p>PowerShell trae <code>Invoke-RestMethod</code> (alias <code>irm</code>), que descarga una URL, e <code>Invoke-Expression</code> (alias <code>iex</code>), que ejecuta lo que le llega. Encadenados, hacen esto:</p>
@@ -169,7 +167,7 @@
 <p>Una vez dentro por SSH, ejecutar PowerShell remoto con comandos que llevan comillas, rutas con espacios y variables es un infierno de <em>escaping</em> entre tu shell y el de Windows. El truco que me quitó el dolor de cabeza fue <strong><code>-EncodedCommand</code></strong>: codificas el script en Base64 (sobre UTF-16LE, que es lo que espera PowerShell) y lo pasas de una pieza:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>CMD<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;Get-Service sshd | Select-Object Status,StartType&#39;</span>
 </span></span><span style="display:flex;"><span>ENC<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>printf <span style="color:#e6db74">&#39;%s&#39;</span> <span style="color:#e6db74">&#34;</span>$CMD<span style="color:#e6db74">&#34;</span> | iconv -t UTF-16LE | base64 -w0<span style="color:#66d9ef">)</span>
-</span></span><span style="display:flex;"><span>ssh harper@10.0.0.6 <span style="color:#e6db74">&#34;powershell -EncodedCommand </span>$ENC<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>ssh gestion@10.0.0.6 <span style="color:#e6db74">&#34;powershell -EncodedCommand </span>$ENC<span style="color:#e6db74">&#34;</span>
 </span></span></code></pre></div><p>El comando viaja como un bloque opaco, sin que ninguna capa intermedia le toque una comilla. Para cualquier automatización contra Windows por SSH, esto es oro.</p>
 <h2 id="avisos-de-la-vida-real">Avisos de la vida real</h2>
 <ul>
@@ -178,7 +176,8 @@
 <li><strong>Nunca sirvas secretos por ese HTTP.</strong> El <code>bootstrap.ps1</code> no debe llevar contraseñas en claro; para eso, pásalas por el canal seguro (el propio SSH una vez montado) o pídelas interactivamente.</li>
 </ul>
 <h2 id="qué-me-llevo">Qué me llevo</h2>
-<p>El patrón <code>mini servidor HTTP + irm | iex</code> es de esos que, una vez lo usas, se te queda en el cinturón para siempre. Resuelve el problema del &ldquo;huevo y la gallina&rdquo; de la administración remota —necesitas un canal para montar un canal— con una sola línea corta que puedes teclear en la peor de las condiciones. Y, bien hecho (acceso restringido por firewall, nada de secretos por HTTP, servidor efímero), no es un apaño sucio: es una forma perfectamente limpia de bootstrapear una máquina que te llega sin asideros.</p>
+<p>El patrón <code>mini servidor HTTP + irm | iex</code> es de esos que, una vez lo usas, se te queda en el cinturón para siempre. Resuelve el problema del &ldquo;huevo y la gallina&rdquo; de la administración remota —necesitas un canal para montar un canal— con una sola línea corta que puedes teclear en la peor de las condiciones. Y, bien hecho (acceso restringido por firewall, nada de secretos por HTTP, servidor efímero), no es un apaño sucio: es una forma perfectamente limpia de bootstrapear una máquina que no tiene ni por dónde cogerla.</p>
+<p>Con esto terminamos la serie del bastión. Queda un último detalle, más de presentación que otra cosa. Qué ve el que se conecta cuando el túnel está caído. Se resuelve con una <a href="/post/111_warpgate_pagina_mantenimiento/">página de mantenimiento de marca servida por un Cloudflare Worker</a>, y es el cierre de esta serie.</p>
 		</div>
 		<footer class="post__footer">
 			

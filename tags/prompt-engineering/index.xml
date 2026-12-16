@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Prompt-Engineering on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/prompt-engineering/</link>
+    <description>Recent content in Prompt-Engineering on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Thu, 01 Jan 2026 08:00:00 +0200</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/prompt-engineering/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad</title>
+      <link>http://localhost:1313/post/90_comandos_falsos_claude/</link>
+      <pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/post/90_comandos_falsos_claude/</guid>
+      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/comandos_falsos_claude.jpg&#34; alt=&#34;No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;Cada pocas semanas aparece en redes la misma infografía con otro diseño: &lt;em&gt;&amp;ldquo;20 comandos secretos de Claude que el 99% no conoce&amp;rdquo;&lt;/em&gt;. Vienen con pinta de documentación oficial, con su &lt;code&gt;/godmode&lt;/code&gt;, su &amp;ldquo;activa el modo experto&amp;rdquo; y su prefijo mágico que, supuestamente, desbloquea una versión oculta y más lista del modelo. Lo comparte medio LinkedIn. Y casi todo es mentira. No una mentira malintencionada, pero mentira al fin y al cabo: esos comandos no existen. Vamos a desmontarlo, y de paso a quedarnos con lo que sí mueve la aguja.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

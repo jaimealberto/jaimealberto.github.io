@@ -6,14 +6,14 @@
     <description>Recent content in Networking on JaimeAlberto.io</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Thu, 01 Jan 2026 08:00:00 +0200</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/networking/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab</title>
       <link>http://localhost:1313/post/97_python_networking/</link>
-      <pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/post/97_python_networking/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/python_networking.jpg&#34; alt=&#34;Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;INTRO_PLACEHOLDER&lt;/p&gt;</description>
+      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/python_networking.jpg&#34; alt=&#34;Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;Llega un momento en el que entrar por SSH a cada switch, teclear &lt;code&gt;show interfaces&lt;/code&gt;, mirar el output con los ojos y repetir diez veces deja de ser trabajo y empieza a ser penitencia de un pecado que no hemos cometido. La automatización de red tiene fama de cosa de grandes centros de datos, pero el salto real —pasar de teclear a programar— se da con tres librerías de Python que caben en cualquier homelab. Así se pasa de ser un padawan a un caballero Jedi. Te cuento cuáles serán a partir de ahora tus nuevas armas en la batalla. En este escenario, Python le gana a Ansible.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

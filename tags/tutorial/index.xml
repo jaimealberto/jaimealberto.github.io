@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tutorial on JaimeAlberto.io</title>
+    <link>http://localhost:1313/tags/tutorial/</link>
+    <description>Recent content in Tutorial on JaimeAlberto.io</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Thu, 14 Jan 2027 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/tutorial/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Netinstall paso a paso: reinstala un MikroTik desde Linux de cero</title>
+      <link>http://localhost:1313/post/117_guia_netinstall_mikrotik_linux/</link>
+      <pubDate>Thu, 14 Jan 2027 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/post/117_guia_netinstall_mikrotik_linux/</guid>
+      <description>&lt;p&gt;En el &lt;a href=&#34;http://localhost:1313/post/106_rescate_mikrotik_netinstall/&#34;&gt;artículo sobre cómo rescaté un MikroTik brickeado&lt;/a&gt; conté la historia, pero dejé los comandos fuera para que se leyera de un tirón. En los comentarios me pidieron justo lo contrario: la &lt;strong&gt;guía técnica entera, con comandos, para alguien que no ha tocado Netinstall en su vida&lt;/strong&gt;. Aquí está.&lt;/p&gt;&#xA;&lt;p&gt;El objetivo es que puedas coger un MikroTik —brickeado, de segunda mano o simplemente viejo— y dejarlo con RouterOS limpio y actualizado, &lt;strong&gt;haciéndolo todo desde Linux&lt;/strong&gt;. De identificar el modelo a entrar por SSH, sin saltarte nada.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

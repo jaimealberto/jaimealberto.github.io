@@ -6,31 +6,32 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate - JaimeAlberto.io</title>
 	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada en el cliente, montando un bastión Warpgate con un túnel saliente.">
+	<meta name="description" content="Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada, con un bastión Warpgate y un túnel saliente.">
 	<link rel="canonical" href="http://localhost:1313/post/107_warpgate_bastion_jit/">
 		<meta property="og:url" content="http://localhost:1313/post/107_warpgate_bastion_jit/">
   <meta property="og:site_name" content="JaimeAlberto.io">
   <meta property="og:title" content="Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate">
-  <meta property="og:description" content="Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada en el cliente, montando un bastión Warpgate con un túnel saliente.">
+  <meta property="og:description" content="Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada, con un bastión Warpgate y un túnel saliente.">
   <meta property="og:locale" content="es">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2026-11-18T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-11-18T00:00:00+00:00">
+    <meta property="article:published_time" content="2026-12-22T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+00:00">
     <meta property="article:tag" content="Warpgate">
     <meta property="article:tag" content="Bastion">
-    <meta property="article:tag" content="Cloudflare-Tunnel">
+    <meta property="article:tag" content="Cloudflare Tunnel">
     <meta property="article:tag" content="Ssh">
     <meta property="article:tag" content="Rdp">
     <meta property="article:tag" content="Zero-Trust">
+    <meta property="og:image" content="https://www.jaimealberto.io/img/107_warpgate_bastion_jit.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Un bastión de acceso sin abrir puertos: SSH y RDP en el navegador con Warpgate",
-  "description": "Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada en el cliente, montando un bastión Warpgate con un túnel saliente.",
-  "datePublished": "2026-11-18",
-  "dateModified": "2026-11-18",
+  "description": "Cómo dar acceso temporal y auditado a SSH y RDP desde el navegador, sin abrir puertos ni instalar nada, con un bastión Warpgate y un túnel saliente.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
   "url": "http:\/\/localhost:1313\/post\/107_warpgate_bastion_jit\/",
   "inLanguage": "es",
   "author": {
@@ -132,33 +133,75 @@
 	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
 </div>
 <div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-11-18T00:00:00Z">18-11-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/seguridad/" rel="category">Seguridad</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-12-22T00:00:00Z">22-12-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/seguridad/" rel="category">Seguridad</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/redes/" rel="category">Redes</a>
 	</span>
 </div></div>
 		</header><div class="content post__content clearfix">
-			<blockquote>
-<p><em>Borrador — pendiente de revisión, imagen destacada, filtro anti-IA y SEO final.</em></p>
-</blockquote>
-<p>Te llega el típico encargo incómodo: un técnico externo necesita entrar a un servidor para trabajar un rato. ¿Le abres el RDP a Internet? ¿Le montas una VPN con acceso a media red? ¿Le pasas la contraseña del administrador por correo? Las tres opciones te dejan mal cuerpo, y con razón: todas suben la factura de riesgo mucho más de lo que vale ese &ldquo;un rato&rdquo;.</p>
-<p>La respuesta elegante tiene nombre: un <strong>bastión de acceso Just-In-Time</strong>. Un único punto de entrada por el que pasa todo el mundo, que no abre ni un puerto hacia dentro, que no exige instalar nada en el cliente, que no revela la contraseña del destino y que lo <strong>graba todo</strong>. Monté una prueba de concepto con <strong><a href="https://github.com/warp-tech/warpgate">Warpgate</a></strong> —un bastión SSH/RDP/VNC de código abierto, en Rust— y aquí va la crónica. Es el primero de una pequeña serie: hoy, el bastión y sus cimientos; en los siguientes, la vuelta de tuerca que me pidieron (supervisión a cuatro ojos por VNC) y el truco para tomar el control de un Windows cerrado a cal y canto.</p>
+			<p>Misión para un caballero Jedi: un técnico externo necesita entrar a un servidor para trabajar sobre el ERP de tu cliente. ¿Le abres el RDP a Internet? ¿Le montas una VPN con acceso a media red? ¿Le pasas la contraseña del administrador por correo? Las tres opciones te dejan mal cuerpo, y con razón: las tres disparan la factura de riesgo.</p>
+<p>El cómo enfocar esto importa. La primera pregunta es: ¿pasa a menudo? La respuesta incómoda es que sí. Así que el paso siguiente es tener claro el objetivo, y el objetivo es dar acceso a <strong>proveedores externos</strong> a una infraestructura a la que das soporte.</p>
+<p>La respuesta elegante tiene nombre: un <strong>bastión de acceso Just-In-Time</strong>. Un único punto de entrada por el que pasa todo el mundo, que no abre ni un puerto hacia dentro, que no exige instalar nada en el cliente, que no revela la contraseña del destino y que lo <strong>graba todo</strong>. Monté una prueba de concepto con <strong><a href="https://github.com/warp-tech/warpgate">Warpgate</a></strong> —un bastión SSH/RDP/VNC de código abierto, en Rust— y aquí va la crónica. Es el primero de una pequeña serie: hoy, el bastión y sus cimientos; en los siguientes, el &ldquo;quiero más&rdquo; (supervisión a cuatro ojos por VNC) y el truco para tomar el control de un Windows cerrado a cal y canto. Los problemas te los ponen encima de la mesa y tu misión es traducirlos a una solución técnica viable. Ahí es donde está la diferencia entre aprendiz y maestro.</p>
 <h2 id="qué-problema-resuelve-de-verdad-un-bastión">Qué problema resuelve de verdad un bastión</h2>
 <p>Un bastión se pone <em>delante</em> de tus máquinas. Nadie habla directamente con el servidor: hablas con el bastión, el bastión te identifica, decide si puede dejarte pasar y, si te deja, abre la conexión al destino <strong>por su cuenta</strong>. El cliente nunca ve la IP ni la contraseña del servidor final.</p>
 <p>Warpgate añade a eso tres cosas que son justo las que pide el caso &ldquo;acceso a un tercero&rdquo;:</p>
 <ul>
 <li><strong>Acceso <em>clientless</em> por navegador</strong>: el técnico abre una URL, se autentica y tiene una terminal SSH o un escritorio RDP <strong>dentro de la pestaña del navegador</strong>. No instala cliente, no configura nada, no toca su <code>~/.ssh/config</code>.</li>
-<li><strong>Aprobación de sesión (JIT)</strong>: puedes dejar cada acceso &ldquo;en espera&rdquo; hasta que un administrador lo aprueba desde su panel. El técnico pulsa conectar y no entra hasta que alguien dice que sí.</li>
+<li><strong>Aprobación de sesión (JIT)</strong>: puedes dejar cada acceso &ldquo;en espera&rdquo; hasta que un administrador lo aprueba desde su panel. El técnico pulsa conectar y no entra hasta que alguien le da el ok.</li>
 <li><strong>Grabación de sesión</strong>: SSH se guarda como <em>replay</em> de terminal; RDP, como vídeo. Queda todo registrado y se revisa después.</li>
 </ul>
-<h2 id="la-parte-que-más-gusta-no-se-abre-ni-un-puerto">La parte que más gusta: no se abre ni un puerto</h2>
-<p>El instinto cuando publicas un servicio es abrir un puerto en el firewall y mapearlo (un DNAT). Aquí no hace falta, y esa es la mitad de la gracia.</p>
+<h2 id="la-parte-que-más-me-gusta-no-se-abre-ni-un-puerto">La parte que más me gusta: no se abre ni un puerto</h2>
+<p>El instinto cuando publicas un servicio es abrir un puerto en el firewall y mapearlo (un DNAT). Aquí no hace falta, y esa es la mitad de la gracia de todo esto.</p>
 <p>El bastión establece un <strong>túnel saliente</strong> hacia un borde de red público (yo usé un túnel tipo Cloudflare, pero el patrón sirve con cualquier <em>reverse tunnel</em>). Es decir: la conexión la inicia tu máquina <strong>hacia fuera</strong>, por el 443 que ya tienes abierto de salida. El borde publica un nombre de dominio —algo como <code>bastion.tudominio.com</code>— y reenvía el tráfico por ese túnel ya montado. <strong>Desde Internet no hay ningún puerto de entrada que escanear</strong>, porque no existe.</p>
-<pre tabindex="0"><code>Internet → borde público → túnel saliente (443) ─┐
-                                                 ▼
-                                   [ bastión Warpgate ]
-                            ┌──────────────┴──────────────┐
-                            ▼                              ▼
-                     servidor Linux (SSH)          Windows (RDP)
-</code></pre><p>El bastión alcanza a los servidores destino porque está en su misma red local; el mundo exterior solo ve un nombre de dominio y una pantalla de login. Para el firewall perimetral, esto es tráfico <strong>de salida</strong>, que es justo el que menos miedo da.</p>
+<p><img src="/img/warpgate_bastion_jit.jpg" alt="Mapa de red: el bastión Warpgate abre un túnel saliente hacia el borde público (Cloudflare) y da acceso SSH al servidor Linux y RDP al Windows desde el navegador, sin abrir ningún puerto de entrada."></p>
+<p>El bastión alcanza a los servidores destino porque está en su misma red local; el mundo exterior solo ve un nombre de dominio y una pantalla de login. Para el firewall perimetral, esto es tráfico <strong>de salida</strong>, que es justo el que menos miedo da.</p>
+<h2 id="manos-a-la-obra-cómo-se-monta">Manos a la obra: cómo se monta</h2>
+<p>Hasta aquí la teoría. Ahora lo práctico: esto se levanta en una tarde y con cuatro piezas contadas. Nada de Docker, nada de agentes en los servidores destino. Un contenedor, un binario y un túnel. Este fue el camino que seguí.</p>
+<h3 id="1-el-bastión-un-contenedor-debian-y-un-solo-binario">1. El bastión: un contenedor Debian y un solo binario</h3>
+<p>Warpgate es un binario en Rust. Lo pones en una máquina mínima —a mí me bastó un contenedor Debian con 2 vCPU y 2 GB— que esté <strong>en la misma red que los destinos</strong>. La instalación no interactiva deja el servicio listo de un tirón:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Instalación desatendida: base de datos, puertos y grabación de sesiones</span>
+</span></span><span style="display:flex;"><span>warpgate unattended-setup <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --data-path /var/lib/warpgate <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --record-sessions <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --external-host bastion.tudominio.com
+</span></span></code></pre></div><p>Eso crea la configuración (<code>/etc/warpgate.yaml</code>), levanta el panel web y abre los escuchadores de SSH y RDP del propio bastión. Lo arrancas como servicio y a correr:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl enable --now warpgate
+</span></span><span style="display:flex;"><span>systemctl status warpgate      <span style="color:#75715e"># verificación: active (running)</span>
+</span></span></code></pre></div><p>Un detalle que agradecí: Warpgate corre como servicio <code>systemd</code> normal, sin contenedor que mantener. Si se cae, <code>systemd</code> lo levanta; si quieres mirar qué hace, <code>journalctl -u warpgate</code>. Lo de siempre.</p>
+<h3 id="2-el-túnel-saliente-publicar-sin-abrir-nada">2. El túnel saliente: publicar sin abrir nada</h3>
+<p>Esta es la pieza que hace la magia. Usé un túnel de Cloudflare (<code>cloudflared</code>), aunque el patrón vale con cualquier <em>reverse tunnel</em>: lo inicia el bastión <strong>hacia fuera</strong> y Cloudflare publica el nombre de dominio que reenvía el tráfico por él.</p>
+<blockquote>
+<p>Si nunca has montado uno, el túnel de Cloudflare lo expliqué paso a paso —instalar <code>cloudflared</code>, autenticarlo contra tu cuenta y crear el primer túnel— en <a href="/post/75_cloudflare_tunnel/"><strong>Cloudflare Tunnel: expón servicios locales sin abrir puertos ni tocar el firewall</strong></a>. Aquí doy por hecho que ya lo tienes instalado y autenticado.</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Crear el túnel (la conexión sale del bastión, no entra nada)</span>
+</span></span><span style="display:flex;"><span>cloudflared tunnel create bastion
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Enrutar el nombre público al túnel</span>
+</span></span><span style="display:flex;"><span>cloudflared tunnel route dns bastion bastion.tudominio.com
+</span></span></code></pre></div><p>La configuración del túnel apunta al panel de Warpgate que levantamos en el paso anterior (HTTPS local). Como el certificado del bastión es interno, el túnel habla con él sin verificar TLS en ese salto —el cifrado de cara a Internet lo pone Cloudflare—:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># config.yml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">ingress</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">hostname</span>: <span style="color:#ae81ff">bastion.tudominio.com</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">service</span>: <span style="color:#ae81ff">https://localhost:8888</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">originRequest</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">noTLSVerify</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">service</span>: <span style="color:#ae81ff">http_status:404</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl enable --now cloudflared
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Verificación desde fuera de tu red: la pantalla de login de Warpgate debe responder</span>
+</span></span><span style="display:flex;"><span>curl -sI https://bastion.tudominio.com/@warpgate | head -1   <span style="color:#75715e"># → HTTP/2 200</span>
+</span></span></code></pre></div><p>Si eso devuelve el login de Warpgate desde una conexión ajena a tu red, ya tienes el bastión publicado <strong>sin haber tocado el firewall de entrada</strong>. Ni una regla nueva de entrada.</p>
+<h3 id="3-dar-de-alta-los-destinos-ssh-y-rdp">3. Dar de alta los destinos (SSH y RDP)</h3>
+<p>Lo demás se hace desde el panel de administración (<code>/@warpgate/admin</code>). Creas un <strong>rol</strong> (por ejemplo <code>soporte</code>), das de alta un <strong>usuario por persona</strong> —con contraseña y, si quieres, 2FA— y defines los <strong>targets</strong>: cada servidor al que se podrá llegar.</p>
+<ul>
+<li><strong>Target SSH</strong> → apunta a la IP interna del servidor Linux y su puerto 22, con el usuario y credencial de destino. Warpgate guarda esa credencial; el técnico <strong>nunca la ve</strong>.</li>
+<li><strong>Target RDP</strong> → igual, contra la IP interna del Windows y el 3389. Warpgate negocia TLS/NLA por su cuenta.</li>
+</ul>
+<p>A cada target le asignas qué roles pueden usarlo. A partir de ahí, un usuario con el rol <code>soporte</code> entra por el navegador, ve <strong>solo</strong> los destinos que le tocan y abre una terminal o un escritorio dentro de la pestaña.</p>
+<h3 id="4-lo-que-convierte-esto-en-un-bastión-de-verdad-aprobación-y-grabación">4. Lo que convierte esto en un bastión de verdad: aprobación y grabación</h3>
+<p>Dos interruptores marcan la diferencia entre &ldquo;un proxy bonito&rdquo; y un control de acceso serio:</p>
+<ul>
+<li><strong>Aprobación Just-In-Time</strong> (por target): marcas <em>&ldquo;requiere aprobación de un administrador&rdquo;</em> y la sesión del técnico queda <strong>en espera</strong> hasta que alguien le da el visto bueno desde su panel. El acceso existe solo durante la ventana que tú abres.</li>
+<li><strong>Grabación de sesión</strong> (ya activada con <code>--record-sessions</code>): el SSH se guarda como <em>replay</em> de terminal reproducible y el RDP como <strong>vídeo</strong>. Todo queda en el bastión y se revisa después. Ojo al disco: el vídeo de RDP engorda rápido, así que dimensiona el almacenamiento y pon una retención (<code>log.audit_retention</code> en la config) para que se auto-purgue.</li>
+</ul>
+<p>Cuatro piezas —bastión, túnel, destinos y los dos interruptores— y tienes acceso auditado, temporal y por persona, con cero puertos de entrada abiertos.</p>
 <h2 id="el-matiz-que-no-está-en-los-folletos-navegador--siempre-login">El matiz que no está en los folletos: navegador = siempre login</h2>
 <p>Aquí viene el hallazgo que me costó verificar y que conviene tener claro <strong>antes</strong> de prometerle nada a nadie.</p>
 <p>Warpgate tiene un sistema de <strong>tickets</strong>: enlaces o secretos de un solo uso, con caducidad, pensados para dar acceso puntual sin crear una cuenta. Suena ideal para &ldquo;te mando un enlace y entras&rdquo;. Pero la letra pequeña es contundente:</p>
@@ -166,18 +209,18 @@
 <li>El <strong>ticket de un solo uso / sin login interactivo</strong> funciona <strong>solo con cliente nativo</strong> (<code>ssh usuario:destino@...</code>, una app RDP, <code>psql</code>, <code>kubectl</code>&hellip;). Ahí sí: secreto, un uso, caduca, y no hay pantalla de login.</li>
 <li>El <strong>acceso por navegador SIEMPRE exige login</strong> (usuario y contraseña, más 2FA si lo activas). No existe el &ldquo;enlace mágico de un solo uso que abre un escritorio sin pedir nada&rdquo;.</li>
 </ul>
-<p>Lo comprobé por tres vías para no fiarme: probando contra el servidor, leyendo el <strong>código fuente</strong> del middleware que valida los tickets, y mirando qué hacía un navegador real. Las tres coinciden: pegar el secreto del ticket en la URL del navegador te lleva… a la pantalla de login. El acceso web a un destino SSH/RDP no se autoriza por ticket, y punto.</p>
-<p>¿Es un problema? No, si lo sabes de antemano. El modelo que acabó teniendo sentido fue <strong>acceso por navegador con cuenta propia</strong> (una por persona, con 2FA), sin inventar enlaces anónimos. Si de verdad quieres &ldquo;enlace sin login que abre un escritorio en el navegador&rdquo;, eso es otro producto (Apache Guacamole va por ahí), no Warpgate.</p>
+<p>Como no me fío de lo escrito y estoy cansado de vendehúmos, lo comprobé por tres vías: probando contra el servidor, leyendo el <strong>código fuente</strong> del middleware que valida los tickets, y mirando qué hacía un navegador real. Las tres coinciden: pegar el secreto del ticket en la URL del navegador te lleva… a la pantalla de login. El acceso web a un destino SSH/RDP no se autoriza por ticket, y punto.</p>
+<p>¿Es un problema? No, si lo sabes de antemano. El modelo que acabó teniendo sentido fue <strong>acceso por navegador con cuenta propia</strong> (una por persona, con 2FA), sin inventar enlaces anónimos. Si de verdad quieres &ldquo;enlace sin login que abre un escritorio en el navegador&rdquo;, eso es otro producto (<a href="https://guacamole.apache.org/">Apache Guacamole</a> va por ahí), no Warpgate.</p>
 <h2 id="qué-me-llevo-y-qué-cambia-en-producción">Qué me llevo (y qué cambia en producción)</h2>
-<p>La prueba cumplió lo prometido: un servidor Linux y un Windows accesibles desde Internet por navegador, <strong>sin un solo puerto de entrada abierto</strong>, con aprobación de sesión, grabación y cuentas por persona. Para un acceso puntual a un tercero es difícil pedir más con tan poca superficie expuesta.</p>
+<p>La misión fue un éxito: un servidor Linux y un Windows accesibles desde Internet por navegador, <strong>sin un solo puerto de entrada abierto</strong>, con aprobación de sesión, grabación y cuentas por persona. Para un acceso puntual a un tercero es difícil pedir más con tan poca superficie expuesta.</p>
 <p>Si esto pasara de PoC a producción, tres cosas a vigilar:</p>
 <ul>
 <li><strong>Identidad de verdad.</strong> Nada de usuarios locales: <strong>SSO (OIDC) con tu proveedor de identidad</strong> y MFA obligatorio. Cuentas por persona, revocables en un clic.</li>
 <li><strong>Red aislada.</strong> Los destinos, en un segmento <strong>dedicado</strong>, no en una DMZ compartida con otros servicios.</li>
-<li><strong>Lo de siempre.</strong> Licencia real del Windows, certificados propios en el bastión y, si lo expones a Internet, valora una capa extra de identidad (tipo Cloudflare Access) delante del túnel.</li>
+<li><strong>Lo de siempre.</strong> Licencia real del Windows, certificados propios en el bastión y, si lo expones a Internet, valora una capa extra de identidad (tipo <a href="/post/76_cloudflare_zero_trust/">Cloudflare Access</a>) delante del túnel.</li>
 </ul>
 <p>El concepto, en una frase: <strong>la puerta más segura es la que no existe desde fuera</strong>. Un bastión con túnel saliente te da exactamente eso —acceso auditado y temporal sin abrir nada— y Warpgate lo resuelve sin Docker, sin agentes y sin pedirle al de enfrente que instale una sola cosa.</p>
-<p>En el <strong>próximo artículo</strong> de la serie, la vuelta de tuerca que me pidieron sobre la marcha: <strong>VNC y supervisión a cuatro ojos</strong> —un técnico trabaja y otro lo vigila sobre el mismo escritorio— y la tarde entera de peleas que costó que funcionara.</p>
+<p>Nos vemos en el <a href="/post/108_vnc_supervision_cuatro_ojos/"><strong>próximo artículo</strong></a> de la serie, la vuelta de tuerca que me pidieron sobre la marcha: <strong>VNC y supervisión a cuatro ojos</strong> —un técnico trabaja y otro lo vigila sobre el mismo escritorio— y la tarde entera de peleas que costó que funcionara.</p>
 		</div>
 		<footer class="post__footer">
 			
