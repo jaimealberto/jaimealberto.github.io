@@ -1,19 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Forense on JaimeAlberto.io</title>
-    <link>http://localhost:1313/tags/forense/</link>
-    <description>Recent content in Forense on JaimeAlberto.io</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/forense/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Lo que un perito ve en tu disco duro: informática forense para el que borra los datos</title>
-      <link>http://localhost:1313/post/95_forense_disco_borrado/</link>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/post/95_forense_disco_borrado/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/forense_disco_borrado.jpg&#34; alt=&#34;Lo que un perito ve en tu disco duro: informática forense para el que borra los datos&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;Vendes un portátil de segunda mano. Devuelves un disco de empresa. Tiras un viejo HDD a la basura. En tu cabeza, esos datos &amp;ldquo;ya no están&amp;rdquo;: vaciaste la papelera, formateaste, borraste. En la cabeza de un perito forense, esos datos siguen ahí, esperando. La distancia entre esas dos percepciones es justo lo que te puede costar un disgusto —o, si eres tú quien investiga, lo que te da la respuesta—. Vamos a ver qué ve realmente un perito, con qué herramientas, y cómo puedes ver lo mismo tú sin gastarte una fortuna.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Forense on JaimeAlberto.io</title><link>https://jaimealberto.io/tags/forense/</link><description>Recent content in Forense on JaimeAlberto.io</description><generator>Hugo</generator><language>es</language><lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://jaimealberto.io/tags/forense/index.xml" rel="self" type="application/rss+xml"/><item><title>Lo que un perito ve en tu disco duro: informática forense para el que borra los datos</title><link>https://jaimealberto.io/post/95_forense_disco_borrado/</link><pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/95_forense_disco_borrado/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/forense_disco_borrado.jpg" alt="Lo que un perito ve en tu disco duro: informática forense para el que borra los datos"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Vendes un portátil de segunda mano. Devuelves un disco de empresa. Tiras un viejo HDD a la basura. En tu cabeza, esos datos &amp;ldquo;ya no están&amp;rdquo;: vaciaste la papelera, formateaste, borraste. En la cabeza de un perito forense, esos datos siguen ahí, esperando. La distancia entre esas dos percepciones es justo lo que te puede costar un disgusto —o, si eres tú quien investiga, lo que te da la respuesta—. Vamos a ver qué ve realmente un perito, con qué herramientas, y cómo puedes ver lo mismo tú sin gastarte una fortuna.&lt;/p&gt;</description></item></channel></rss>
