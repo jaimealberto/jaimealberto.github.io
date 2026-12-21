@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Ahora hazlo tú: recuperar datos borrados (y destruirlos de verdad) con herramientas libres - JaimeAlberto.io</title>
+	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
+	<meta name="description" content="Guía forense práctica paso a paso: recupera ficheros borrados en NTFS, FAT y ext4 con The Sleuth Kit, foremost y exiftool, y apréndelos a destruir con shred. Con pruebas reales.">
+	<link rel="canonical" href="http://localhost:1313/post/118_forense_recuperacion_practica/">
+		<meta property="og:url" content="http://localhost:1313/post/118_forense_recuperacion_practica/">
+  <meta property="og:site_name" content="JaimeAlberto.io">
+  <meta property="og:title" content="Ahora hazlo tú: recuperar datos borrados (y destruirlos de verdad) con herramientas libres">
+  <meta property="og:description" content="Guía forense práctica paso a paso: recupera ficheros borrados en NTFS, FAT y ext4 con The Sleuth Kit, foremost y exiftool, y apréndelos a destruir con shred. Con pruebas reales.">
+  <meta property="og:locale" content="es">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2027-01-05T00:00:00+00:00">
+    <meta property="article:modified_time" content="2027-01-05T00:00:00+00:00">
+    <meta property="article:tag" content="Forense">
+    <meta property="article:tag" content="Seguridad">
+    <meta property="article:tag" content="Linux">
+    <meta property="article:tag" content="Privacidad">
+    <meta property="article:tag" content="Recuperacion">
+    <meta property="article:tag" content="Sleuthkit">
+    <meta property="og:image" content="https://www.jaimealberto.io/img/forense_recuperacion.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Ahora hazlo tú: recuperar datos borrados (y destruirlos de verdad) con herramientas libres",
+  "description": "Guía forense práctica paso a paso: recupera ficheros borrados en NTFS, FAT y ext4 con The Sleuth Kit, foremost y exiftool, y apréndelos a destruir con shred. Con pruebas reales.",
+  "datePublished": "2027-01-05",
+  "dateModified": "2027-01-05",
+  "url": "http:\/\/localhost:1313\/post\/118_forense_recuperacion_practica\/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "https://www.linkedin.com/in/jaimealbertoio/",
+    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "JaimeAlberto",
+    "url": "http:\/\/localhost:1313\/"
+  }
+}
+</script>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="dns-prefetch" href="//fonts.googleapis.com">
+	<link rel="dns-prefetch" href="//fonts.gstatic.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
+			<div class="logo__item logo__imagebox">
+					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
+		<span class="menu__btn-title" tabindex="-1">Menú</span>
+	</button>
+	<ul class="menu__list">
+		<li class="menu__item">
+			<a class="menu__link" href="/yo/">
+				
+				<span class="menu__text">Sobre mí</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/post/">
+				
+				<span class="menu__text">Artículos</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/hardware/">
+				
+				<span class="menu__text">Hardware</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recetas/">
+				
+				<span class="menu__text">Recetas</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/raspberrypi/">
+				
+				<span class="menu__text">Raspberry Pi</span>
+				
+			</a>
+		</li>
+		<li class="menu__item">
+			<a class="menu__link" href="/recursos/">
+				
+				<span class="menu__text">Recursos</span>
+				
+			</a>
+		</li>
+	</ul>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Ahora hazlo tú: recuperar datos borrados (y destruirlos de verdad) con herramientas libres</h1>
+			<div class="post__meta meta"><div class="meta__item-author meta__item">
+	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
+</div>
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2027-01-05T00:00:00Z">05-01-2027</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/seguridad/" rel="category">Seguridad</a>, <a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>
+	</span>
+</div></div>
+		</header><div class="content post__content clearfix">
+			<figure>
+  <img src="/img/forense_recuperacion.jpg" alt="Ahora hazlo tú: recuperar datos borrados (y destruirlos de verdad) con herramientas libres">
+</figure>
+
+<p>En el <a href="/post/95_forense_disco_borrado/">artículo anterior</a> vimos <em>lo que un perito ve</em> cuando le entregas un disco &ldquo;borrado&rdquo;: casi todo. Me escribió uno de los lectores más fieles del blog pidiendo lo siguiente —y tiene toda la razón del mundo—: menos teoría y más teclado. Una prueba de verdad, con el software en marcha y casos reales. Aquí la tienes. Vamos a montar un laboratorio forense con herramientas libres, borrar ficheros, recuperarlos con sus nombres, sus metadatos GPS y su contenido intacto, y después vamos a borrarlos <em>de verdad</em> para que no los recupere nadie. Todo con comandos que puedes copiar y salidas reales, ejecutadas sobre imágenes de disco de usar y tirar.</p>
+<p><strong>Índice</strong></p>
+<ul>
+<li><a href="#el-laboratorio-un-disco-de-usar-y-tirar">El laboratorio: un disco de usar y tirar</a></li>
+<li><a href="#regla-de-oro-no-toques-el-original">Regla de oro: no toques el original</a></li>
+<li><a href="#caso-1--ntfs-el-disco-de-un-port%C3%A1til-windows">Caso 1 — NTFS: el disco de un portátil Windows</a></li>
+<li><a href="#caso-2--fat-la-tarjeta-de-la-c%C3%A1mara">Caso 2 — FAT: la tarjeta de la cámara</a></li>
+<li><a href="#caso-3--ext4-linux-lo-pone-m%C3%A1s-dif%C3%ADcil">Caso 3 — ext4: Linux lo pone más difícil</a></li>
+<li><a href="#el-as-en-la-manga-carving-con-foremost">El as en la manga: carving con foremost</a></li>
+<li><a href="#los-metadatos-te-delatan-exiftool-y-el-gps">Los metadatos te delatan: exiftool y el GPS</a></li>
+<li><a href="#la-l%C3%ADnea-temporal-mactime">La línea temporal: mactime</a></li>
+<li><a href="#la-otra-cara-borrar-de-verdad">La otra cara: borrar de verdad</a></li>
+<li><a href="#hdd-vs-ssd-por-qu%C3%A9-shred-no-basta-en-flash">HDD vs SSD: por qué shred no basta en flash</a></li>
+<li><a href="#chuleta-de-comandos">Chuleta de comandos</a></li>
+</ul>
+<hr>
+<h2 id="el-laboratorio-un-disco-de-usar-y-tirar">El laboratorio: un disco de usar y tirar</h2>
+<p>No necesitas un disco físico para aprender esto, y mejor así: lo haremos sobre un <strong>fichero imagen</strong> que montamos como si fuera un disco. En un sistema Linux con <a href="http://www.sleuthkit.org/">The Sleuth Kit</a>, <code>foremost</code> y <code>exiftool</code> instalados (<code>sudo apt install sleuthkit foremost libimage-exiftool-perl</code>), creamos un disco de 96 MB con una partición y un sistema de ficheros:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># un &#34;disco&#34; de 96 MB</span>
+</span></span><span style="display:flex;"><span>dd <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>/dev/zero of<span style="color:#f92672">=</span>caso.img bs<span style="color:#f92672">=</span>1M count<span style="color:#f92672">=</span><span style="color:#ae81ff">96</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># tabla de particiones + una partición</span>
+</span></span><span style="display:flex;"><span>parted -s caso.img mklabel msdos
+</span></span><span style="display:flex;"><span>parted -s caso.img mkpart primary ntfs 1MiB 100%
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># lo conectamos como dispositivo de bloques, con sus particiones</span>
+</span></span><span style="display:flex;"><span>LOOP<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>sudo losetup --find --show -P caso.img<span style="color:#66d9ef">)</span>   <span style="color:#75715e"># p.ej. /dev/loop0, partición /dev/loop0p1</span>
+</span></span></code></pre></div><p>A partir de aquí, <code>/dev/loop0p1</code> se comporta igual que la partición de un disco real. Formateamos, copiamos unos ficheros, los borramos y desmontamos. Ese <code>caso.img</code> es nuestra &ldquo;evidencia&rdquo;.</p>
+<blockquote>
+<p>⚠️ Esto es forense <strong>defensiva</strong>: para auditar el borrado de <strong>tus propios</strong> discos antes de venderlos o tirarlos. Analizar un dispositivo que no es tuyo sin autorización por escrito es un delito. Hazlo solo sobre lo que te pertenece.</p>
+</blockquote>
+<h2 id="regla-de-oro-no-toques-el-original">Regla de oro: no toques el original</h2>
+<p>Lo primero que hace un perito no es abrir nada: es <strong>calcular el hash</strong> de la evidencia y trabajar siempre sobre una copia. Si el hash de la copia coincide con el del original, puedes demostrar que no has alterado nada —esa es la base de la cadena de custodia—:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sha256sum caso.img
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 92939f6cfcef46ff9938403482be1c5874c48086277bb0237241e85e2b89851c  caso.img</span>
+</span></span><span style="display:flex;"><span>cp caso.img trabajo.img
+</span></span><span style="display:flex;"><span>sha256sum trabajo.img
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 92939f6cfcef46ff9938403482be1c5874c48086277bb0237241e85e2b89851c  trabajo.img   ← idéntico</span>
+</span></span></code></pre></div><p>Mismo hash, misma evidencia. A partir de ahora toqueteamos <code>trabajo.img</code> y el original se queda guardado sin que nadie lo respire. Antes de meternos, miramos el mapa del disco con <code>mmls</code>:</p>
+<pre tabindex="0"><code>$ mmls trabajo.img
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000002047   0000002048   Unallocated
+002:  000:000   0000002048   0000131071   0000129024   NTFS / exFAT (0x07)
+</code></pre><p>La partición empieza en el <strong>sector 2048</strong>. Ese offset (<code>-o 2048</code>) es la llave que le pasaremos a todas las herramientas de Sleuth Kit para que sepan dónde empieza el sistema de ficheros.</p>
+<h2 id="caso-1--ntfs-el-disco-de-un-portátil-windows">Caso 1 — NTFS: el disco de un portátil Windows</h2>
+<p>Este es el caso más común: un portátil Windows donde alguien &ldquo;borró&rdquo; sus archivos y vació la papelera. Copiamos una foto y un contrato, los borramos, y vamos a por ellos. Con <code>fls</code> listamos los ficheros, y los <strong>borrados aparecen marcados con un asterisco</strong>:</p>
+<pre tabindex="0"><code>$ fls -o 2048 -r -d trabajo.img
+-/r * 65-128-2:   foto_vacaciones.jpg
+-/r * 72-128-2:   contrato_confidencial.txt
+</code></pre><p>Ahí están, con su nombre completo. NTFS guarda cada fichero en la <strong>MFT</strong> (Master File Table) y, al borrar, solo marca el registro como libre: el nombre, las fechas y los punteros a los datos siguen ahí hasta que algo los reutilice. El número <code>72-128-2</code> es el identificador del registro. Lo recuperamos con <code>icat</code>, que vuelca el contenido a stdout:</p>
+<pre tabindex="0"><code>$ icat -o 2048 trabajo.img 72-128-2
+CONTRATO CONFIDENCIAL — BORRADOR
+Cliente: Empresa Ejemplo S.L.
+IBAN: ES76 0049 0001 5000 0000 0001
+Importe: 42.000 EUR
+</code></pre><p>El contrato &ldquo;borrado&rdquo;, entero, con su IBAN y todo. ¿Y si no quiero ir fichero a fichero? <code>tsk_recover</code> saca <strong>todo lo borrado de golpe</strong> a una carpeta:</p>
+<pre tabindex="0"><code>$ tsk_recover -o 2048 -e trabajo.img ./recuperado
+Files Recovered: 3
+$ ls -l recuperado
+contrato_confidencial.txt   (121 bytes)
+foto_vacaciones.jpg         (6443 bytes)
+</code></pre><h2 id="caso-2--fat-la-tarjeta-de-la-cámara">Caso 2 — FAT: la tarjeta de la cámara</h2>
+<p>Repitamos el experimento en una tarjeta <strong>FAT32</strong>, el formato de casi todas las tarjetas SD y pendrives. <code>fls</code> sigue viendo los nombres, pero fíjate en el detalle cuando inspeccionamos el inodo del fichero borrado con <code>istat</code>:</p>
+<pre tabindex="0"><code>$ istat -o 2048 trabajo_fat.img 9
+Directory Entry: 9
+Not Allocated
+Size: 0
+Name: _ONTRA~1.TXT
+</code></pre><p>Dos cosas delatan a FAT. La primera: ese <code>_ONTRA~1.TXT</code>. FAT, al borrar, sustituye el <strong>primer carácter del nombre</strong> por el byte <code>0xE5</code>, y por eso lo ves como un guion bajo (era <code>CONTRA~1</code>). La segunda, más importante: <code>Size: 0</code>. FAT <strong>libera la cadena de clústeres</strong> en su tabla al borrar, así que el sistema de ficheros ya no sabe qué bloques formaban el fichero. <code>fls</code> te da el nombre y la fecha, pero el contenido no lo rescatas por esta vía. Para FAT, el camino bueno es el carving (ahora llegamos). Lo que sí recuperas limpio es la <strong>línea temporal</strong>, que para una investigación vale oro.</p>
+<h2 id="caso-3--ext4-linux-lo-pone-más-difícil">Caso 3 — ext4: Linux lo pone más difícil</h2>
+<p>Y aquí viene la sorpresa para mucha gente. Hacemos lo mismo en <strong>ext4</strong>, el sistema de ficheros por defecto de casi todo Linux moderno, y <code>fls</code> nos devuelve esto:</p>
+<pre tabindex="0"><code>$ fls -o 2048 -r -d trabajo_ext4.img
+-/r * 13:   $OrphanFiles/OrphanFile-13
+-/r * 14:   $OrphanFiles/OrphanFile-14
+-/r * 15:   $OrphanFiles/OrphanFile-15
+</code></pre><p>Ni nombres, ni rutas: solo &ldquo;ficheros huérfanos&rdquo; numerados. Y <code>tsk_recover</code> devuelve <strong>0 ficheros</strong>. ¿Por qué? Porque ext4 (a diferencia de su antecesor ext3) <strong>borra los punteros de bloque del inodo</strong> al eliminar un fichero, además del nombre. El sistema de ficheros queda, a efectos de recuperación clásica, mucho más limpio. Es un mito que &ldquo;en Linux también se recupera todo igual de fácil&rdquo;: por sistema de ficheros, ext4 es duro.</p>
+<p>Pero que ext4 borre sus punteros <strong>no significa que los datos se hayan ido del disco</strong>. Siguen ahí, en bloques que nadie ha pisado todavía. Y para eso existe la técnica que no depende del sistema de ficheros en absoluto.</p>
+<h2 id="el-as-en-la-manga-carving-con-foremost">El as en la manga: carving con foremost</h2>
+<p>El <strong>carving</strong> (tallado) ignora por completo el sistema de ficheros. Recorre el disco byte a byte buscando las <strong>firmas</strong> que marcan el principio y el final de cada tipo de fichero —<code>FF D8 FF</code> para un JPEG, <code>%PDF</code> … <code>%%EOF</code> para un PDF— y reconstruye el contenido aunque no quede ni rastro del índice. Es lo que salva la papeleta en ext4, en FAT, y en cualquier espacio no asignado. <code>foremost</code> lo hace en un comando:</p>
+<pre tabindex="0"><code>$ foremost -t jpg,pdf -i trabajo_ext4.img -o ./carving
+$ find carving -type f ! -name audit.txt -printf &#39;%f  (%s bytes)\n&#39;
+00067586.jpg  (6443 bytes)
+00019460.pdf  (405 bytes)
+</code></pre><p>En el ext4 donde Sleuth Kit no sacó <strong>nada</strong>, el carving ha reconstruido la foto y el PDF enteros. Pierde el nombre original (los bautiza por su offset en el disco), pero el contenido está completo. <code>photorec</code> y <code>scalpel</code> hacen lo mismo con más formatos; <code>foremost</code> es el más directo para empezar.</p>
+<h2 id="los-metadatos-te-delatan-exiftool-y-el-gps">Los metadatos te delatan: exiftool y el GPS</h2>
+<p>Recuperar la foto es solo la mitad. La otra mitad es lo que la foto <strong>lleva dentro sin que lo sepas</strong>. Pasamos la imagen rescatada por <code>exiftool</code>:</p>
+<pre tabindex="0"><code>$ exiftool -Make -Model -DateTimeOriginal -GPSPosition 00067586.jpg
+Make              : Canon
+Camera Model Name : Canon EOS 250D
+Date/Time Original: 2026:07:14 18:32:10
+GPS Position      : 40 deg 25&#39; 0.48&#34; N, 3 deg 42&#39; 13.68&#34; W
+</code></pre><p>De una foto &ldquo;borrada&rdquo; en un disco &ldquo;formateado&rdquo; hemos sacado el modelo de cámara, el día y la hora exactos del disparo y las <strong>coordenadas GPS</strong>, que apuntan al centro de Madrid. Esto es lo que la gente olvida al vender un móvil o una cámara: cada foto es una confesión firmada con fecha y lugar.</p>
+<h2 id="la-línea-temporal-mactime">La línea temporal: mactime</h2>
+<p>Cuando hay que reconstruir <em>qué pasó y cuándo</em>, se genera una línea temporal con <code>fls -m</code> (que produce un &ldquo;bodyfile&rdquo;) y <code>mactime</code>:</p>
+<pre tabindex="0"><code>$ fls -o 2048 -r -m &#34;C:&#34; trabajo.img &gt; bodyfile
+$ mactime -b bodyfile -d
+Fri Dec 18 2026 08:38:44,6443,macb,...,&#34;C:/foto_vacaciones.jpg (deleted)&#34;
+Fri Dec 18 2026 08:38:44,121 ,macb,...,&#34;C:/contrato_confidencial.txt (deleted)&#34;
+</code></pre><p>Los flags <code>macb</code> son las cuatro marcas de tiempo (Modified, Accessed, Changed, Born). Con esto el perito ordena los hechos en el tiempo: cuándo se creó cada fichero, cuándo se tocó por última vez, cuándo se borró.</p>
+<h2 id="la-otra-cara-borrar-de-verdad">La otra cara: borrar de verdad</h2>
+<p>Hasta aquí el lado del que recupera. Démosle la vuelta: eres tú quien vende el portátil y <strong>no quieres regalar tu vida al siguiente dueño</strong>. Partimos de una tarjeta con una foto borrada que —lo comprobamos— el carving recupera sin problema:</p>
+<pre tabindex="0"><code>$ foremost -t jpg -i caso.img -o ./antes
+00003575.jpg  (6311 bytes)        ← recuperada
+$ sha256sum caso.img
+a6a088db8db0ed3cad08ceec560ea90c286cc80ba305ac1a81ca2831722139fd
+</code></pre><p>Ahora sobrescribimos con <strong>una sola pasada de ruido</strong> usando <code>shred</code>, y volvemos a mirar:</p>
+<pre tabindex="0"><code>$ shred -v -n 1 caso.img
+shred: caso.img: pass 1/1 (random)...
+$ sha256sum caso.img
+a184b2e2609dc251e43e610edc04cbdf72439c231abe51285495a02ccc61e572   ← otro disco distinto
+$ foremost -t jpg -i caso.img -o ./despues
+Ficheros JPG recuperados: 0
+</code></pre><p>El hash ha cambiado por completo —físicamente es otro disco— y el carving ya <strong>no encuentra nada</strong>. Esa es la diferencia exacta entre <em>marcar como borrado</em> y <em>borrar</em>. Y sí, en un disco mecánico moderno <strong>una sola pasada basta</strong>: las &ldquo;7 pasadas&rdquo; y &ldquo;35 pasadas&rdquo; son folclore de los tiempos de los disquetes y los discos MFM; con densidades actuales, una capa de ruido es irrecuperable. Para hacerlo cómodo sobre un disco entero tienes <code>nwipe</code> (el heredero de DBAN), con verificación incluida.</p>
+<h2 id="hdd-vs-ssd-por-qué-shred-no-basta-en-flash">HDD vs SSD: por qué shred no basta en flash</h2>
+<p>Aquí está la trampa que puede costarte caro. <strong>Todo lo anterior vale para discos mecánicos (HDD). En un SSD o un NVMe, sobrescribir no te garantiza nada.</strong> El <em>wear leveling</em> del controlador reparte las escrituras por celdas distintas para no desgastar siempre las mismas: cuando tú crees que estás pisando un dato, el firmware puede estar escribiendo en otra celda y dejando la original intacta y accesible con herramientas de laboratorio. En flash, lo fiable es pedírselo al propio firmware:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Soporte</th>
+          <th>Cómo borrar de verdad</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>HDD mecánico</strong></td>
+          <td><code>shred -v -n 1 /dev/sdX</code> · o <code>nwipe /dev/sdX</code> (1 pasada sobra)</td>
+      </tr>
+      <tr>
+          <td><strong>SSD SATA</strong></td>
+          <td><code>hdparm --user-master u --security-erase PASS /dev/sdX</code> (ATA Secure Erase del firmware)</td>
+      </tr>
+      <tr>
+          <td><strong>SSD/NVMe</strong></td>
+          <td><code>blkdiscard -s /dev/nvme0n1</code> (TRIM seguro) · o <code>nvme format -s2 /dev/nvme0n1</code> (borrado criptográfico)</td>
+      </tr>
+      <tr>
+          <td><strong>Cualquiera</strong></td>
+          <td>Cifrado desde el día 1 (LUKS/BitLocker): destruir la clave = disco muerto</td>
+      </tr>
+  </tbody>
+</table>
+<blockquote>
+<p>⚠️ Los comandos de la tabla operan sobre el <strong>disco entero</strong> (<code>/dev/sdX</code>) y son <strong>irreversibles</strong>. Asegúrate tres veces de la letra del dispositivo antes de pulsar Enter: equivocarte aquí no tiene papelera.</p>
+</blockquote>
+<p>La estrategia ganadora no es borrar bien al final, es <strong>cifrar desde el principio</strong>. Si todo el disco estuvo cifrado desde el primer día con LUKS o BitLocker, no tienes que sobrescribir 500 GB: destruyes la clave (son unos pocos kilobytes) y el disco entero se convierte en ruido ilegible al instante. Es lo que ya montamos <a href="/post/103_luks_tpm2_autounlock_debian/">en los portátiles del homelab con LUKS + TPM2</a>.</p>
+<h2 id="chuleta-de-comandos">Chuleta de comandos</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># --- RECUPERAR ---</span>
+</span></span><span style="display:flex;"><span>sha256sum disco.img                       <span style="color:#75715e"># hash de custodia, trabaja sobre una COPIA</span>
+</span></span><span style="display:flex;"><span>mmls disco.img                            <span style="color:#75715e"># mapa de particiones (apunta el offset)</span>
+</span></span><span style="display:flex;"><span>fls  -o <span style="color:#ae81ff">2048</span> -r -d disco.img              <span style="color:#75715e"># listar borrados (marcados con *)</span>
+</span></span><span style="display:flex;"><span>icat -o <span style="color:#ae81ff">2048</span> disco.img &lt;inodo&gt;            <span style="color:#75715e"># volcar un fichero borrado concreto</span>
+</span></span><span style="display:flex;"><span>tsk_recover -o <span style="color:#ae81ff">2048</span> -e disco.img ./out    <span style="color:#75715e"># recuperar TODO lo borrado</span>
+</span></span><span style="display:flex;"><span>foremost -t jpg,pdf -i disco.img -o ./c   <span style="color:#75715e"># carving por firmas (ignora el FS)</span>
+</span></span><span style="display:flex;"><span>exiftool -GPSPosition foto.jpg            <span style="color:#75715e"># metadatos (cámara, fecha, GPS)</span>
+</span></span><span style="display:flex;"><span>fls -o <span style="color:#ae81ff">2048</span> -r -m / disco.img | mactime   <span style="color:#75715e"># línea temporal</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># --- DESTRUIR ---</span>
+</span></span><span style="display:flex;"><span>shred -v -n <span style="color:#ae81ff">1</span> /dev/sdX                     <span style="color:#75715e"># HDD: una pasada de ruido</span>
+</span></span><span style="display:flex;"><span>hdparm --user-master u --security-erase PASS /dev/sdX   <span style="color:#75715e"># SSD SATA: ATA Secure Erase</span>
+</span></span><span style="display:flex;"><span>blkdiscard -s /dev/nvme0n1                 <span style="color:#75715e"># SSD/NVMe: TRIM seguro</span>
+</span></span></code></pre></div><p>La conclusión del artículo anterior sigue en pie, pero ahora la has visto con tus propias manos: tus datos son mucho más persistentes de lo que crees. &ldquo;Borrar&rdquo; y &ldquo;formatear&rdquo; no destruyen nada; solo cambian la etiqueta del cajón. Recuperar lo borrado está al alcance de cualquiera con media hora y herramientas gratis, y destruirlo de verdad también —si sabes que en un SSD la regla cambia y que cifrar desde el día uno te ahorra el problema—. La papelera no es una trituradora. Ahora ya sabes dónde está la trituradora de verdad.</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/forense/" rel="tag">forense</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/seguridad/" rel="tag">seguridad</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/linux/" rel="tag">linux</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/privacidad/" rel="tag">privacidad</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/recuperacion/" rel="tag">recuperacion</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/sleuthkit/" rel="tag">sleuthkit</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/borrado/" rel="tag">borrado</a>
+		</li>
+	</ul>
+</div>
+		</footer></article>
+</main>
+
+<div class="authorbox clearfix">
+	<figure class="authorbox__avatar">
+		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
+	</figure>
+	<div class="authorbox__header">
+		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
+	</div>
+	<div class="authorbox__description">
+		The BOFH of this Site
+	</div>
+</div>
+<div class="cta">
+	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
+	<div class="cta__links">
+		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
+			LinkedIn
+		</a>
+		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
+			GitHub
+		</a>
+	</div>
+</div>
+
+
+
+
+			</div>
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+<div class="footer__links">
+	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
+</div>
+		<div class="footer__copyright">
+			&copy; 2026 JaimeAlberto.
+			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
+		</div>
+	</div>
+</footer>
+	</div>
+<script async defer src="/js/menu.js"></script>
+<script src="/js/custom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+</body>
+</html>

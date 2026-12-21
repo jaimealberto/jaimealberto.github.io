@@ -1,285 +1,31 @@
-<!DOCTYPE html>
-<html class="no-js" lang="es">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<title>Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab - JaimeAlberto.io</title>
-	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="Automatiza switches y routers con Python: Netmiko para el SSH, TextFSM para convertir el output CLI en datos y NAPALM para hablar multi-vendor sin drama.">
-	<link rel="canonical" href="http://localhost:1313/post/97_python_networking/">
-		<meta property="og:url" content="http://localhost:1313/post/97_python_networking/">
-  <meta property="og:site_name" content="JaimeAlberto.io">
-  <meta property="og:title" content="Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab">
-  <meta property="og:description" content="Automatiza switches y routers con Python: Netmiko para el SSH, TextFSM para convertir el output CLI en datos y NAPALM para hablar multi-vendor sin drama.">
-  <meta property="og:locale" content="es">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2026-12-21T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00">
-    <meta property="article:tag" content="Python">
-    <meta property="article:tag" content="Networking">
-    <meta property="article:tag" content="Netmiko">
-    <meta property="article:tag" content="Napalm">
-    <meta property="article:tag" content="Ansible">
-    <meta property="article:tag" content="Homelab">
-    <meta property="og:image" content="https://www.jaimealberto.io/img/python_networking.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab",
-  "description": "Automatiza switches y routers con Python: Netmiko para el SSH, TextFSM para convertir el output CLI en datos y NAPALM para hablar multi-vendor sin drama.",
-  "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
-  "url": "http:\/\/localhost:1313\/post\/97_python_networking\/",
-  "inLanguage": "es",
-  "author": {
-    "@type": "Person",
-    "name": "JaimeAlberto",
-    "url": "https://www.linkedin.com/in/jaimealbertoio/",
-    "sameAs": ["https://www.linkedin.com/in/jaimealbertoio/", "https://github.com/jaimealberto"]
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "JaimeAlberto",
-    "url": "http:\/\/localhost:1313\/"
-  }
-}
-</script>
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="dns-prefetch" href="//fonts.googleapis.com">
-	<link rel="dns-prefetch" href="//fonts.gstatic.com">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-
-	<link rel="stylesheet" href="/css/style.css">
-	<link rel="stylesheet" href="/css/custom.css">
-
-	<link rel="shortcut icon" href="/favicon.ico">
-</head>
-<body class="body">
-	<div class="container container--outer">
-		<header class="header">
-	<div class="container header__container">
-		
-	<div class="logo">
-		<a class="logo__link" href="/" title="JaimeAlberto.io" rel="home">
-			<div class="logo__item logo__imagebox">
-					<img class="logo__img" src="/img/logo-hacker.svg" alt="JaimeAlberto.io">
-				</div>
-		</a>
-	</div>
-		
-<nav class="menu">
-	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
-		<span class="menu__btn-title" tabindex="-1">Menú</span>
-	</button>
-	<ul class="menu__list">
-		<li class="menu__item">
-			<a class="menu__link" href="/yo/">
-				
-				<span class="menu__text">Sobre mí</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/post/">
-				
-				<span class="menu__text">Artículos</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/hardware/">
-				
-				<span class="menu__text">Hardware</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/recetas/">
-				
-				<span class="menu__text">Recetas</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/raspberrypi/">
-				
-				<span class="menu__text">Raspberry Pi</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/recursos/">
-				
-				<span class="menu__text">Recursos</span>
-				
-			</a>
-		</li>
-	</ul>
-</nav>
-
-	</div>
-</header>
-		<div class="wrapper flex">
-			<div class="primary">
-			
-<main class="main" role="main">
-	<article class="post">
-		<header class="post__header">
-			<h1 class="post__title">Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab</h1>
-			<div class="post__meta meta"><div class="meta__item-author meta__item">
-	<svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2 0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class="meta__text">JaimeAlberto</span>
-</div>
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class="meta__text" datetime="2026-12-21T00:00:00Z">21-12-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2l1 2h8v11h-16v-13z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/sysadmin/" rel="category">Sysadmin</a>, <a class="meta__link" href="/categories/networking/" rel="category">Networking</a>
-	</span>
-</div></div>
-		</header><div class="content post__content clearfix">
-			<figure>
-  <img src="/img/python_networking.jpg" alt="Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab">
-</figure>
-
-<p>Llega un momento en el que entrar por SSH a cada switch, teclear <code>show interfaces</code>, mirar el output con los ojos y repetir diez veces deja de ser trabajo y empieza a ser penitencia de un pecado que no hemos cometido. La automatización de red tiene fama de cosa de grandes centros de datos, pero el salto real —pasar de teclear a programar— se da con tres librerías de Python que caben en cualquier homelab. Así se pasa de ser un padawan a un caballero Jedi. Te cuento cuáles serán a partir de ahora tus nuevas armas en la batalla. En este escenario, Python le gana a Ansible.</p>
-<p><strong>Índice</strong></p>
-<ul>
-<li><a href="#por-qu%C3%A9-python-antes-que-ansible">Por qué Python antes que Ansible</a></li>
-<li><a href="#netmiko-ssh-a-equipos-de-red">Netmiko: SSH a equipos de red</a></li>
-<li><a href="#textfsm-parsing-de-output-cli">TextFSM: parsing de output CLI</a></li>
-<li><a href="#napalm-multi-vendor-sin-drama">NAPALM: multi-vendor sin drama</a></li>
-<li><a href="#aplicaci%C3%B3n-en-el-homelab">Aplicación en el homelab</a></li>
-</ul>
-<hr>
-<h2 id="por-qué-python-antes-que-ansible">Por qué Python antes que Ansible</h2>
-<p>Espero que no me malinterpretes: Ansible es estupendo, me encanta, y para desplegar configuración declarativa a una flota de equipos iguales es siempre mi primera opción. Ansible es perfecto cuando sabes <em>qué estado quieres</em>; no me vale cuando necesito <strong>explorar, decidir y reaccionar</strong>.</p>
-<p>Lo que yo hago es simple: si la tarea es &ldquo;pon esta config en estos veinte equipos&rdquo;, Ansible. Si la tarea es &ldquo;recorre la red, averigua qué equipos tienen la MTU mal, y según lo que encuentres actúas&rdquo;, Python. La lógica condicional de verdad, los bucles con estado, parsear una salida y tomar una decisión a partir de ella… eso en Ansible vuelve a un YAML retorcido, y en Python son cuatro líneas legibles.</p>
-<p>Dicho de otra forma: Ansible es el cañón láser de un destructor imperial para destrozar una línea de defensa en serie; Python es tener las manos libres con un sable láser para combatir al enemigo de cualquier forma o tamaño en el campo de batalla.</p>
-<h2 id="netmiko-ssh-a-equipos-de-red">Netmiko: SSH a equipos de red</h2>
-<p><a href="https://github.com/ktbyers/netmiko">Netmiko</a> es la base. Es una capa por encima de Paramiko (el SSH de Python) pensada <strong>específicamente para equipos de red</strong>: sabe que un Cisco IOS tiene modo enable, que hay que hacer <code>terminal length 0</code> para que no pagine, que el prompt cambia al entrar en configuración… toda esa fontanería que convierte un SSH genérico en un dolor, Netmiko la resuelve.</p>
-<p>Conectarte y lanzar un comando es tan sencillo como esto:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> netmiko <span style="color:#f92672">import</span> ConnectHandler
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>equipo <span style="color:#f92672">=</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;device_type&#34;</span>: <span style="color:#e6db74">&#34;cisco_ios&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;host&#34;</span>: <span style="color:#e6db74">&#34;10.10.0.2&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;username&#34;</span>: <span style="color:#e6db74">&#34;admin&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;password&#34;</span>: <span style="color:#e6db74">&#34;secreto&#34;</span>,
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> ConnectHandler(<span style="color:#f92672">**</span>equipo) <span style="color:#66d9ef">as</span> conn:
-</span></span><span style="display:flex;"><span>    salida <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>send_command(<span style="color:#e6db74">&#34;show ip interface brief&#34;</span>)
-</span></span><span style="display:flex;"><span>    print(salida)
-</span></span></code></pre></div><p>Para enviar configuración, <code>send_config_set</code> entra en modo configuración, aplica una lista de comandos y sale solo:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>    conn<span style="color:#f92672">.</span>send_config_set([
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;interface Gi0/1&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;description uplink-core&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;mtu 9000&#34;</span>,
-</span></span><span style="display:flex;"><span>    ])
-</span></span></code></pre></div><p>El <code>device_type</code> es la clave de todo: <code>cisco_ios</code>, <code>juniper_junos</code>, <code>mikrotik_routeros</code>, <code>arista_eos</code>, <code>hp_comware</code>… Netmiko soporta decenas de plataformas, y cada una con sus manías ya resueltas. Un consejo de los que se aprenden sufriendo: <strong>nunca hardcodees las contraseñas en el script</strong>. Léelas de una variable de entorno o de un gestor de secretos, y el script lo subes a git sin miedo.</p>
-<h2 id="textfsm-parsing-de-output-cli">TextFSM: parsing de output CLI</h2>
-<p>Netmiko se trae la salida, pero esa salida es <strong>texto para humanos</strong>, no datos. Una tabla de <code>show ip interface brief</code> es preciosa en pantalla y un dolor de huevos para un programa: columnas alineadas con espacios, cabeceras, ancho variable. Si intentas parsearla a mano con <code>split()</code>, funciona hasta que un interfaz tiene el nombre un carácter más largo y manda todo a tomar por culo.</p>
-<p><a href="https://github.com/google/textfsm">TextFSM</a> (de Google) resuelve justo eso: con una plantilla defines el patrón de la salida, y te devuelve <strong>registros estructurados</strong>. Y lo mejor es que casi nunca tienes que escribir la plantilla tú: el proyecto <a href="https://github.com/networktocode/ntc-templates">ntc-templates</a> trae cientos de plantillas ya hechas, y Netmiko las usa de forma transparente con un solo parámetro:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>    datos <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>send_command(<span style="color:#e6db74">&#34;show ip interface brief&#34;</span>, use_textfsm<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># datos ya es una lista de diccionarios:</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># [{&#34;interface&#34;: &#34;Gi0/1&#34;, &#34;ip_address&#34;: &#34;10.10.0.2&#34;, &#34;status&#34;: &#34;up&#34;, ...}, ...]</span>
-</span></span><span style="display:flex;"><span>    caidas <span style="color:#f92672">=</span> [i <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> datos <span style="color:#66d9ef">if</span> i[<span style="color:#e6db74">&#34;status&#34;</span>] <span style="color:#f92672">!=</span> <span style="color:#e6db74">&#34;up&#34;</span>]
-</span></span></code></pre></div><p>Ese <code>use_textfsm=True</code> es, probablemente, el parámetro que más tiempo me ha ahorrado en la vida. Pasas de &ldquo;texto que tengo que mirar&rdquo; a &ldquo;lista de diccionarios sobre la que puedo filtrar, contar y decidir&rdquo;. Ahí es donde la automatización deja de ser teatro y empieza a servir.</p>
-<h2 id="napalm-multi-vendor-sin-drama">NAPALM: multi-vendor sin drama</h2>
-<p>Netmiko te abstrae el <em>transporte</em>, pero no el <em>dialecto</em>: <code>show ip interface brief</code> en Cisco es <code>show interfaces terse</code> en Juniper. Si tu red es de un solo fabricante, da igual. Si es mixta —y casi todas acaban siéndolo—, ahí entra <a href="https://github.com/napalm-automation/napalm">NAPALM</a>.</p>
-<p>NAPALM da un <strong>API unificado</strong>: tú llamas a <code>get_interfaces()</code> o <code>get_facts()</code>, y por debajo traduce a lo que entienda cada plataforma, devolviéndote siempre la misma estructura de datos vengas de Cisco, Juniper, Arista o Huawei.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> napalm
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>driver <span style="color:#f92672">=</span> napalm<span style="color:#f92672">.</span>get_network_driver(<span style="color:#e6db74">&#34;ios&#34;</span>)
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> driver(hostname<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;10.10.0.2&#34;</span>, username<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;admin&#34;</span>, password<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;secreto&#34;</span>) <span style="color:#66d9ef">as</span> dev:
-</span></span><span style="display:flex;"><span>    print(dev<span style="color:#f92672">.</span>get_facts())          <span style="color:#75715e"># modelo, versión, uptime, interfaces...</span>
-</span></span><span style="display:flex;"><span>    print(dev<span style="color:#f92672">.</span>get_interfaces())     <span style="color:#75715e"># mismo formato sea cual sea el fabricante</span>
-</span></span></code></pre></div><p>Pero donde NAPALM se gana el sueldo es en la <strong>gestión de configuración con red de seguridad</strong>: carga una config candidata, te enseña el <code>compare_config()</code> (el diff real contra lo que hay), y solo si te convence haces <code>commit_config()</code>. Y si algo sale mal, <code>rollback()</code>. Ese ciclo <em>candidata → diff → commit → rollback</em> es lo que convierte &ldquo;tocar la config de producción&rdquo; en algo que puedes hacer sin sudar frío.</p>
-<h2 id="aplicación-en-el-homelab">Aplicación en el homelab</h2>
-<p>Esto no es teoría de centro de datos. En un homelab con un par de switches gestionados y algún router, estas tres librerías te montan cosas útiles de verdad en una tarde:</p>
-<ul>
-<li>Un script que recorre todos los equipos y te saca un <strong>inventario</strong> (modelo, versión de firmware, uptime) a un CSV o a un JSON. Netmiko + TextFSM, treinta líneas.</li>
-<li>Un <strong>chequeo de deriva</strong>: guardas la config buena en git y, cada noche, un script compara la config real contra la del repo y te avisa si alguien tocó algo a mano. NAPALM <code>compare_config()</code> hace el trabajo sucio.</li>
-<li>Un <strong>backup de configuraciones</strong> automático antes de cada cambio, versionado en git. El equivalente de red a tus snapshots.</li>
-</ul>
-<p>La gracia de empezar en el homelab es que el coste de equivocarte es un switch que reinicias, no un <em>incidente de producción</em>. Las maniobras de entrenamiento aquí, con tus cacharros, y cuando lo lleves al campo de batalla ya tendrás los scripts hechos y las cicatrices curadas.</p>
-<p>Automatizar la red no es sustituir al que la entiende: es quitarle de encima lo repetitivo para que use la cabeza en lo que importa. Y para eso, un intérprete de Python y tres <code>pip install</code> te llevan sorprendentemente lejos.</p>
-		</div>
-		<footer class="post__footer">
-			
-<div class="post__tags tags clearfix">
-	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5 0 11V3C0 1.5.8.8.8.8S1.5 0 3 0h8c1.5 0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
-	<ul class="tags__list">
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/python/" rel="tag">python</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/networking/" rel="tag">networking</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/netmiko/" rel="tag">netmiko</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/napalm/" rel="tag">napalm</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/ansible/" rel="tag">ansible</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/homelab/" rel="tag">homelab</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/automatizaci%C3%B3n/" rel="tag">automatización</a>
-		</li>
-	</ul>
-</div>
-		</footer></article>
-</main>
-
-<div class="authorbox clearfix">
-	<figure class="authorbox__avatar">
-		<img alt="JaimeAlberto avatar" src="/img/avatar.png" class="avatar" height="90" width="90">
-	</figure>
-	<div class="authorbox__header">
-		<span class="authorbox__name">Sobre el autor JaimeAlberto</span>
-	</div>
-	<div class="authorbox__description">
-		The BOFH of this Site
-	</div>
-</div>
-<div class="cta">
-	<p class="cta__text">¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p>
-	<div class="cta__links">
-		<a class="cta__btn" href="https://linkedin.com/in/jaimealbertoio" target="_blank" rel="noopener noreferrer">
-			LinkedIn
-		</a>
-		<a class="cta__btn" href="https://github.com/jaimealberto" target="_blank" rel="noopener noreferrer">
-			GitHub
-		</a>
-	</div>
-</div>
-
-
-
-
-			</div>
-			
-		</div>
-		<footer class="footer">
-	<div class="container footer__container flex">
-		
-<div class="footer__links">
-	<a class="footer__link" href="/licencia/">Licencia CC BY-NC-SA 4.0</a>
-</div>
-		<div class="footer__copyright">
-			&copy; 2026 JaimeAlberto.
-			<span class="footer__copyright-credits">Generado con <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> y <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a>.</span>
-		</div>
-	</div>
-</footer>
-	</div>
-<script async defer src="/js/menu.js"></script>
-<script src="/js/custom.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
-</body>
-</html>
+<!doctype html><html class=no-js lang=es><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=X-UA-Compatible content="IE=edge"><title>Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab - JaimeAlberto.io</title><script>(function(e,t){e[t]=e[t].replace("no-js","js")})(document.documentElement,"className")</script><meta name=description content="Automatiza switches y routers con Python: Netmiko para el SSH, TextFSM para convertir el output CLI en datos y NAPALM para hablar multi-vendor sin drama."><link rel=canonical href=https://jaimealberto.io/post/97_python_networking/><meta property="og:url" content="https://jaimealberto.io/post/97_python_networking/"><meta property="og:site_name" content="JaimeAlberto.io"><meta property="og:title" content="Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab"><meta property="og:description" content="Automatiza switches y routers con Python: Netmiko para el SSH, TextFSM para convertir el output CLI en datos y NAPALM para hablar multi-vendor sin drama."><meta property="og:locale" content="es"><meta property="og:type" content="article"><meta property="article:section" content="post"><meta property="article:published_time" content="2026-12-21T00:00:00+00:00"><meta property="article:modified_time" content="2026-12-21T00:00:00+00:00"><meta property="article:tag" content="Python"><meta property="article:tag" content="Networking"><meta property="article:tag" content="Netmiko"><meta property="article:tag" content="Napalm"><meta property="article:tag" content="Ansible"><meta property="article:tag" content="Homelab"><meta property="og:image" content="https://www.jaimealberto.io/img/python_networking.jpg"><script type=application/ld+json>{"@context":"https://schema.org","@type":"TechArticle","headline":"Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab","description":"Automatiza switches y routers con Python: Netmiko para el SSH, TextFSM para convertir el output CLI en datos y NAPALM para hablar multi-vendor sin drama.","datePublished":"2026-12-21","dateModified":"2026-12-21","url":"https:\/\/jaimealberto.io\/post\/97_python_networking\/","inLanguage":"es","author":{"@type":"Person","name":"JaimeAlberto","url":"https://www.linkedin.com/in/jaimealbertoio/","sameAs":["https://www.linkedin.com/in/jaimealbertoio/","https://github.com/jaimealberto"]},"publisher":{"@type":"Person","name":"JaimeAlberto","url":"https:\/\/jaimealberto.io\/"}}</script><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=dns-prefetch href=//fonts.googleapis.com><link rel=dns-prefetch href=//fonts.gstatic.com><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"><link rel=stylesheet href=/css/style.css><link rel=stylesheet href=/css/custom.css><link rel="shortcut icon" href=/favicon.ico></head><body class=body><div class="container container--outer"><header class=header><div class="container header__container"><div class=logo><a class=logo__link href=/ title=JaimeAlberto.io rel=home><div class="logo__item logo__imagebox"><img class=logo__img src=/img/logo-hacker.svg alt=JaimeAlberto.io></div></a></div><nav class=menu><button class=menu__btn aria-haspopup=true aria-expanded=false tabindex=0>
+<span class=menu__btn-title tabindex=-1>Menú</span></button><ul class=menu__list><li class=menu__item><a class=menu__link href=/yo/><span class=menu__text>Sobre mí</span></a></li><li class=menu__item><a class=menu__link href=/post/><span class=menu__text>Artículos</span></a></li><li class=menu__item><a class=menu__link href=/hardware/><span class=menu__text>Hardware</span></a></li><li class=menu__item><a class=menu__link href=/recetas/><span class=menu__text>Recetas</span></a></li><li class=menu__item><a class=menu__link href=/raspberrypi/><span class=menu__text>Raspberry Pi</span></a></li><li class=menu__item><a class=menu__link href=/recursos/><span class=menu__text>Recursos</span></a></li></ul></nav></div></header><div class="wrapper flex"><div class=primary><main class=main role=main><article class=post><header class=post__header><h1 class=post__title>Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab</h1><div class="post__meta meta"><div class="meta__item-author meta__item"><svg class="meta__icon icon icon-author" width="16" height="16" viewBox="0 0 12 16"><path d="M6 1c2.2.0 3.5 2 3.5 4.5C9.5 7 8.9 8.2 8 9c2.9.8 4 2.5 4 5v1H0v-1c0-2.5 1.1-4.2 4-5-.9-.8-1.5-2-1.5-3.5C2.5 3 3.8 1 6 1z"/></svg><span class=meta__text>JaimeAlberto</span></div><div class="meta__item-datetime meta__item"><svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0C7 0 1 6 1 14s6 14 14 14 14-6 14-14S23 0 15 0zm0 25C9 25 4 20 4 14S9 3 15 3s11 5 11 11-5 11-11 11zm1-18h-2v8.4l6.8 4.4L22 18l-6-3.8V7z"/></svg><time class=meta__text datetime=2026-12-21T00:00:00Z>21-12-2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class=meta__text><a class=meta__link href=/categories/sysadmin/ rel=category>Sysadmin</a>, <a class=meta__link href=/categories/networking/ rel=category>Networking</a></span></div></div></header><div class="content post__content clearfix"><figure><img src=/img/python_networking.jpg alt="Python para automatizar tu red: Netmiko, TextFSM y NAPALM en el homelab"></figure><p>Llega un momento en el que entrar por SSH a cada switch, teclear <code>show interfaces</code>, mirar el output con los ojos y repetir diez veces deja de ser trabajo y empieza a ser penitencia de un pecado que no hemos cometido. La automatización de red tiene fama de cosa de grandes centros de datos, pero el salto real —pasar de teclear a programar— se da con tres librerías de Python que caben en cualquier homelab. Así se pasa de ser un padawan a un caballero Jedi. Te cuento cuáles serán a partir de ahora tus nuevas armas en la batalla. En este escenario, Python le gana a Ansible.</p><p><strong>Índice</strong></p><ul><li><a href=#por-qu%C3%A9-python-antes-que-ansible>Por qué Python antes que Ansible</a></li><li><a href=#netmiko-ssh-a-equipos-de-red>Netmiko: SSH a equipos de red</a></li><li><a href=#textfsm-parsing-de-output-cli>TextFSM: parsing de output CLI</a></li><li><a href=#napalm-multi-vendor-sin-drama>NAPALM: multi-vendor sin drama</a></li><li><a href=#aplicaci%C3%B3n-en-el-homelab>Aplicación en el homelab</a></li></ul><hr><h2 id=por-qué-python-antes-que-ansible>Por qué Python antes que Ansible</h2><p>Espero que no me malinterpretes: Ansible es estupendo, me encanta, y para desplegar configuración declarativa a una flota de equipos iguales es siempre mi primera opción. Ansible es perfecto cuando sabes <em>qué estado quieres</em>; no me vale cuando necesito <strong>explorar, decidir y reaccionar</strong>.</p><p>Lo que yo hago es simple: si la tarea es &ldquo;pon esta config en estos veinte equipos&rdquo;, Ansible. Si la tarea es &ldquo;recorre la red, averigua qué equipos tienen la MTU mal, y según lo que encuentres actúas&rdquo;, Python. La lógica condicional de verdad, los bucles con estado, parsear una salida y tomar una decisión a partir de ella… eso en Ansible vuelve a un YAML retorcido, y en Python son cuatro líneas legibles.</p><p>Dicho de otra forma: Ansible es el cañón láser de un destructor imperial para destrozar una línea de defensa en serie; Python es tener las manos libres con un sable láser para combatir al enemigo de cualquier forma o tamaño en el campo de batalla.</p><h2 id=netmiko-ssh-a-equipos-de-red>Netmiko: SSH a equipos de red</h2><p><a href=https://github.com/ktbyers/netmiko>Netmiko</a> es la base. Es una capa por encima de Paramiko (el SSH de Python) pensada <strong>específicamente para equipos de red</strong>: sabe que un Cisco IOS tiene modo enable, que hay que hacer <code>terminal length 0</code> para que no pagine, que el prompt cambia al entrar en configuración… toda esa fontanería que convierte un SSH genérico en un dolor, Netmiko la resuelve.</p><p>Conectarte y lanzar un comando es tan sencillo como esto:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#f92672>from</span> netmiko <span style=color:#f92672>import</span> ConnectHandler
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>equipo <span style=color:#f92672>=</span> {
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;device_type&#34;</span>: <span style=color:#e6db74>&#34;cisco_ios&#34;</span>,
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;host&#34;</span>: <span style=color:#e6db74>&#34;10.10.0.2&#34;</span>,
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;username&#34;</span>: <span style=color:#e6db74>&#34;admin&#34;</span>,
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;password&#34;</span>: <span style=color:#e6db74>&#34;secreto&#34;</span>,
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>with</span> ConnectHandler(<span style=color:#f92672>**</span>equipo) <span style=color:#66d9ef>as</span> conn:
+</span></span><span style=display:flex><span>    salida <span style=color:#f92672>=</span> conn<span style=color:#f92672>.</span>send_command(<span style=color:#e6db74>&#34;show ip interface brief&#34;</span>)
+</span></span><span style=display:flex><span>    print(salida)
+</span></span></code></pre></div><p>Para enviar configuración, <code>send_config_set</code> entra en modo configuración, aplica una lista de comandos y sale solo:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span>    conn<span style=color:#f92672>.</span>send_config_set([
+</span></span><span style=display:flex><span>        <span style=color:#e6db74>&#34;interface Gi0/1&#34;</span>,
+</span></span><span style=display:flex><span>        <span style=color:#e6db74>&#34;description uplink-core&#34;</span>,
+</span></span><span style=display:flex><span>        <span style=color:#e6db74>&#34;mtu 9000&#34;</span>,
+</span></span><span style=display:flex><span>    ])
+</span></span></code></pre></div><p>El <code>device_type</code> es la clave de todo: <code>cisco_ios</code>, <code>juniper_junos</code>, <code>mikrotik_routeros</code>, <code>arista_eos</code>, <code>hp_comware</code>… Netmiko soporta decenas de plataformas, y cada una con sus manías ya resueltas. Un consejo de los que se aprenden sufriendo: <strong>nunca hardcodees las contraseñas en el script</strong>. Léelas de una variable de entorno o de un gestor de secretos, y el script lo subes a git sin miedo.</p><h2 id=textfsm-parsing-de-output-cli>TextFSM: parsing de output CLI</h2><p>Netmiko se trae la salida, pero esa salida es <strong>texto para humanos</strong>, no datos. Una tabla de <code>show ip interface brief</code> es preciosa en pantalla y un dolor de huevos para un programa: columnas alineadas con espacios, cabeceras, ancho variable. Si intentas parsearla a mano con <code>split()</code>, funciona hasta que un interfaz tiene el nombre un carácter más largo y manda todo a tomar por culo.</p><p><a href=https://github.com/google/textfsm>TextFSM</a> (de Google) resuelve justo eso: con una plantilla defines el patrón de la salida, y te devuelve <strong>registros estructurados</strong>. Y lo mejor es que casi nunca tienes que escribir la plantilla tú: el proyecto <a href=https://github.com/networktocode/ntc-templates>ntc-templates</a> trae cientos de plantillas ya hechas, y Netmiko las usa de forma transparente con un solo parámetro:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span>    datos <span style=color:#f92672>=</span> conn<span style=color:#f92672>.</span>send_command(<span style=color:#e6db74>&#34;show ip interface brief&#34;</span>, use_textfsm<span style=color:#f92672>=</span><span style=color:#66d9ef>True</span>)
+</span></span><span style=display:flex><span>    <span style=color:#75715e># datos ya es una lista de diccionarios:</span>
+</span></span><span style=display:flex><span>    <span style=color:#75715e># [{&#34;interface&#34;: &#34;Gi0/1&#34;, &#34;ip_address&#34;: &#34;10.10.0.2&#34;, &#34;status&#34;: &#34;up&#34;, ...}, ...]</span>
+</span></span><span style=display:flex><span>    caidas <span style=color:#f92672>=</span> [i <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> datos <span style=color:#66d9ef>if</span> i[<span style=color:#e6db74>&#34;status&#34;</span>] <span style=color:#f92672>!=</span> <span style=color:#e6db74>&#34;up&#34;</span>]
+</span></span></code></pre></div><p>Ese <code>use_textfsm=True</code> es, probablemente, el parámetro que más tiempo me ha ahorrado en la vida. Pasas de &ldquo;texto que tengo que mirar&rdquo; a &ldquo;lista de diccionarios sobre la que puedo filtrar, contar y decidir&rdquo;. Ahí es donde la automatización deja de ser teatro y empieza a servir.</p><h2 id=napalm-multi-vendor-sin-drama>NAPALM: multi-vendor sin drama</h2><p>Netmiko te abstrae el <em>transporte</em>, pero no el <em>dialecto</em>: <code>show ip interface brief</code> en Cisco es <code>show interfaces terse</code> en Juniper. Si tu red es de un solo fabricante, da igual. Si es mixta —y casi todas acaban siéndolo—, ahí entra <a href=https://github.com/napalm-automation/napalm>NAPALM</a>.</p><p>NAPALM da un <strong>API unificado</strong>: tú llamas a <code>get_interfaces()</code> o <code>get_facts()</code>, y por debajo traduce a lo que entienda cada plataforma, devolviéndote siempre la misma estructura de datos vengas de Cisco, Juniper, Arista o Huawei.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#f92672>import</span> napalm
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>driver <span style=color:#f92672>=</span> napalm<span style=color:#f92672>.</span>get_network_driver(<span style=color:#e6db74>&#34;ios&#34;</span>)
+</span></span><span style=display:flex><span><span style=color:#66d9ef>with</span> driver(hostname<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;10.10.0.2&#34;</span>, username<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;admin&#34;</span>, password<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;secreto&#34;</span>) <span style=color:#66d9ef>as</span> dev:
+</span></span><span style=display:flex><span>    print(dev<span style=color:#f92672>.</span>get_facts())          <span style=color:#75715e># modelo, versión, uptime, interfaces...</span>
+</span></span><span style=display:flex><span>    print(dev<span style=color:#f92672>.</span>get_interfaces())     <span style=color:#75715e># mismo formato sea cual sea el fabricante</span>
+</span></span></code></pre></div><p>Pero donde NAPALM se gana el sueldo es en la <strong>gestión de configuración con red de seguridad</strong>: carga una config candidata, te enseña el <code>compare_config()</code> (el diff real contra lo que hay), y solo si te convence haces <code>commit_config()</code>. Y si algo sale mal, <code>rollback()</code>. Ese ciclo <em>candidata → diff → commit → rollback</em> es lo que convierte &ldquo;tocar la config de producción&rdquo; en algo que puedes hacer sin sudar frío.</p><h2 id=aplicación-en-el-homelab>Aplicación en el homelab</h2><p>Esto no es teoría de centro de datos. En un homelab con un par de switches gestionados y algún router, estas tres librerías te montan cosas útiles de verdad en una tarde:</p><ul><li>Un script que recorre todos los equipos y te saca un <strong>inventario</strong> (modelo, versión de firmware, uptime) a un CSV o a un JSON. Netmiko + TextFSM, treinta líneas.</li><li>Un <strong>chequeo de deriva</strong>: guardas la config buena en git y, cada noche, un script compara la config real contra la del repo y te avisa si alguien tocó algo a mano. NAPALM <code>compare_config()</code> hace el trabajo sucio.</li><li>Un <strong>backup de configuraciones</strong> automático antes de cada cambio, versionado en git. El equivalente de red a tus snapshots.</li></ul><p>La gracia de empezar en el homelab es que el coste de equivocarte es un switch que reinicias, no un <em>incidente de producción</em>. Las maniobras de entrenamiento aquí, con tus cacharros, y cuando lo lleves al campo de batalla ya tendrás los scripts hechos y las cicatrices curadas.</p><p>Automatizar la red no es sustituir al que la entiende: es quitarle de encima lo repetitivo para que use la cabeza en lo que importa. Y para eso, un intérprete de Python y tres <code>pip install</code> te llevan sorprendentemente lejos.</p></div><footer class=post__footer><div class="post__tags tags clearfix"><svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M32 19c0 1-1 2-1 2L21 31s-1 1-2 1-2-1-2-1L2 16c-1-1-1.4-2-1.4-2S0 12.5.0 11V3C0 1.5.8.8.8.8S1.5.0 3 0h8c1.5.0 3 .6 3 .6S15 1 16 2l15 15s1 1 1 2zM7 10a3 3 0 100-6 3 3 0 000 6z"/></svg><ul class=tags__list><li class=tags__item><a class="tags__link btn" href=/tags/python/ rel=tag>python</a></li><li class=tags__item><a class="tags__link btn" href=/tags/networking/ rel=tag>networking</a></li><li class=tags__item><a class="tags__link btn" href=/tags/netmiko/ rel=tag>netmiko</a></li><li class=tags__item><a class="tags__link btn" href=/tags/napalm/ rel=tag>napalm</a></li><li class=tags__item><a class="tags__link btn" href=/tags/ansible/ rel=tag>ansible</a></li><li class=tags__item><a class="tags__link btn" href=/tags/homelab/ rel=tag>homelab</a></li><li class=tags__item><a class="tags__link btn" href=/tags/automatizaci%C3%B3n/ rel=tag>automatización</a></li></ul></div></footer></article></main><div class="authorbox clearfix"><figure class=authorbox__avatar><img alt="JaimeAlberto avatar" src=/img/avatar.png class=avatar height=90 width=90></figure><div class=authorbox__header><span class=authorbox__name>Sobre el autor JaimeAlberto</span></div><div class=authorbox__description>The BOFH of this Site</div></div><div class=cta><p class=cta__text>¿Te ha resultado útil? Puedes seguirme en LinkedIn para no perderte los próximos artículos, o explorar el código en GitHub.</p><div class=cta__links><a class=cta__btn href=https://linkedin.com/in/jaimealbertoio target=_blank rel="noopener noreferrer">LinkedIn
+</a><a class=cta__btn href=https://github.com/jaimealberto target=_blank rel="noopener noreferrer">GitHub</a></div></div></div></div><footer class=footer><div class="container footer__container flex"><div class=footer__links><a class=footer__link href=/licencia/>Licencia CC BY-NC-SA 4.0</a></div><div class=footer__copyright>&copy; 2026 JaimeAlberto.
+<span class=footer__copyright-credits>Generado con <a href=https://gohugo.io/ rel="nofollow noopener" target=_blank>Hugo</a> y <a href=https://github.com/Vimux/Mainroad/ rel="nofollow noopener" target=_blank>Mainroad</a>.</span></div></div></footer></div><script async defer src=/js/menu.js></script><script src=/js/custom.js></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script></body></html>
