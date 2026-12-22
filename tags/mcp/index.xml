@@ -45,4 +45,8 @@
 &lt;/figure&gt;
 
 &lt;p&gt;Cuando empecé a usar Claude Code para tareas de administración real — conectarse a servidores, autenticarse en APIs, gestionar servicios — llegó el momento inevitable: Claude necesita una contraseña.&lt;/p&gt;
-&lt;p&gt;La respuesta obvia es escribirla en el chat. Y es un error.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;La respuesta obvia es escribirla en el chat. Y es un error.&lt;/p&gt;</description></item><item><title>Los 4 niveles de agentes en Claude: lo que dice la teoría y lo que tengo funcionando en producción</title><link>https://jaimealberto.io/post/92_agentes_claude_4_niveles/</link><pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/92_agentes_claude_4_niveles/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/agentes_claude_4_niveles.jpg" alt="Los 4 niveles de agentes en Claude: lo que dice la teoría y lo que tengo funcionando en producción"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;&amp;ldquo;Agente de IA&amp;rdquo; es la palabra de moda, y como toda palabra de moda, se ha vaciado de significado a base de usarla para todo. Un chatbot es un agente. Un script con una llamada a la API es un agente. Lo que te vende el vendedor de turno es, cómo no, un agente. Para aclararme —y para decidir qué montar en cada caso— me va mejor pensar en &lt;strong&gt;niveles de autonomía&lt;/strong&gt;: una escalera que va del chat de toda la vida al sistema que trabaja solo. Te la cuento, y te enseño en qué peldaño vivo yo.&lt;/p&gt;</description></item></channel></rss>

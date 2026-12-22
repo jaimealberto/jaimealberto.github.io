@@ -1,33 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Prompt on JaimeAlberto.io</title>
-    <link>http://localhost:1313/tags/prompt/</link>
-    <description>Recent content in Prompt on JaimeAlberto.io</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <lastBuildDate>Thu, 01 Jan 2026 08:00:00 +0200</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/prompt/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)</title>
-      <link>http://localhost:1313/post/93_anatomia_prompt_claude/</link>
-      <pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate>
-      <guid>http://localhost:1313/post/93_anatomia_prompt_claude/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/anatomia_prompt_claude.jpg&#34; alt=&#34;Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;La diferencia entre quien dice &amp;ldquo;la IA no me entiende&amp;rdquo; y quien le saca trabajo de verdad casi nunca es el modelo: es el &lt;strong&gt;prompt&lt;/strong&gt;. Y un buen prompt para una tarea seria no es una frase ingeniosa, es una estructura. Cuando le encargo algo complejo a mi asistente de infraestructura, el encargo tiene siempre las mismas piezas, aunque no las escriba como una lista. Son once bloques. Una vez los ves, no puedes dejar de verlos, y tus prompts dan un salto.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales</title>
-      <link>http://localhost:1313/post/96_tecnicas_claude_seleccion/</link>
-      <pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate>
-      <guid>http://localhost:1313/post/96_tecnicas_claude_seleccion/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/tecnicas_claude_seleccion.jpg&#34; alt=&#34;De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;Internet está lleno de infografías con &amp;ldquo;100 técnicas para dominar Claude&amp;rdquo;. Son bonitas, se comparten mucho y tienen un problema: nadie usa cien técnicas. Yo no, desde luego. Después de meses usando Claude a diario para operar mi infraestructura y escribir este blog, la lista real de lo que de verdad aplico cabe en los dedos de dos manos. Estas son esas diez, con el porqué de cada una. No son las más llamativas; son las que sobreviven al uso real.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad</title>
-      <link>http://localhost:1313/post/90_comandos_falsos_claude/</link>
-      <pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate>
-      <guid>http://localhost:1313/post/90_comandos_falsos_claude/</guid>
-      <description>&lt;figure&gt;&#xA;  &lt;img src=&#34;http://localhost:1313/img/comandos_falsos_claude.jpg&#34; alt=&#34;No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;Cada pocas semanas aparece en redes la misma infografía con otro diseño: &lt;em&gt;&amp;ldquo;20 comandos secretos de Claude que el 99% no conoce&amp;rdquo;&lt;/em&gt;. Vienen con pinta de documentación oficial, con su &lt;code&gt;/godmode&lt;/code&gt;, su &amp;ldquo;activa el modo experto&amp;rdquo; y su prefijo mágico que, supuestamente, desbloquea una versión oculta y más lista del modelo. Lo comparte medio LinkedIn. Y casi todo es mentira. No una mentira malintencionada, pero mentira al fin y al cabo: esos comandos no existen. Vamos a desmontarlo, y de paso a quedarnos con lo que sí mueve la aguja.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Prompt on JaimeAlberto.io</title><link>https://jaimealberto.io/tags/prompt/</link><description>Recent content in Prompt on JaimeAlberto.io</description><generator>Hugo</generator><language>es</language><lastBuildDate>Thu, 01 Jan 2026 08:00:00 +0200</lastBuildDate><atom:link href="https://jaimealberto.io/tags/prompt/index.xml" rel="self" type="application/rss+xml"/><item><title>Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)</title><link>https://jaimealberto.io/post/93_anatomia_prompt_claude/</link><pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/93_anatomia_prompt_claude/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/anatomia_prompt_claude.jpg" alt="Anatomía de un prompt de Claude: los 11 bloques que uso en producción (y que tú ya tienes sin saberlo)"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;La diferencia entre quien dice &amp;ldquo;la IA no me entiende&amp;rdquo; y quien le saca trabajo de verdad casi nunca es el modelo: es el &lt;strong&gt;prompt&lt;/strong&gt;. Y un buen prompt para una tarea seria no es una frase ingeniosa, es una estructura. Cuando le encargo algo complejo a mi asistente de infraestructura, el encargo tiene siempre las mismas piezas, aunque no las escriba como una lista. Son once bloques. Una vez los ves, no puedes dejar de verlos, y tus prompts dan un salto.&lt;/p&gt;</description></item><item><title>De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales</title><link>https://jaimealberto.io/post/96_tecnicas_claude_seleccion/</link><pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/96_tecnicas_claude_seleccion/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/tecnicas_claude_seleccion.jpg" alt="De 100 técnicas para Claude a las 10 que uso cada día: mi selección con ejemplos reales"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Internet está lleno de infografías con &amp;ldquo;100 técnicas para dominar Claude&amp;rdquo;. Son bonitas, se comparten mucho y tienen un problema: nadie usa cien técnicas. Yo no, desde luego. Después de meses usando Claude a diario para operar mi infraestructura y escribir este blog, la lista real de lo que de verdad aplico cabe en los dedos de dos manos. Estas son esas diez, con el porqué de cada una. No son las más llamativas; son las que sobreviven al uso real.&lt;/p&gt;</description></item><item><title>No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad</title><link>https://jaimealberto.io/post/90_comandos_falsos_claude/</link><pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/90_comandos_falsos_claude/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/comandos_falsos_claude.jpg" alt="No existe el /godmode de Claude: desmontando los comandos falsos y lo que funciona de verdad"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Cada pocas semanas aparece en redes la misma infografía con otro diseño: &lt;em&gt;&amp;ldquo;20 comandos secretos de Claude que el 99% no conoce&amp;rdquo;&lt;/em&gt;. Vienen con pinta de documentación oficial, con su &lt;code&gt;/godmode&lt;/code&gt;, su &amp;ldquo;activa el modo experto&amp;rdquo; y su prefijo mágico que, supuestamente, desbloquea una versión oculta y más lista del modelo. Lo comparte medio LinkedIn. Y casi todo es mentira. No una mentira malintencionada, pero mentira al fin y al cabo: esos comandos no existen. Vamos a desmontarlo, y de paso a quedarnos con lo que sí mueve la aguja.&lt;/p&gt;</description></item></channel></rss>

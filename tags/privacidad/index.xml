@@ -38,7 +38,11 @@
  &lt;img src="https://jaimealberto.io/img/ia_pii_security.jpg" alt="Arquitectura de seguridad multicapa para un asistente IA con datos PII"&gt;
 &lt;/figure&gt;
 
-&lt;p&gt;Llevo meses con un asistente de IA corriendo sobre infraestructura propia: notas, servidores, tareas, automatizaciones. Funciona bien. Demasiado bien, de hecho. Tan bien que llegó el momento de añadirle la agenda de contactos personales. Y ahí me detuve.&lt;/p&gt;</description></item><item><title>DNS, protege tu privacidad sin perder velocidad</title><link>https://jaimealberto.io/post/22_dnssec/</link><pubDate>Thu, 12 Aug 2021 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/22_dnssec/</guid><description>&lt;figure&gt;
+&lt;p&gt;Llevo meses con un asistente de IA corriendo sobre infraestructura propia: notas, servidores, tareas, automatizaciones. Funciona bien. Demasiado bien, de hecho. Tan bien que llegó el momento de añadirle la agenda de contactos personales. Y ahí me detuve.&lt;/p&gt;</description></item><item><title>Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen</title><link>https://jaimealberto.io/post/94_ia_que_no_compartir/</link><pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/94_ia_que_no_compartir/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/ia_que_no_compartir.jpg" alt="Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Mi asistente de IA no se limita a charlar: entra por SSH a mis servidores, edita ficheros, consulta mi gestor de contraseñas y toca configuración real. Es, de largo, la forma más productiva en la que uso la IA. Y también la más peligrosa, porque una herramienta con manos puede romper cosas de verdad. La diferencia entre que esto sea un multiplicador y que sea una bomba de relojería no está en el modelo: está en las &lt;strong&gt;reglas&lt;/strong&gt; con las que lo rodeas. Estas son las mías.&lt;/p&gt;</description></item><item><title>DNS, protege tu privacidad sin perder velocidad</title><link>https://jaimealberto.io/post/22_dnssec/</link><pubDate>Thu, 12 Aug 2021 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/22_dnssec/</guid><description>&lt;figure&gt;
  &lt;img src="https://jaimealberto.io/img/dnssec.jpg" alt="DNS, protege tu privacidad sin perder velocidad"&gt;
 &lt;/figure&gt;
 

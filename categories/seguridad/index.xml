@@ -24,7 +24,11 @@
 
 &lt;p&gt;Un Padawan copia el comando. Un Caballero Jedi entiende por qué falla.&lt;/p&gt;
 &lt;p&gt;Hay una línea que medio Internet te da para que tu disco cifrado con LUKS se abra solo usando el TPM, sin teclear la contraseña en cada arranque. La copié tal cual. No funcionó. Y entender &lt;strong&gt;por qué&lt;/strong&gt; no funcionaba me llevó a un cruce de caminos: ante el mismo muro hay &lt;strong&gt;dos salidas&lt;/strong&gt; válidas en Debian, y elegir una u otra cambia bastante las cosas.&lt;/p&gt;
-&lt;p&gt;Esto va de montar un portátil Debian con cifrado completo de disco que arranca solo hasta el login, sin renunciar a seguridad. Te cuento el muro, las dos salidas —clevis o migrar a dracut—, cuál elegí y por qué, y el caveat de seguridad que casi nadie menciona (con la mitigación que de verdad lo cierra). Baches incluidos.&lt;/p&gt;</description></item><item><title>Borrado seguro de discos en Linux: lo que dice la ley y cómo hacerlo bien</title><link>https://jaimealberto.io/post/84_borrado_seguro_discos/</link><pubDate>Thu, 18 Jun 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/84_borrado_seguro_discos/</guid><description>&lt;figure&gt;
+&lt;p&gt;Esto va de montar un portátil Debian con cifrado completo de disco que arranca solo hasta el login, sin renunciar a seguridad. Te cuento el muro, las dos salidas —clevis o migrar a dracut—, cuál elegí y por qué, y el caveat de seguridad que casi nadie menciona (con la mitigación que de verdad lo cierra). Baches incluidos.&lt;/p&gt;</description></item><item><title>NIS2 para sysadmins: lo que la directiva europea te va a exigir</title><link>https://jaimealberto.io/post/89_nis2_para_sysadmins/</link><pubDate>Wed, 24 Jun 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/89_nis2_para_sysadmins/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/nis2_para_sysadmins.jpg" alt="NIS2 para sysadmins: lo que la directiva europea te va a exigir"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;INTRO_PLACEHOLDER&lt;/p&gt;</description></item><item><title>Borrado seguro de discos en Linux: lo que dice la ley y cómo hacerlo bien</title><link>https://jaimealberto.io/post/84_borrado_seguro_discos/</link><pubDate>Thu, 18 Jun 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/84_borrado_seguro_discos/</guid><description>&lt;figure&gt;
  &lt;img src="https://jaimealberto.io/img/borrado_seguro_discos.jpg" alt="Borrado seguro de discos en Linux: lo que dice la ley y cómo hacerlo bien"&gt;
 &lt;/figure&gt;
 
@@ -87,7 +91,11 @@
  &lt;img src="https://jaimealberto.io/img/ia_pii_security.jpg" alt="Arquitectura de seguridad multicapa para un asistente IA con datos PII"&gt;
 &lt;/figure&gt;
 
-&lt;p&gt;Llevo meses con un asistente de IA corriendo sobre infraestructura propia: notas, servidores, tareas, automatizaciones. Funciona bien. Demasiado bien, de hecho. Tan bien que llegó el momento de añadirle la agenda de contactos personales. Y ahí me detuve.&lt;/p&gt;</description></item><item><title>WireGuard</title><link>https://jaimealberto.io/post/35_wireguard/</link><pubDate>Sat, 16 Jul 2022 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/35_wireguard/</guid><description>&lt;figure&gt;
+&lt;p&gt;Llevo meses con un asistente de IA corriendo sobre infraestructura propia: notas, servidores, tareas, automatizaciones. Funciona bien. Demasiado bien, de hecho. Tan bien que llegó el momento de añadirle la agenda de contactos personales. Y ahí me detuve.&lt;/p&gt;</description></item><item><title>Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen</title><link>https://jaimealberto.io/post/94_ia_que_no_compartir/</link><pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/94_ia_que_no_compartir/</guid><description>&lt;figure&gt;
+ &lt;img src="https://jaimealberto.io/img/ia_que_no_compartir.jpg" alt="Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen"&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Mi asistente de IA no se limita a charlar: entra por SSH a mis servidores, edita ficheros, consulta mi gestor de contraseñas y toca configuración real. Es, de largo, la forma más productiva en la que uso la IA. Y también la más peligrosa, porque una herramienta con manos puede romper cosas de verdad. La diferencia entre que esto sea un multiplicador y que sea una bomba de relojería no está en el modelo: está en las &lt;strong&gt;reglas&lt;/strong&gt; con las que lo rodeas. Estas son las mías.&lt;/p&gt;</description></item><item><title>WireGuard</title><link>https://jaimealberto.io/post/35_wireguard/</link><pubDate>Sat, 16 Jul 2022 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/35_wireguard/</guid><description>&lt;figure&gt;
  &lt;img src="https://jaimealberto.io/img/wireguard.png" alt="WireGuard"&gt;
 &lt;/figure&gt;
 
