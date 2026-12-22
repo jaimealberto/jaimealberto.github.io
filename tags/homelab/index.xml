@@ -51,21 +51,7 @@
 &lt;/blockquote&gt;
 &lt;p&gt;El disco de mi servidor de monitorización llevaba días muriéndose despacio, nada es eterno y mucho menos el hardware. Cada pocas horas, un sector nuevo dejaba de responder. La config seguía ahí, los servicios seguían funcionado… pero era cuestión de tiempo que un sector defectuoso cayera justo encima de un fichero crítico y todo fuera a tomar &amp;hellip;. vientos.&lt;/p&gt;
 &lt;p&gt;Por fin pude comprar un disco nuevo, que segun esta el mercado &amp;hellip;&amp;hellip;. El problema no era el hardware: era &lt;strong&gt;cómo pasar el sistema de un disco que ya no se puede leer entero a uno limpio, sin reinstalar y sin perder la configuración&lt;/strong&gt;. Y hacerlo con el servidor encendido, porque apagar o reiniciarlo podria morir el el proceso.&lt;/p&gt;
-&lt;p&gt;Spoiler: se puede. Y la clave es contraintuitiva —&lt;strong&gt;no clones los bloques, clona los ficheros&lt;/strong&gt;—. Ahora te cuento el porqué y el cómo.&lt;/p&gt;</description></item><item><title>Cloudflare Email Routing: recibe correos en tu dominio y redirígelos gratis</title><link>https://jaimealberto.io/post/80_cloudflare_email_routing/</link><pubDate>Wed, 05 Aug 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/80_cloudflare_email_routing/</guid><description>&lt;figure&gt;
- &lt;img src="https://jaimealberto.io/img/cloudflare_email_routing.jpg" alt="Cloudflare Email Routing: recibe correos en tu dominio y redirígelos gratis"&gt;
-&lt;/figure&gt;
-
-&lt;p&gt;Tener un email con tu propio dominio normalmente implica pagar por Google Workspace, Zoho o montar un servidor de correo propio. Con Cloudflare Email Routing puedes recibir correo en &lt;code&gt;tunombre@tudominio.com&lt;/code&gt; y que llegue a tu Gmail o cualquier cuenta — sin servidor, sin pagar, en cinco minutos.&lt;/p&gt;</description></item><item><title>NIS2 para sysadmins: lo que la directiva europea te va a exigir</title><link>https://jaimealberto.io/post/89_nis2_para_sysadmins/</link><pubDate>Wed, 24 Jun 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/89_nis2_para_sysadmins/</guid><description>&lt;figure&gt;
- &lt;img src="https://jaimealberto.io/img/nis2_para_sysadmins.jpg" alt="NIS2 para sysadmins: lo que la directiva europea te va a exigir"&gt;
-&lt;/figure&gt;
-
-&lt;p&gt;INTRO_PLACEHOLDER&lt;/p&gt;</description></item><item><title>Cloudflare R2: alternativa a S3 sin egress y 10 GB gratis</title><link>https://jaimealberto.io/post/79_cloudflare_r2/</link><pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/79_cloudflare_r2/</guid><description>&lt;figure&gt;
- &lt;img src="https://jaimealberto.io/img/cloudflare_r2.jpg" alt="Cloudflare R2: object storage sin egress, compatible con S3 y 10 GB gratis"&gt;
-&lt;/figure&gt;
-
-&lt;p&gt;El que elige el terreno elige el resultado. Sun Tzu lo escribió pensando en batallas. Los proveedores de nube lo aplicaron a su modelo de precios.&lt;/p&gt;
-&lt;p&gt;Almacenar en S3 es barato. Mover datos fuera de S3 — hacia internet, hacia otros servicios, hacia tus propios servidores — es donde Amazon recupera el margen. Se llama egress cost. Cada gigabyte que sale tiene un precio. Pones los datos dentro gratis. Sacarlos te cuesta.&lt;/p&gt;
-&lt;p&gt;Cloudflare R2 nació para cambiar ese terreno. Sin egress. Sin asteriscos. Con compatibilidad total con la API de S3 — rclone, boto3 y aws-cli funcionan sin cambiar una línea. Y tiene un caso de uso que nadie documenta bien y que uso constantemente en el homelab: compartir un fichero desde la terminal y obtener una URL pública en dos segundos.&lt;/p&gt;</description></item><item><title>Cloudflare Workers como webhook receptor: HMAC, Gotify y cero puertos</title><link>https://jaimealberto.io/post/86_cloudflare_workers_webhook/</link><pubDate>Sun, 21 Jun 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/86_cloudflare_workers_webhook/</guid><description>&lt;figure&gt;
+&lt;p&gt;Spoiler: se puede. Y la clave es contraintuitiva —&lt;strong&gt;no clones los bloques, clona los ficheros&lt;/strong&gt;—. Ahora te cuento el porqué y el cómo.&lt;/p&gt;</description></item><item><title>Cloudflare Workers como webhook receptor: HMAC, Gotify y cero puertos</title><link>https://jaimealberto.io/post/86_cloudflare_workers_webhook/</link><pubDate>Sun, 21 Jun 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/86_cloudflare_workers_webhook/</guid><description>&lt;figure&gt;
  &lt;img src="https://jaimealberto.io/img/workers_webhook.jpg" alt="Cloudflare Workers como webhook receptor: HMAC, Gotify y cero puertos"&gt;
 &lt;/figure&gt;
 
@@ -165,11 +151,7 @@
 &lt;/figure&gt;
 
 &lt;p&gt;Boris Cherny es el creador de Claude Code. Lo construyó y lo usa a diario. En los últimos meses ha publicado sus técnicas y principios de uso — la mayoría orientados a desarrollo de software de producto. Pero hay algo interesante: casi todo funciona igual de bien si en lugar de escribir código de aplicación estás administrando servidores, automatizando tareas o gestionando un homelab.&lt;/p&gt;
-&lt;p&gt;Este artículo recoge las ideas más útiles y las traduce a ese contexto.&lt;/p&gt;</description></item><item><title>Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen</title><link>https://jaimealberto.io/post/94_ia_que_no_compartir/</link><pubDate>Thu, 01 Jan 2026 08:00:00 +0200</pubDate><guid>https://jaimealberto.io/post/94_ia_que_no_compartir/</guid><description>&lt;figure&gt;
- &lt;img src="https://jaimealberto.io/img/ia_que_no_compartir.jpg" alt="Uso Claude todos los días con acceso a mi servidor. Aquí están las reglas que me protegen"&gt;
-&lt;/figure&gt;
-
-&lt;p&gt;Mi asistente de IA no se limita a charlar: entra por SSH a mis servidores, edita ficheros, consulta mi gestor de contraseñas y toca configuración real. Es, de largo, la forma más productiva en la que uso la IA. Y también la más peligrosa, porque una herramienta con manos puede romper cosas de verdad. La diferencia entre que esto sea un multiplicador y que sea una bomba de relojería no está en el modelo: está en las &lt;strong&gt;reglas&lt;/strong&gt; con las que lo rodeas. Estas son las mías.&lt;/p&gt;</description></item><item><title>Guía para crear una contraseña de aplicación en Gmail</title><link>https://jaimealberto.io/post/51_gmailaplicacion/</link><pubDate>Wed, 10 Dec 2025 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/51_gmailaplicacion/</guid><description>&lt;figure&gt;
+&lt;p&gt;Este artículo recoge las ideas más útiles y las traduce a ese contexto.&lt;/p&gt;</description></item><item><title>Guía para crear una contraseña de aplicación en Gmail</title><link>https://jaimealberto.io/post/51_gmailaplicacion/</link><pubDate>Wed, 10 Dec 2025 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/51_gmailaplicacion/</guid><description>&lt;figure&gt;
  &lt;img src="https://jaimealberto.io/img/51gmail.jpg" alt="Guía para crear una contraseña de aplicación en Gmail"&gt;
 &lt;/figure&gt;
 
