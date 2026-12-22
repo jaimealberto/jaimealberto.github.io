@@ -70,7 +70,12 @@ Como ya sabemos todos un &lt;a href="https://es.wikipedia.org/wiki/Administrador
  &lt;img src="https://jaimealberto.io/img/ssh2.jpg" alt="Universo Ssh II"&gt;
 &lt;/figure&gt;
 
-&lt;p&gt;Después de la &lt;a href="https://jaimealberto.io/post/07_universosshi/"&gt;primera entrega&lt;/a&gt; donde ya vimos lo básico sobre la parte cliente de Ssh y alguna que otra utilidad. Ahora toca ver algunas utilidades mas que se apoyan en este protocolo.&lt;/p&gt;</description></item><item><title>Universo Ssh I</title><link>https://jaimealberto.io/post/07_universosshi/</link><pubDate>Wed, 04 Aug 2021 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/07_universosshi/</guid><description>&lt;figure&gt;
+&lt;p&gt;Después de la &lt;a href="https://jaimealberto.io/post/07_universosshi/"&gt;primera entrega&lt;/a&gt; donde ya vimos lo básico sobre la parte cliente de Ssh y alguna que otra utilidad. Ahora toca ver algunas utilidades mas que se apoyan en este protocolo.&lt;/p&gt;</description></item><item><title>Gestores paquetes MacOS</title><link>https://jaimealberto.io/post/04_gestorespaquetesbrew/</link><pubDate>Wed, 04 Aug 2021 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/04_gestorespaquetesbrew/</guid><description>&lt;p&gt;En el sistema operativo de nuestro Mac no tenemos un gestor de paquetes oficial como tal proporcionado por Apple, pero si tenemos alternativas para potenciar nuestra productividad en la terminal. Los mas conocidos son:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Homebrew&lt;/li&gt;
+&lt;li&gt;MacPorts&lt;/li&gt;
+&lt;li&gt;Fink&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>Universo Ssh I</title><link>https://jaimealberto.io/post/07_universosshi/</link><pubDate>Wed, 04 Aug 2021 00:00:00 +0000</pubDate><guid>https://jaimealberto.io/post/07_universosshi/</guid><description>&lt;figure&gt;
  &lt;img src="https://jaimealberto.io/img/ssh.jpg" alt="Universo Ssh I"&gt;
 &lt;/figure&gt;
 
